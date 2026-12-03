@@ -1,0 +1,2 @@
+# EQmanager
+EQmanager LUA

@@ -1,0 +1,4 @@
+# Where EQmanager looks for updates (Setup > Updates). One line, the address of latest.json.
+# Whoever publishes EQmanager puts it here once, for example (GitHub, the newest release):
+#   https://github.com/YOUR-NAME/EQmanager/releases/latest/download/latest.json
+# Lines starting with # are notes. Empty (only notes): no updates are looked for.

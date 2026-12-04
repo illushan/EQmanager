@@ -1,0 +1,4 @@
+# never publish your own settings or anything with your toons in it
+personal*.lua
+**/personal*.lua
+For publishing/release/

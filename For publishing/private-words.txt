@@ -1,0 +1,11 @@
+# Words that should not be in a public release (one per line). make_release lists every file that has one.
+Beefypal
+Stuben
+Stabatha
+Beefybzk
+Beefyshm
+Beefybrd
+Beefycakes
+Slimmnk
+Bingle
+illus

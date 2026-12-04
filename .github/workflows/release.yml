@@ -1,0 +1,30 @@
+# GitHub does the release for you: push a tag like v1.33 and this makes EQmanager-1.33.zip and latest.json
+# and attaches them to a GitHub release. The repository holds the EQmanager folder at its top
+# (EQmanager/init.lua ...) and "For publishing/make_release.py" (with private-words.txt).
+# Optional: RELEASE_NOTES.md at the top of the repository becomes the notes players see in Setup > Updates.
+name: release
+on:
+  push:
+    tags: [ 'v*' ]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Make the zip and latest.json
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          NOTES=""
+          if [ -f RELEASE_NOTES.md ]; then NOTES="--notes-file RELEASE_NOTES.md"; fi
+          python "For publishing/make_release.py" --version "$VERSION" --owner "${GITHUB_REPOSITORY_OWNER}" \
+            --repo "${GITHUB_REPOSITORY#*/}" --source EQmanager --out release $NOTES
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/*.zip
+            release/latest.json

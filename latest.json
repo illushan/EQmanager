@@ -1,8 +1,0 @@
-{
-  "name": "EQmanager",
-  "version": "1.36",
-  "date": "2026-12-03",
-  "zip": "https://github.com/illushan/EQmanager/releases/download/v1.36/EQmanager-1.36.zip",
-  "sha256": "d0fd97e0f68f7679109c2c137337cc32d9138d75e05c86d60706b8a30de177b0",
-  "notes": "Sorting holds still now (sticky order - sorts once when you click, rows stay put while numbers update). Fight drill-down: click a fight for the full per-toon breakdown, click a mob for its detail. Troubleshoot no longer cries wolf about the dump folder when it is spelled two ways. Bot watcher double-cures check now takes the two top curers instead of naming two toons. Debuff icons redrawn in-house; toon names swept out for the public release."
-}

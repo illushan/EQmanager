@@ -1,0 +1,60 @@
+-- lib/e3commands.lua : the command list the Commands tab shows, from the E3Next hotkey sheet.
+-- Each group has a title and its commands. A command runs on the toon you click it on, the way
+-- a hotkey does; E3 passes it on to the group. edit = true puts the command in the box instead,
+-- for commands you change first (a class, a zone, a name).
+-- Add a line here to add a button; your own buttons can also be added in game (Commands tab).
+return {
+    note = 'From the E3Next hotkey sheet (E3Next wiki). Check a command once in game before relying on it.',
+    groups = {
+        { title = 'Moving', open = true, items = {
+            { cmd = '/followme', what = 'Group follows you' },
+            { cmd = '/followoff', what = 'Group stops following' },
+            { cmd = '/chaseme', what = 'Follow using navigation (needs MQ2Nav)' },
+            { cmd = '/chaseme off', what = 'Stop chasing' },
+            { cmd = '/mtm', what = 'Move to me' },
+            { cmd = '/mtm stop', what = 'Stop moving to me' },
+            { cmd = '/e3bcga /nav target', what = 'Everyone navigates to your target (target yourself to pull a stuck group to you)' },
+            { cmd = '/scatter', what = 'Spread out a little' },
+            { cmd = '/anchoron', what = 'Set a camp spot the group returns to' },
+            { cmd = '/anchoroff', what = 'Clear the camp spot' },
+            { cmd = '/rtz', what = 'Everyone runs through a zone line' },
+            { cmd = '/clickit', what = 'Everyone clicks the nearest door or device' },
+        } },
+        { title = 'Fighting', open = true, items = {
+            { cmd = '/assistme', what = 'Everyone assists your target' },
+            { cmd = '/assistme /ignoreme', what = 'Everyone except you' },
+            { cmd = '/assistme /only|CLR', what = 'Only one class - change CLR to a class short name', edit = true },
+            { cmd = '/cleartargets', what = 'Kill everything in extended targets, starting with your target' },
+            { cmd = '/cleartargets FindLowestHPTarget', what = 'Same, lowest health first' },
+            { cmd = '/cleartargets off', what = 'Cancel it' },
+            { cmd = '/backoff', what = 'Everyone stops attacking' },
+            { cmd = '/backoff "/not|MNK BRD"', what = 'Everyone except those classes - change the classes', edit = true },
+            { cmd = '/dotson', what = 'Dots on command: on' },
+            { cmd = '/dotsoff', what = 'Dots on command: off' },
+            { cmd = '/debuffson', what = 'Debuffs on command: on' },
+            { cmd = '/debuffoff', what = 'Debuffs on command: off' },
+            { cmd = '/pbaeon', what = 'Point-blank area spells on' },
+            { cmd = '/pbaeoff', what = 'Point-blank area spells off' },
+            { cmd = '/e3smarttaunt on', what = 'Smart taunt on' },
+        } },
+        { title = 'Buffs and pets', items = {
+            { cmd = '/buffme', what = 'Your bots buff you (uses Group Buff lines)' },
+            { cmd = '/buffit', what = 'Buffs your target' },
+            { cmd = '/g armpets', what = 'The magician arms the pets listed in his ini' },
+        } },
+        { title = 'Utility', items = {
+            { cmd = '/dropinvis', what = 'Remove invisibility on everyone' },
+            { cmd = '/droplev', what = 'Remove levitation on everyone' },
+            { cmd = '/e3yes', what = 'Everyone clicks yes on a popup' },
+            { cmd = '/e3no', what = 'Everyone clicks no on a popup' },
+            { cmd = '/e3reload', what = "Reload this toon's ini (after copying a new file in)" },
+            { cmd = '/e3bcaa /e3reload', what = "Reload every toon's ini at once" },
+            { cmd = '/e3config', what = 'Graphical ini editor' },
+            { cmd = '/e3botreport', what = 'Group health, mana and AA summary' },
+            { cmd = '/e3version', what = 'E3 and MQ2Mono versions' },
+            { cmd = '/e3p', what = 'Pause or resume E3 on this toon' },
+            { cmd = '/shutdown', what = 'Stop E3 on this toon (start it again with /mono e3)' },
+            { cmd = '/mono e3', what = 'Start E3 on this toon' },
+        } },
+    },
+}

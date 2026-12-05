@@ -13,8 +13,7 @@
       unspent and every AA owned (rank, reuse, its spell's cast, duration and
       description); every spell and disc with level, cost, cast, recast,
       duration, target and school; skills with their caps; buffs and songs with
-      time left; clicky cast and recast; and the #mystats text (sent as
-      /say #mystats, captured for 3 seconds - EQmanager's settings can turn it off);
+      time left; clicky cast and recast;
     - the whole inventory for the Inventory tab: worn slots, bags and what is
       in them, the bank and shared bank, coin and free slots - each item with
       its icon, stack, NO DROP / LORE and its AC, HP and mana;
@@ -564,26 +563,6 @@ do
             end
         end
     end
-end
-
-stage('#mystats')
--- #mystats: the same capture as Toons > #mystats (lib/mystats.lua): the toon targets itself, says
--- #mystats, keeps the readout from the chat (or the chat window), then the pet's, and the target goes back.
-out.mystats = { lines = {}, at = os.date('%Y-%m-%d %H:%M:%S') }
-out.petMystats = { lines = {} }
-if saved.scanMystats == true then      -- off unless turned on: Toons > #mystats has its own button
-    pcall(function()
-        local info = debug.getinfo(1, 'S') or {}
-        local dir = tostring(info.source or ''):gsub('^@', ''):match('^(.*)[/\\][^/\\]+$') or (mq.luaDir .. '/EQmanager')
-        local f = loadfile(dir .. '/lib/mystats.lua')
-        local M = f and f()
-        if type(M) == 'table' then
-            local r = M.run(mq)
-            if r.skipped then out.mystats = { lines = {}, at = r.at, skipped = r.skipped }; return end
-            out.mystats = { lines = r.lines, at = r.at, from = r.from, raw = r.raw }
-            out.petMystats = { lines = r.pet.lines, name = r.pet.name }
-        end
-    end)
 end
 
 stage('done collecting')

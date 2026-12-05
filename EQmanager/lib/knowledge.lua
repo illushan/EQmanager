@@ -14,40 +14,75 @@ K.sources = 'E3Next wiki (Sectional Data, Tag Data), the E3 hotkey sheet, EverQu
 K.tags = {
     -- seen in many players' working inis (yours, friends' teams and others) but not on the wiki pages EQmanager read:
     -- real E3Next tags, what each does exactly is marked "check this"
-    AfterCastDelay = { what = 'Wait this long after the cast before E3 moves on.', example = '/AfterCastDelay|1000', value = 'milliseconds (check this)', sure = false, anywhere = true },
-    AfterCastCompletedDelay = { what = 'Wait this long after the cast has fully finished before E3 moves on.', example = '/AfterCastCompletedDelay|500', value = 'milliseconds (check this)', sure = false, anywhere = true },
-    AfterEventDelay = { what = 'Wait this long after the AfterEvent has run.', example = '/AfterEventDelay|1000', value = 'milliseconds (check this)', sure = false, anywhere = true },
-    RecastDelay = { what = 'Do not cast it again until this long has passed.', example = '/RecastDelay|30s', value = 'a time (check this)', sure = false, anywhere = true },
-    ExcludedClasses = { what = 'Do not cast it on these classes.', example = '/ExcludedClasses|WAR,PAL', value = 'class short names, by commas (check this)', sure = false, anywhere = true },
-    TriggerSpell = { what = 'Tied to another spell: fire it when that one is used (check this).', example = '/TriggerSpell|Name', value = 'spell name (check this)', sure = false, anywhere = true },
-    Gem = { what = 'The spell gem to memorize it in if it is not memorized yet.', example = '/Gem|3', value = 'number 1-12', sure = true },
-    Ifs = { what = 'Only fire when the named If is true. The If is written in this ini\'s [Ifs] section (or the global Ifs file).', example = '/Ifs|NotInSafeZone', value = 'If name', sure = true },
-    CheckFor = { what = 'Do NOT fire if the target already has this buff or debuff. Several names can be split by commas.', example = '/CheckFor|Infusion of Thunder', value = 'buff name(s)', sure = true },
-    CastIf = { what = 'Only fire if the target HAS this buff or debuff.', example = '/CastIf|Malosinia', value = 'buff name', sure = true },
-    HealPct = { what = 'Fire when the target\'s health is below this percent.', example = '/HealPct|60', value = 'percent', sure = true },
-    HealthMax = { what = 'Stop the heal mid-cast if the target\'s health goes above this percent.', example = '/HealthMax|90', value = 'percent', sure = true },
-    MinMana = { what = 'Only cast while your mana is at least this percent.', example = '/MinMana|40', value = 'percent', sure = true },
-    MinEnd = { what = 'Only use it while your endurance is at least this percent.', example = '/MinEnd|10', value = 'percent', sure = true },
-    PctAggro = { what = 'Use it once your threat on the mob is above this percent (good for threat-drop abilities).', example = '/PctAggro|80', value = 'percent', sure = true },
-    NoAggro = { what = 'Do not use it while the mob is targeting you.', example = '/NoAggro', flag = true, sure = true },
-    NoInterrupt = { what = 'Never cancel this cast to do something more urgent.', example = '/NoInterrupt', flag = true, sure = true },
-    MaxTries = { what = 'Give up after this many tries and move on.', example = '/MaxTries|3', value = 'number', sure = true },
-    MinDurationBeforeRecast = { what = 'Recast the buff when this many seconds are left on it.', example = '/MinDurationBeforeRecast|60', value = 'seconds', sure = true },
-    BeforeSpell = { what = 'Cast this other spell first.', example = '/BeforeSpell|Languid Bite', value = 'spell name', sure = true },
-    AfterSpell = { what = 'Cast this other spell right after.', example = '/AfterSpell|Group Shrink', value = 'spell name', sure = true },
-    BeforeEvent = { what = 'Run an event from this ini\'s [Events] section first. Not for E3\'s own commands like /backoff.', example = '/BeforeEvent|WellBye', value = 'event name', sure = true },
-    AfterEvent = { what = 'Run an event from this ini\'s [Events] section right after.', example = '/AfterEvent|Dismount', value = 'event name', sure = true },
-    Reagent = { what = 'Only use it if you carry this item (arrows, components).', example = '/Reagent|CLASS 3 Wood Silver Tip Arrow', value = 'item name', sure = true },
-    GoM = { what = 'Use it when Gift of Mana (a free-spell proc) is up.', example = '/GoM', flag = true, sure = true },
-    Delay = { what = 'Wait this long between casts.', example = '/Delay|6s', value = 'time, e.g. 6s', sure = false },
-    MinSick = { what = 'Cures: how many people must have the debuff before it fires.', example = '/MinSick|1', value = 'number', sure = true },
-    Zone = { what = 'Only in these zones (short names, split by commas).', example = '/Zone|anguish,txevu', value = 'zone short names', sure = true },
-    StackRequestTargets = { what = 'Stack Buff Request: the toons who can give this buff.', example = '/StackRequestTargets|Name1,Name2', value = 'names', sure = true },
-    StackRecastDelay = { what = 'Stack Buff Request: how long to wait before asking again.', example = '/StackRecastDelay|60', value = 'seconds', sure = true },
-    StackCheckInterval = { what = 'Stack Buff Request: how often to check you still have it.', example = '/StackCheckInterval|10', value = 'seconds', sure = true },
-    StackRequestItem = { what = 'Stack Buff Request: the item to click, if the buff comes from one.', example = '/StackRequestItem|Item Name', value = 'item name', sure = true },
-    CastType = { what = 'Tells E3 what kind of thing it is (Item, AA, Spell, Disc). CastType|Item goes on item clicks only, never on a spell or an AA.', example = '/CastType|Item', value = 'Item, AA, Spell or Disc', sure = true },
-    Rotate = { what = 'Seen in other players\' nuke lines; not on the E3Next wiki list. Check before relying on it.', example = '/Rotate', flag = true, sure = false },
+    -- wrong = what goes wrong if the tag is wrong or missing, in plain words (the line helper shows it)
+    AfterCastDelay = { what = 'Wait this long after the cast before E3 moves on.', example = '/AfterCastDelay|1000', value = 'milliseconds (check this)', sure = false, anywhere = true,
+        wrong = 'Too long and the toon stands still doing nothing; too short and the next line fires before this one lands.' },
+    AfterCastCompletedDelay = { what = 'Wait this long after the cast has fully finished before E3 moves on.', example = '/AfterCastCompletedDelay|500', value = 'milliseconds (check this)', sure = false, anywhere = true,
+        wrong = 'Too long and the toon stands still doing nothing.' },
+    AfterEventDelay = { what = 'Wait this long after the AfterEvent has run.', example = '/AfterEventDelay|1000', value = 'milliseconds (check this)', sure = false, anywhere = true,
+        wrong = 'Too long and the toon waits after the event for no reason.' },
+    RecastDelay = { what = 'Do not cast it again until this long has passed.', example = '/RecastDelay|30s', value = 'a time (check this)', sure = false, anywhere = true,
+        wrong = 'Too long and the spell sits unused; too short and it is cast again before it can land.' },
+    ExcludedClasses = { what = 'Do not cast it on these classes.', example = '/ExcludedClasses|WAR,PAL', value = 'class short names, by commas (check this)', sure = false, anywhere = true,
+        wrong = 'A wrong class name means that class still gets the buff - or nobody does.' },
+    TriggerSpell = { what = 'Tied to another spell: fire it when that one is used (check this).', example = '/TriggerSpell|Name', value = 'spell name (check this)', sure = false, anywhere = true,
+        wrong = 'If the spell name is wrong, this line never fires.' },
+    Gem = { what = 'The spell gem to memorize it in if it is not memorized yet.', example = '/Gem|3', value = 'number 1-12', sure = true,
+        wrong = 'If the number is wrong, E3 memorizes the spell in the wrong gem, or tries to cast a gem that holds a different spell.' },
+    Ifs = { what = 'Only fire when the named If is true. The If is written in this ini\'s [Ifs] section (or the global Ifs file).', example = '/Ifs|NotInSafeZone', value = 'If name', sure = true,
+        wrong = 'If the name is spelled wrong, or the If does not exist, the line never fires - and nothing tells you why.' },
+    CheckFor = { what = 'Do NOT fire if the target already has this buff or debuff. Several names can be split by commas.', example = '/CheckFor|Infusion of Thunder', value = 'buff name(s)', sure = true,
+        wrong = 'If the name is wrong, E3 casts the buff even when it is already up, wasting mana. Use the buff\'s name, not the item\'s: Spider\'s Bite XII gives "Spider\'s Bite Poison VII".' },
+    CastIf = { what = 'Only fire if the target HAS this buff or debuff.', example = '/CastIf|Malosinia', value = 'buff name', sure = true,
+        wrong = 'If the name is wrong, the line never fires.' },
+    HealPct = { what = 'Fire when the target\'s health is below this percent.', example = '/HealPct|60', value = 'percent', sure = true,
+        wrong = 'Too high and the healer casts all the time and runs out of mana; too low and the tank can die before the heal lands.' },
+    HealthMax = { what = 'Stop the heal mid-cast if the target\'s health goes above this percent.', example = '/HealthMax|90', value = 'percent', sure = true,
+        wrong = 'Too low and the heal stops early and has to be cast again; too high and it keeps casting after the target is full.' },
+    MinMana = { what = 'Only cast while your mana is at least this percent.', example = '/MinMana|40', value = 'percent', sure = true,
+        wrong = 'Too high and the spell never fires; too low and the toon runs out of mana mid-fight.' },
+    MinEnd = { what = 'Only use it while your endurance is at least this percent.', example = '/MinEnd|10', value = 'percent', sure = true,
+        wrong = 'Too high and the ability never fires; too low and the toon runs out of endurance mid-fight.' },
+    PctAggro = { what = 'Use it once your threat on the mob is above this percent (good for threat-drop abilities).', example = '/PctAggro|80', value = 'percent', sure = true,
+        wrong = 'Too high and it never fires; too low and it fires when you barely have any threat.' },
+    NoAggro = { what = 'Do not use it while the mob is targeting you.', example = '/NoAggro', flag = true, sure = true,
+        wrong = 'Without it, the ability fires even when the mob is beating on this toon.' },
+    NoInterrupt = { what = 'Never cancel this cast to do something more urgent.', example = '/NoInterrupt', flag = true, sure = true,
+        wrong = 'Without it, E3 can cancel this cast to do something more urgent, and the spell never lands.' },
+    MaxTries = { what = 'Give up after this many tries and move on.', example = '/MaxTries|3', value = 'number', sure = true,
+        wrong = 'Too low and E3 gives up on a spell that would have landed; too high and it keeps trying while the fight moves on.' },
+    MinDurationBeforeRecast = { what = 'Recast the buff when this many seconds are left on it.', example = '/MinDurationBeforeRecast|60', value = 'seconds', sure = true,
+        wrong = 'Too high and the buff is recast while it still has plenty of time left; too low and it drops off before E3 recasts it.' },
+    BeforeSpell = { what = 'Cast this other spell first.', example = '/BeforeSpell|Languid Bite', value = 'spell name', sure = true,
+        wrong = 'If the other spell\'s name is wrong, that spell never fires.' },
+    AfterSpell = { what = 'Cast this other spell right after.', example = '/AfterSpell|Group Shrink', value = 'spell name', sure = true,
+        wrong = 'If the other spell\'s name is wrong, that spell never fires.' },
+    BeforeEvent = { what = 'Run an event from this ini\'s [Events] section first. Not for E3\'s own commands like /backoff.', example = '/BeforeEvent|WellBye', value = 'event name', sure = true,
+        wrong = 'If the event name is wrong, nothing runs - the event list in [Events] has to spell it the same way.' },
+    AfterEvent = { what = 'Run an event from this ini\'s [Events] section right after.', example = '/AfterEvent|Dismount', value = 'event name', sure = true,
+        wrong = 'If the event name is wrong, nothing runs - the event list in [Events] has to spell it the same way.' },
+    Reagent = { what = 'Only use it if you carry this item (arrows, components).', example = '/Reagent|CLASS 3 Wood Silver Tip Arrow', value = 'item name', sure = true,
+        wrong = 'If the item name is wrong, E3 thinks you never have it and the line never fires.' },
+    GoM = { what = 'Use it when Gift of Mana (a free-spell proc) is up.', example = '/GoM', flag = true, sure = true,
+        wrong = 'Without it, the spell fires even when Gift of Mana is not up and costs full mana.' },
+    Delay = { what = 'Wait this long between casts.', example = '/Delay|6s', value = 'time, e.g. 6s', sure = false,
+        wrong = 'Too short and the spell is cast again before it can land; too long and it sits unused.' },
+    MinSick = { what = 'Cures: how many people must have the debuff before it fires.', example = '/MinSick|1', value = 'number', sure = true,
+        wrong = 'Too high and nobody gets cured until half the group is sick; 1 means it fires as soon as one person has it.' },
+    Zone = { what = 'Only in these zones (short names, split by commas).', example = '/Zone|anguish,txevu', value = 'zone short names', sure = true,
+        wrong = 'A wrong zone name means the line never fires where you wanted it, or fires where you did not.' },
+    StackRequestTargets = { what = 'Stack Buff Request: the toons who can give this buff.', example = '/StackRequestTargets|Name1,Name2', value = 'names', sure = true,
+        wrong = 'If a name is wrong, that toon is never asked.' },
+    StackRecastDelay = { what = 'Stack Buff Request: how long to wait before asking again.', example = '/StackRecastDelay|60', value = 'seconds', sure = true,
+        wrong = 'Too short and the toon is asked again and again; too long and you wait for a buff nobody is coming to give.' },
+    StackCheckInterval = { what = 'Stack Buff Request: how often to check you still have it.', example = '/StackCheckInterval|10', value = 'seconds', sure = true,
+        wrong = 'Too long and E3 is slow to notice the buff wore off.' },
+    StackRequestItem = { what = 'Stack Buff Request: the item to click, if the buff comes from one.', example = '/StackRequestItem|Item Name', value = 'item name', sure = true,
+        wrong = 'If the item name is wrong, the click never happens.' },
+    CastType = { what = 'Tells E3 what kind of thing it is (Item, AA, Spell, Disc). CastType|Item goes on item clicks only, never on a spell or an AA.', example = '/CastType|Item', value = 'Item, AA, Spell or Disc', sure = true,
+        wrong = 'Item on a spell or AA makes E3 look for an item of that name - the line silently never fires. Missing on an item click makes E3 look for a spell first and it can be skipped.' },
+    Rotate = { what = 'Seen in other players\' nuke lines; not on the E3Next wiki list. Check before relying on it.', example = '/Rotate', flag = true, sure = false,
+        wrong = 'Not on the wiki list: if E3 does not know it, the line may be ignored.' },
 }
 
 -- Which tags the wiki lists for each kind of section. Added to the wiki's lists: Gem where the wiki's
@@ -207,6 +242,198 @@ K.sections = {
     { name = 'E3BotsPublishData (key/value)', what = 'Values this toon shares with the other bots: Name=${something}. Turbo shares the looter this way (GrpMainLooterName).', sure = false, keys = {} },
 }
 
+---------------------------------------------------------------------------
+-- What goes wrong if a section or a setting is wrong, in plain words.
+-- Shown under the section's explanation and in the line helper.
+-- Keys are the section and key names as written in K.sections (matched ignoring case and spaces).
+---------------------------------------------------------------------------
+K.sectionWrongText = {
+    ['Misc'] = 'If these are wrong, the toon meds, loots or eats at the wrong time - or never does, and runs out of mana or food mid-fight.',
+    ['Assist Settings'] = 'If these are wrong, the toon stands in the wrong place, fights from the wrong distance, or never joins the fight at all.',
+    ['Melee Abilities'] = 'If a line names something the toon does not have, E3 tries it every fight and fails, holding up the lines after it.',
+    ['Buffs'] = 'If a buff line is wrong, the buff never lands - or E3 keeps recasting one that is already up, wasting mana.',
+    ['Nukes'] = 'Order matters here: E3 fires the first ready line, so a weak nuke listed first means the strong one waits.',
+    ['Stuns'] = 'If the stun never lands, the mob keeps casting its own spells.',
+    ['PBAE'] = 'These only run after /pbaeon - if you never turn that on, they never fire.',
+    ['DoTs on Assist'] = 'If a DoT name is wrong, it never lands and the mob keeps its full health longer.',
+    ['DoTs on Command'] = 'These only run after /dotson - if you never turn that on, they never fire.',
+    ['Debuffs'] = 'If the slow never lands, the mob hits the tank at full speed.',
+    ['Off Assist Spells'] = 'These go on every mob in your extended targets - a wrong one wastes mana on mobs you are not fighting.',
+    ['Dispel'] = 'If the dispel never lands, the mob keeps its buffs.',
+    ['Life Support'] = 'If these are wrong, the toon has nothing to save itself when its health drops.',
+    ['Rez'] = 'Rez belongs to AdventureTime - E3 keeps only the cleric\'s Blessing of Resurrection here, out of combat. A rez line here can fight AdventureTime over the same corpse.',
+    ['Burn'] = 'If a burn line is wrong, the big moment passes and the ability never fires.',
+    ['Pets'] = 'If the pet spell is wrong, the toon fights without a pet.',
+    ['Cures'] = 'If a cure line is wrong, debuffs stay on and the group slowly falls apart.',
+    ['Heals'] = 'If these are wrong, the wrong person gets healed - or nobody does, and the tank dies.',
+    ['Bando Buff'] = 'If the names are wrong, the weapons never swap.',
+    ['Events'] = 'If an event name is spelled differently here and in the line that calls it, nothing runs.',
+    ['EventLoop'] = 'If the condition is wrong, the event runs at the wrong time - or never.',
+    ['Ifs'] = 'If an If is wrong, every line that uses it never fires - and nothing tells you why.',
+    ['Startup Commands'] = 'A wrong command here runs every time E3 starts.',
+    ['Swap Items'] = 'If an item name is wrong, the swap fails.',
+    ['Use Items'] = 'If the item is not carried, the click never happens.',
+    ['Cursor Delete'] = 'Only junk goes here - a wrong name destroys something you wanted to keep.',
+    ['EventRegMatches'] = 'If the chat text does not match, the event never fires.',
+    ['E3BotsPublishData (key/value)'] = 'If a value is wrong, the other toons read the wrong thing.',
+}
+
+K.keyWrongText = {
+    ['Misc'] = {
+        ['AutoMedBreak (On/Off)'] = 'If this is off, the toon never sits to med on its own and runs out of mana.',
+        ['End MedBreak in Combat(On/Off)'] = 'If this is off, the toon keeps medding while the fight starts without it.',
+        ['Auto-Loot (On/Off)'] = 'If this is off, loot stays on the corpses.',
+        ['Autofood'] = 'If this is off, the toon never eats or drinks on its own.',
+        ['Food'] = 'If the name is wrong, the toon eats the wrong food - or its stat food.',
+        ['Drink'] = 'If the name is wrong, the toon drinks the wrong drink.',
+        ['Anchor (Char to Anchor to)'] = 'If the name is wrong, the toon follows the wrong toon - or nobody.',
+        ['Remove Torpor After Combat'] = 'If this is off, Torpor stays on after the fight and the tank walks slowly.',
+        ['Auto-Forage (On/Off)'] = 'If this is off, nothing is foraged.',
+        ['Dismount On Interrupt (On/Off)'] = 'If this is off, the toon stays mounted and the urgent cast is missed.',
+        ['Delay in MS After CastWindow Drops For Spell Completion'] = 'Too low and lag cancels the spell before it lands; too high and the toon stands still doing nothing.',
+        ['If FD stay down (true/false)'] = 'If this is off, the toon stands up from feign death when an assist comes in - and gets hit.',
+    },
+    ['Assist Settings'] = {
+        ['Assist Type (Melee/Ranged/Off)'] = 'Melee on a caster means it runs in to fight; Off means it never joins the fight on its own.',
+        ['Melee Stick Point'] = 'Behind is safest for most; front is for the tank. The wrong spot means the mob hits the toon, or the toon cannot hit the mob.',
+        ['Delayed Strafe Enabled (On/Off)'] = 'If this is off, the toon chases every little move the mob makes.',
+        ['Melee Distance'] = 'Too far and the toon swings at air; too close and it stands inside the mob. Some toons have another tool owning this line - the editor will say so.',
+        ['Ranged Distance'] = 'Too far and shots miss; too close and the mob is on top of the shooter.',
+        ['Auto-Assist Engage Percent'] = 'Too low and the group joins late; too high and it joins on every passing mob.',
+        ['Back off on Enrage (On/Off)'] = 'If this is off, the toon keeps hitting an enraged mob and takes the big hit.',
+        ['Pet back off on Enrage (On/Off)'] = 'If this is off, the pet keeps hitting an enraged mob.',
+        ['Taunt(On/Off)'] = 'If this is off, the mob can turn on the healer and nothing pulls it back.',
+        ['SmartTaunt(On/Off)'] = 'If this is off, the mob can turn on the healer and nothing pulls it back.',
+    },
+    ['Melee Abilities'] = {
+        ['Ability'] = 'If the name is wrong, E3 tries it every fight and fails, holding up the lines after it.',
+    },
+    ['Buffs'] = {
+        ['Instant Buff'] = 'If the name is wrong, the buff never lands - and E3 tries it in and out of combat.',
+        ['Self Buff'] = 'If the name is wrong, the toon never buffs itself.',
+        ['Bot Buff'] = 'If the toon name is wrong, the buff goes to nobody.',
+        ['Combat Buff'] = 'If the name is wrong, the buff never lands in combat.',
+        ['Group Buff'] = 'If the name is wrong, nobody who asks gets the buff.',
+        ['Pet Buff'] = 'If the pet owner name is wrong, the pet never gets the buff.',
+        ['Group Buff Request'] = 'If the name is wrong, the toon asks a stranger for a buff that does not exist - and keeps asking.',
+        ['Raid Buff Request'] = 'If the name is wrong, the raid buff never comes.',
+        ['Stack Buff Request'] = 'If the name is wrong, nobody is ever asked.',
+        ['Cast Aura(On/Off)'] = 'If this is off, the toon never puts its aura up.',
+        ['Cast Aura Combat (On/Off)'] = 'If this is off, the aura is never put back up mid-fight.',
+    },
+    ['Nukes'] = {
+        ['Main'] = 'If the name is wrong, the toon stands still while the others fight. Order matters: the first ready line fires.',
+    },
+    ['Stuns'] = {
+        ['Main'] = 'If the name is wrong, nothing ever stuns the mob.',
+    },
+    ['PBAE'] = {
+        ['PBAE'] = 'If the name is wrong, nothing fires - and these only run after /pbaeon anyway.',
+    },
+    ['DoTs on Assist'] = {
+        ['Main'] = 'If the name is wrong, the DoT never lands.',
+    },
+    ['DoTs on Command'] = {
+        ['Main'] = 'If the name is wrong, the DoT never lands - and these only run after /dotson.',
+    },
+    ['Debuffs'] = {
+        ['Debuff on Assist'] = 'If the name is wrong, the mob is never slowed or debuffed.',
+        ['Debuff on Command'] = 'If the name is wrong, nothing is debuffed - and these only run after /debuffson.',
+    },
+    ['Off Assist Spells'] = {
+        ['Debuff on Assist'] = 'If the name is wrong, the spell is wasted on every mob in extended targets.',
+    },
+    ['Dispel'] = {
+        ['Main'] = 'If the name is wrong, the mob keeps its buffs.',
+        ['Ignore'] = 'If the name is wrong, E3 dispels a buff you wanted to leave alone.',
+    },
+    ['Life Support'] = {
+        ['Life Support'] = 'If the name or the /HealPct is wrong, nothing saves the toon when its health drops.',
+    },
+    ['Rez'] = {
+        ['AutoRez'] = 'If this is on, the toon rezzes on its own - AdventureTime already does rez, so the two can fight over a corpse.',
+        ['Auto Rez Spells'] = 'If the name is wrong, the auto-rez never lands.',
+        ['Rez Spells'] = 'If the name is wrong, the rez never lands.',
+    },
+    ['Burn'] = {
+        ['Quick Burn'] = 'If the name is wrong, the quick burn fires nothing.',
+        ['Long Burn'] = 'If the name is wrong, the long burn fires nothing.',
+        ['Full Burn'] = 'If the name is wrong, the all-out burn fires nothing.',
+    },
+    ['Pets'] = {
+        ['Pet Spell'] = 'If the name is wrong, the toon fights without a pet.',
+        ['Pet Heal'] = 'If the name or the /HealPct is wrong, the pet is never healed.',
+        ['Pet Buff'] = 'If the name is wrong, the pet never gets the buff.',
+        ['Pet Mend (Pct)'] = 'Too high and Mend Companion fires all the time; too low and the pet dies first.',
+        ['Pet Taunt (On/Off)'] = 'If this is off, the pet never holds the mob\'s attention.',
+        ['Pet Auto-Shrink (On/Off)'] = 'If this is off, the pet stays big and blocks doorways.',
+        ['Pet Summon Combat (On/Off)'] = 'If this is off, a dead pet stays dead until the fight ends.',
+        ['Pet Buff Combat (On/Off)'] = 'If this is off, the pet\'s buffs are never put back up mid-fight.',
+    },
+    ['Cures'] = {
+        ['AutoRadiant (On/Off)'] = 'If this is off, Radiant Cure never fires on its own.',
+        ['Cure'] = 'If the spell or the debuff name is wrong, the cure never lands on the right person.',
+        ['CureAll'] = 'If the spell or the debuff name is wrong, nobody in the group gets cured.',
+        ['RadiantCure'] = 'If the debuff name is wrong, Radiant Cure never fires for it.',
+        ['CurseCounters'] = 'If the spell is wrong, that kind of counter is never cured.',
+        ['PoisonCounters'] = 'If the spell is wrong, that kind of counter is never cured.',
+        ['DiseaseCounters'] = 'If the spell is wrong, that kind of counter is never cured.',
+        ['CorruptedCounters'] = 'If the spell is wrong, that kind of counter is never cured.',
+        ['CurseCountersIgnore'] = 'If the name is wrong, E3 cures a debuff it was told to leave alone.',
+        ['PoisonCountersIgnore'] = 'If the name is wrong, E3 cures a debuff it was told to leave alone.',
+        ['DiseaseCountersIgnore'] = 'If the name is wrong, E3 cures a debuff it was told to leave alone.',
+    },
+    ['Heals'] = {
+        ['Who to Heal'] = 'If a list is missing here, those people are never healed.',
+        ['Who to HoT'] = 'If a list is missing here, those people never get the heal-over-time.',
+        ['Tank'] = 'If the name is wrong, the real tank is healed like anyone else - last.',
+        ['Tank Heal'] = 'If the spell or the /HealPct is wrong, the tank is healed too late, or the healer casts all the time and runs out of mana.',
+        ['Important Bot'] = 'If the name is wrong, that toon is not watched after the tank.',
+        ['Important Heal'] = 'If the spell or the /HealPct is wrong, the important toons are healed too late.',
+        ['Group Heal'] = 'If the spell or the /HealPct is wrong, the group heal fires too late - or all the time, and the healer runs dry.',
+        ['Number Of Injured Members For Group Heal'] = 'Too high and the group heal almost never fires; too low and it fires for one scratched toon.',
+        ['Party Heal'] = 'If the spell is wrong, group members outside your network are never healed.',
+        ['Heal Over Time Spell'] = 'If the spell is wrong, nobody gets the heal-over-time.',
+        ['All Heal'] = 'If the spell is wrong, bots outside the group are never healed.',
+        ['XTarget Heal'] = 'If the spell is wrong, people on extended targets are never healed.',
+        ['Pet Owner'] = 'If the name is wrong, that pet is never healed.',
+        ['Pet Heal'] = 'If the spell is wrong, the pet is never healed.',
+        ['Emergency Heal'] = 'If the spell or the /HealPct is wrong, nothing cancels the cast to save the tank in time.',
+        ['Emergency Group Heal'] = 'If the spell or the /HealPct is wrong, nobody is saved when the whole group drops at once.',
+    },
+    ['Bando Buff'] = {
+        ['Enabled'] = 'If this is off, the weapons never swap.',
+        ['BuffName'] = 'If the name is wrong, the swap never triggers.',
+        ['DebuffName'] = 'If the name is wrong, the swap never triggers.',
+        ['BandoNameWithBuff'] = 'If the name is wrong, the wrong weapons come out.',
+        ['BandoNameWithoutBuff'] = 'If the name is wrong, the wrong weapons come out.',
+        ['BandoNameWithoutDeBuff'] = 'If the name is wrong, the wrong weapons come out.',
+    },
+    ['Startup Commands'] = {
+        ['Command'] = 'A wrong command here runs every time E3 starts.',
+    },
+}
+
+-- One plain line for each class's own section ([Paladin], [Cleric], ...): what that class's settings do.
+K.classWhat = {
+    Bard = 'Bard-only settings: songs and tricks only a bard can use.',
+    Beastlord = 'Beastlord-only settings: pet and warder tricks only a beastlord can use.',
+    Berserker = 'Berserker-only settings: frenzy tricks only a berserker can use.',
+    Cleric = 'Cleric-only settings: divine tricks only a cleric can use.',
+    Druid = 'Druid-only settings: nature tricks only a druid can use.',
+    Enchanter = 'Enchanter-only settings: mez and charm tricks only an enchanter can use.',
+    Magician = 'Magician-only settings: pet and summoning tricks only a magician can use.',
+    Monk = 'Monk-only settings: martial tricks only a monk can use.',
+    Necromancer = 'Necromancer-only settings: lifetap and pet tricks only a necromancer can use.',
+    Paladin = 'Paladin-only settings: holy tricks only a paladin can use.',
+    Ranger = 'Ranger-only settings: archery and nature tricks only a ranger can use.',
+    Rogue = 'Rogue-only settings: backstab and poison tricks only a rogue can use.',
+    ['Shadow Knight'] = 'Shadow Knight-only settings: dark tricks only a shadow knight can use.',
+    Shaman = 'Shaman-only settings: slow, heal and ward tricks only a shaman can use.',
+    Warrior = 'Warrior-only settings: defensive tricks only a warrior can use.',
+    Wizard = 'Wizard-only settings: damage tricks only a wizard can use.',
+}
+
 -- Class sections (for example [Paladin] Auto-Yaulp, [Cleric] Divine Arbitration) hold that class's own automation.
 K.classSections = { Bard = true, Beastlord = true, Berserker = true, Cleric = true, Druid = true, Enchanter = true, Magician = true,
     Monk = true, Necromancer = true, Paladin = true, Ranger = true, Rogue = true, ['Shadow Knight'] = true, Shaman = true, Warrior = true, Wizard = true }
@@ -325,15 +552,40 @@ K.tips = {
 local function norm(s) return (tostring(s or ''):lower():gsub('%s+', '')) end
 K.norm = norm
 
-local bySection, byKey = nil, nil
+local bySection, byKey, bySectionWrong, byKeyWrong = nil, nil, nil, nil
 local function build()
     if bySection then return end
-    bySection, byKey = {}, {}
+    bySection, byKey, bySectionWrong, byKeyWrong = {}, {}, {}, {}
     for _, sec in ipairs(K.sections) do
         bySection[norm(sec.name)] = sec
         byKey[norm(sec.name)] = {}
         for _, k in ipairs(sec.keys or {}) do byKey[norm(sec.name)][norm(k.key)] = k end
     end
+    for name, text in pairs(K.sectionWrongText or {}) do bySectionWrong[norm(name)] = text end
+    for secName, keys in pairs(K.keyWrongText or {}) do
+        byKeyWrong[norm(secName)] = {}
+        for key, text in pairs(keys) do byKeyWrong[norm(secName)][norm(key)] = text end
+    end
+end
+
+-- what goes wrong if a section is wrong (nil when there is nothing to say)
+function K.sectionWrong(name)
+    build()
+    return bySectionWrong[norm(name)]
+end
+
+-- what goes wrong if a setting is wrong (nil when there is nothing to say)
+-- old-style numbered keys (Ability#1) count as their base key
+function K.keyWrong(sectionName, key)
+    build()
+    local list = byKeyWrong[norm(sectionName)]
+    if not list then return nil end
+    return list[norm(key)] or list[norm((tostring(key):gsub('#%d+$', '')))]
+end
+
+-- the plain one-liner for a class's own section ([Paladin], [Cleric], ...)
+function K.classLine(name)
+    return K.classWhat[tostring(name)]
 end
 
 function K.section(name)

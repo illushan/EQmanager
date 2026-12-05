@@ -47,10 +47,10 @@ function R:resolve(name)
   local me = self:meName()
   if selfName(name) then return { name = me, owner = me, kind = 'pc', me = true, class = self.api.myClass and self.api.myClass() or nil } end
   if name == me then return { name = me, owner = me, kind = 'pc', me = true, class = self.api.myClass and self.api.myClass() or nil } end
-  -- "Tank`s pet" / "Tank's warder"
+  -- "Tankard`s pet" / "Tankard's warder"
   local own = name:match("^(.+)[`']s pet$") or name:match("^(.+)[`']s warder$") or name:match("^(.+)[`']s ward$") or name:match("^(.+)[`']s companion$")
   if own then self.petNames[own] = self.petNames[own] or name; return { name = name, owner = own, kind = 'pet' } end
-  -- any other "Bard`s doppelganger", "Cleric`s familiar": a player's name, then `s, then a thing = something that player owns
+  -- any other "Bardly`s doppelganger", "Healy`s familiar": a player's name, then `s, then a thing = something that player owns
   local owner2 = name:match("^(%u[%a]+)[`']s .+$")
   if owner2 and not owner2:find(' ', 1, true) then
     local o = self:resolve(owner2)

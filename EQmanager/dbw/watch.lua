@@ -10,7 +10,9 @@
   script starts again everything is folded into  Dumps\Progressive dumps\Progressive file.txt.
   New in this version: what each toon's own chat shows it used ("<Selo's Kick>", "You begin casting ..."), with the
   ini line each belongs to and the damage right after; and every 5 seconds in combat, for each ini line, whether it was
-  ready and whether its Ifs condition was true - so a line that never fires shows WHY.
+  ready and whether its Ifs condition was true - so a line that never fires shows WHY. Each toon's part also lists
+  the Lua scripts running on its own box, so the driver can tell which toon is missing one (Turbo, TurboGear,
+  AdventureTime).
 
   It only reads and writes its own files. It never casts, targets or changes anything in game.
 ]]
@@ -220,6 +222,21 @@ local P = { dmg = 0, melee = 0, spell = 0, dot = 0, heal = 0, healIn = 0, taken 
 local fightP, fightInfo = {}, {}
 local buffSeen, buffSeenOrder = {}, {}
 local evars, evarNames = {}, { 'UseDeathSaves', 'ShouldTaunt', 'NoAETaunt', 'AutoSaves', 'NeedOrb' }
+-- your crew's own E3 switches come from personal.lua (its switches = { { var = ... } } and watchSwitches = { ... }),
+-- so nothing about one crew is written into the shared code
+do
+    local dir = (debug.getinfo(1, 'S').source or ''):gsub('^@', ''):gsub('[/\\][^/\\]*$', ''):gsub('[/\\]dbw$', '')
+    pcall(function()
+        local f = loadfile(dir .. '/personal.lua')
+        local pers = f and f()
+        if type(pers) ~= 'table' then return end
+        local seen = {}
+        for _, n in ipairs(evarNames) do seen[n] = true end
+        local function add(n) n = tostring(n or ''); if n ~= '' and not seen[n] then seen[n] = true; evarNames[#evarNames + 1] = n end end
+        for _, sw in ipairs(type(pers.switches) == 'table' and pers.switches or {}) do if type(sw) == 'table' then add(sw.var) end end
+        for _, n in ipairs(type(pers.watchSwitches) == 'table' and pers.watchSwitches or {}) do add(n) end
+    end)
+end
 local invText, invAt, spellText = '', 0, ''
 local function addTo(t, k, v) t[k] = (t[k] or 0) + v end
 -- group parse from MY chat: everyone in the group, as this client sees them (the driver's copy goes in the report)
@@ -273,7 +290,7 @@ local function ownerOf(name)
     if not name then return nil end
     local m = memberOf(name)
     if m then return m end
-    local o = name:match("^(.-)`s ")                       -- "Berserker`s familiar", "Cleric`s warder"
+    local o = name:match("^(.-)`s ")                       -- "Zerky`s familiar", "Healy`s warder"
     if o and members[o] then return o end
     local now = os.time()
     local c = petOwner[name]
@@ -409,8 +426,8 @@ mq.event('e3watch_you', '#*#You #*# for #*# point#*#', function(line)
     end
 end)
 -- Lazarus prints heals and spell damage in third person with the caster's name, e.g.
---   "Cleric has healed Tank for 6468 points of damage. (Word of Vivification)"
---   "Shaman hit Shaman for 870 points of non-melee damage. (Honed Mana Conversion)"
+--   "Healy has healed Tankard for 6468 points of damage. (Word of Vivification)"
+--   "Shammy hit Shammy for 870 points of non-melee damage. (Honed Mana Conversion)"
 local function selfName(n) return n == ME or n == 'himself' or n == 'herself' or n == 'itself' end
 mq.event('e3watch_healed', '#*# has healed #*# for #*# point#*#', function(line)
     local healer, tgt, amt, sp = line:match('^(%S+) has healed (.-) for (%d+) points? of damage%.?%s*%((.-)%)')
@@ -439,7 +456,7 @@ end)
 mq.event('e3watch_critheal', '#*#perform#*# an exceptional heal!#*#', function(line)
     if line:find('^You perform') or line:find('^' .. ME .. ' performs') then P.crits = P.crits + 1 end
 end)
--- third-person DoTs: "a mob has taken 5300 damage from Shaman by Blood of Yoppa."  /  "Tank has taken 961 damage from a mob by Blood of Saryrn."
+-- third-person DoTs: "a mob has taken 5300 damage from Shammy by Blood of Yoppa."  /  "Tankard has taken 961 damage from a mob by Blood of Saryrn."
 mq.event('e3watch_dot3', '#*# has taken #*# damage from #*# by #*#', function(line)
     local victim, amt, caster, sp = line:match('^(.-) has taken (%d+) damage from (.-) by (.-)%.?$')
     amt = tonumber(amt)
@@ -462,7 +479,7 @@ end)
 -- everyone's melee, spells and heals as seen in my chat (for the group parse)
 mq.event('e3watch_gmelee', '#*# for #*# points of damage.', function(line)
     -- "<who> <verb> <target> for N points of damage."  (who can be a toon, or a toon's pet with a one-word name)
-    local who, verb, tgt, amt = line:match("^(%S+`s %S+) (%a+) (.-) for (%d+) points? of damage%.$")       -- "Cleric`s familiar bites ..."
+    local who, verb, tgt, amt = line:match("^(%S+`s %S+) (%a+) (.-) for (%d+) points? of damage%.$")       -- "Healy`s familiar bites ..."
     if not who then who, verb, tgt, amt = line:match('^(%S+) (%a+) (.-) for (%d+) points? of damage%.$') end
     if not who or who == ME then return end                         -- my own melee is counted from "You ..."
     local m = ownerOf(who)
@@ -933,6 +950,24 @@ local function snapshotInventory()
 end
 
 -- ---------- this toon's part of the report ----------
+-- the Lua scripts running on this box right now (its own /lua ps list), lower case and sorted,
+-- so the driver can tell which toon is missing one. Only scripts actually running (or paused) count.
+local function runningScripts()
+    local names, seen = {}, {}
+    local pids = safe(function() return mq.TLO.Lua.PIDs() end)
+    if pids then
+        for pid in tostring(pids):gmatch('%d+') do
+            local n = safe(function() return mq.TLO.Lua.Script(tonumber(pid)).Name() end)
+            local st = safe(function() return mq.TLO.Lua.Script(tonumber(pid)).Status() end)
+            if n and n ~= '' and st and (tostring(st):upper() == 'RUNNING' or tostring(st):upper() == 'PAUSED') then
+                local low = n:lower()
+                if not seen[low] then seen[low] = true; names[#names + 1] = low end
+            end
+        end
+    end
+    table.sort(names)
+    return names
+end
 local function partText()
     if inFight then -- show the fight in progress without ending it
     end
@@ -944,6 +979,7 @@ local function partText()
     A(string.format('logging since %s (%d min)   fights %d   deaths %d   flags %d   in combat now: %s',
         os.date('%H:%M', START), math.floor((now - START) / 60), fightN, deaths, #flagOrder, combat))
     A('ini: ' .. iniCheck)
+    A('-- LUA SCRIPTS RUNNING HERE: ' .. table.concat(runningScripts(), ', '))
     A('-- FLAGS (things that look wrong)')
     if #flagOrder == 0 then A('   none') end
     for _, k in ipairs(flagOrder) do
@@ -1165,16 +1201,23 @@ local function writeReport()
         i = j
     end
     A('   burns seen (burn-only lines, grouped within 15s): ' .. ((#calls > 0) and table.concat(calls, '; ') or 'none'))
-    -- double cures: the two toons curing the most, curing within 3 seconds of each other
-    local ranked = {}
-    for n, d in pairs(data) do if d.cures and #d.cures > 0 then ranked[#ranked + 1] = { n = n, c = d.cures } end end
-    table.sort(ranked, function(a, b) return #a.c > #b.c end)
-    local c1, c2 = ranked[1] and ranked[1].c or {}, ranked[2] and ranked[2].c or {}
-    local n1, n2 = ranked[1] and ranked[1].n or '-', ranked[2] and ranked[2].n or '-'
-    local dbl = {}
-    for _, a in ipairs(c1) do for _, b in ipairs(c2) do if math.abs(a - b) <= 3 then dbl[#dbl + 1] = os.date('%H:%M:%S', a) break end end end
-    A(string.format('   cures: %s %d, %s %d, both within 3s of each other %d%s', n1, #c1, n2, #c2, #dbl,
-        (#dbl > 0) and (' at ' .. table.concat(dbl, ', ')) or ''))
+    -- double cures: any two toons that cast cures, curing within 3 seconds of each other (wasted cures)
+    local curers = {}
+    for _, n in ipairs(rosterNames) do
+        local c = data[n] and data[n].cures or {}
+        if #c > 0 then curers[#curers + 1] = { name = n, list = c } end
+    end
+    if #curers == 0 then A('   cures: none cast') end
+    if #curers == 1 then A(string.format('   cures: %s %d', curers[1].name, #curers[1].list)) end
+    for i = 1, #curers do
+        for j = i + 1, #curers do
+            local a, b = curers[i], curers[j]
+            local dbl = {}
+            for _, x in ipairs(a.list) do for _, y in ipairs(b.list) do if math.abs(x - y) <= 3 then dbl[#dbl + 1] = os.date('%H:%M:%S', x) break end end end
+            A(string.format('   cures: %s %d, %s %d, both within 3s of each other %d%s', a.name, #a.list, b.name, #b.list, #dbl,
+                (#dbl > 0) and (' at ' .. table.concat(dbl, ', ')) or ''))
+        end
+    end
     local dd = {}
     for _, n in ipairs(rosterNames) do local t = roster[n] if t and tonumber(t.deaths or 0) > 0 then dd[#dd + 1] = n .. ' x' .. t.deaths end end
     A('   deaths: ' .. ((#dd > 0) and table.concat(dd, ', ') or 'none'))

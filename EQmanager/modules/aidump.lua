@@ -2,7 +2,7 @@
   One dump for the AI - everything EQmanager and DPS and Bot watcher know, in ONE file to upload:
     <dump folder>\EQmanager - everything for the AI.txt
   What goes in (tick what you want; each shows its size): the report, Troubleshoot, every toon
-  (stats with caps, #mystats, suggestions, upgrades weighed), the Progressive file (every session;
+  (stats with caps, suggestions, upgrades weighed), the Progressive file (every session;
   it already holds the bot watcher report and each toon's bot watcher file, so those are not added
   twice), your roster's E3 inis, the Lua tools' summaries (their full code only if ticked), a list of
   the dump folder, and the older dumps rolled in.
@@ -148,7 +148,7 @@ local function make(cfg, core)
     end
     fromTab(a.report, core.shared.reportLines, 'EQMANAGER REPORT (setup, folders, tools, plugins, files)', 'Report', lines)
     fromTab(a.trouble, core.shared.troubleText, 'TROUBLESHOOT (every problem found)', 'Troubleshoot')
-    fromTab(a.toons, core.shared.toonsText, 'EVERY TOON (stats and caps, #mystats, suggestions, upgrades weighed)', 'Toons')
+    fromTab(a.toons, core.shared.toonsText, 'EVERY TOON (stats and caps, suggestions, upgrades weighed)', 'Toons')
     if a.progressive then
         local t = core.readFile(dump .. PROG .. '/Progressive file.txt')
         local fromOld = nil
@@ -474,7 +474,7 @@ local function draw(ctx)
     ImGui.TextColored(0.52, 0.86, 0.62, 1, esc(core.withIcon('FA_ARCHIVE', 'What goes in the one dump')))
     check(cfg, core, a, 'report', 'The report (setup, folders, tools, plugins, files)', nil)
     check(cfg, core, a, 'trouble', 'Troubleshoot (every problem found)', nil)
-    check(cfg, core, a, 'toons', 'Every toon (stats and caps, #mystats, suggestions, upgrades weighed)', nil)
+    check(cfg, core, a, 'toons', 'Every toon (stats and caps, suggestions, upgrades weighed)', nil)
     check(cfg, core, a, 'progressive', 'DPS and Bot watcher: every session (the Progressive file)', S.progressive,
         'It already holds the bot watcher report and each toon\'s bot watcher file, so those are not added again.')
     check(cfg, core, a, 'inis', 'Your roster\'s E3 inis', S.inis)

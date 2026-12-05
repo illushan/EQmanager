@@ -19,7 +19,7 @@ local KNOWN = {
     turbowares = { name = 'TurboWares', toggle = '/turbowares', how = 'turns its window at merchants on or off' },
     ['eqmanager/dbw'] = { name = 'DPS and Bot watcher - DPS window', toggle = '/dbw', how = 'shows or hides it', inEQm = 'DPS & bots > Live DPS', tab = 'livedps' },
     ['eqmanager/dbw/watch'] = { name = 'DPS and Bot watcher - Bot watcher window', toggle = '/e3watch gui', how = 'shows or hides it', inEQm = 'DPS & bots > Bots', tab = 'bots' },
-    turbogear = { name = 'TurboGear', note = 'its own minimize button makes it a small icon (TurboGear\'s mini icon); no hide command in its code' },
+    turbogear = { name = 'TurboGear', show = '/tgear show', hide = '/tgear hide' },
     turbogear_bg = { name = 'TurboGear (background)', note = 'no window - it runs in the background' },
     turbo = { name = 'Turbo', note = 'no hide command in its code (/turbo is its hitch log)' },
     turbomobs = { name = 'TurboMobs', note = 'no hide command found in its code' },
@@ -57,7 +57,11 @@ local function draw(ctx)
         ImGui.PushID('win' .. i)
         ImGui.Text(esc(k and k.name or n))
         ImGui.SameLine(250)
-        if k and k.toggle then
+        if k and k.show then
+            if ImGui.SmallButton(esc('Show (' .. k.show .. ')')) then core.runHere(k.show); st.msg = (k.name or n) .. ': ' .. k.show end
+            ImGui.SameLine()
+            if ImGui.SmallButton(esc('Hide (' .. k.hide .. ')')) then core.runHere(k.hide); st.msg = (k.name or n) .. ': ' .. k.hide end
+        elseif k and k.toggle then
             if ImGui.SmallButton(esc('Show / hide (' .. k.toggle .. ')')) then core.runHere(k.toggle); st.msg = (k.name or n) .. ': ' .. k.toggle .. ' - ' .. (k.how or '') end
             if ImGui.IsItemHovered() then ImGui.SetTooltip(esc(k.toggle .. ' ' .. (k.how or '') .. ' (read from its code).')) end
             if k.inEQm then

@@ -60,6 +60,80 @@ end
 ---------------------------------------------------------------------------
 -- Finding the problems
 ---------------------------------------------------------------------------
+-- TurboGear's repair, step by step from the tick: stop TurboGear and its helper on every toon (they all use the
+-- one database file, and Windows will not delete a file another toon has open), wait, back up the database and its
+-- -wal/-shm/-journal files, delete them and check they are gone, then start TurboGear here (it builds a new one)
+local tgfix = nil
+local function tgFiles(core)
+    local db = core.configDir .. '/turbogear_cache.db'
+    return { db, db .. '-wal', db .. '-shm', db .. '-journal' }
+end
+local function tgRepairStart(core)
+    tgfix = { step = 1, at = os.time(), log = {}, failed = {} }
+end
+local function tgRepairTick(core)
+    if not tgfix or tgfix.step == 0 then return end
+    if tgfix.step == 1 then tgfix.changed = true end
+    local function say(t) tgfix.log[#tgfix.log + 1] = os.date('%H:%M:%S ') .. t end
+    tgfix.changed = true
+    if tgfix.step == 1 then
+        core.sendAll('/lua stop turbogear')
+        core.sendAll('/lua stop turbogear_bg')
+        say('Stopped TurboGear and its helper on every toon.')
+        tgfix.step, tgfix.at = 2, os.time()
+    elseif tgfix.step == 2 and os.time() - tgfix.at < 6 then
+        tgfix.changed = nil
+    elseif tgfix.step == 2 and os.time() - tgfix.at >= 6 then
+        local dir = core.dumpDir() .. '/Backups/TurboGear/' .. os.date('%Y-%m-%d %H-%M-%S')
+        core.ensureDir(dir)
+        for _, f in ipairs(tgFiles(core)) do
+            if core.fileExists(f) then
+                local name = f:match('[^/\\]+$')
+                core.copyFile(f, dir .. '/' .. name)
+                os.remove(f)
+                if core.fileExists(f) then tgfix.failed[#tgfix.failed + 1] = name else say('Backed up and removed ' .. name .. '.') end
+            end
+        end
+        tgfix.backup = dir
+        if #tgfix.failed > 0 then
+            say('Could not remove ' .. table.concat(tgfix.failed, ', ') .. ': something still has it open - a toon EQmanager could not reach, or TurboGear on your other PC if both use this folder. Close it there and press the button again.')
+            tgfix.step = 0; tgfix.done = false
+        else
+            core.runHere('/lua run turbogear')
+            say('Started TurboGear here: it builds a new database. The old one is in ' .. core.winPath(dir) .. '.')
+            tgfix.step = 0; tgfix.done = true
+        end
+    end
+end
+
+-- what TurboGear prints when it fails (MacroQuest's chat), kept for Troubleshoot and the one dump
+local tgSaid = {}
+local function tgCollector()
+    if tgSaid.on then return end
+    tgSaid.on = true
+    local mq = require('mq')
+    local words = { 'error', 'malformed', 'failed', 'cannot', 'could not', 'attempt to', 'stack traceback', 'not open', 'locked', 'corrupt', 'no such' }
+    local function seen(line)
+        line = tostring(line or '')
+        local l = line:lower()
+        if not l:find('turbogear', 1, true) and not l:find('turbo gear', 1, true) and not l:find('store_backend_sqlite', 1, true) then return end
+        local last = tgSaid[#tgSaid]
+        if last and last.line == line:sub(1, 300) and os.time() - last.t <= 2 then return end   -- the same line through two patterns
+        for _, w in ipairs(words) do
+            if l:find(w, 1, true) then
+                tgSaid[#tgSaid + 1] = { t = os.time(), line = line:sub(1, 300) }
+                tgSaid.changed = true
+                while #tgSaid > 15 do table.remove(tgSaid, 1) end
+                return
+            end
+        end
+    end
+    for i, pat in ipairs({ '#1#turbogear#2#', '#1#TurboGear#2#', '#1#Turbogear#2#', '#1#store_backend_sqlite#2#' }) do
+        pcall(mq.unevent, 'eqm_tg' .. i)
+        pcall(mq.event, 'eqm_tg' .. i, pat, function(line) seen(line) end)
+    end
+end
+
 local function findAll(cfg, core)
     local L = {}
     -- E3 inis: each toon's own check (the E3 inis tab's "Check this ini")
@@ -149,16 +223,102 @@ local function findAll(cfg, core)
             end
         end
     end
-    -- a scan or #mystats that never got to "done": the toon most likely crashed in that part
+    -- each toon's Lua scripts, as its own bot watcher reported them in its part: flag the
+    -- tools that should be running on every toon but are not on that one. The list comes
+    -- from the session being played in the Progressive file (the live report while it is
+    -- not there yet); it is only read while DPS and Bot watcher is running here, and a
+    -- toon whose part is old is not flagged here at all - "not reporting" above already
+    -- says it, and its script list is out of date (a toon that crashed on load keeps its
+    -- last part, getting older every minute, so its list is what ran before the crash).
+    -- Turbo and TurboGear on this toon are already covered in Scripts above, so they are
+    -- only flagged here on the other toons; the bot watcher itself needs no flag of its
+    -- own - a toon whose watcher is down has no fresh part, which is the "not reporting"
+    -- warning above. A toon on an older watcher (no script line in its part) is skipped.
+    if running['eqmanager/dbw'] then
+        local botText = nil
+        local prog = core.readFile(dbw .. '/Progressive dumps/Progressive file.txt')
+        if prog then
+            local playAt = prog:find('== THE SESSION BEING PLAYED, IN FULL', 1, true)
+            if playAt then
+                local b0, b1 = prog:find('######## BOTREPORT: [^\n]- ########\r?\n', playAt)
+                if b0 then
+                    local e0 = prog:find('######## END BOTREPORT:', b1, true)
+                    if e0 then botText = prog:sub(b1 + 1, e0 - 1) end
+                end
+            end
+        end
+        if not botText then botText = rep end
+        if botText then
+            local wy, wmo, wd, wh, wmi, ws = botText:match('written (%d+)-(%d+)-(%d+) (%d+):(%d+):(%d+)')
+            local writtenAt = (wy and os.time({ year = tonumber(wy), month = tonumber(wmo), day = tonumber(wd), hour = tonumber(wh), min = tonumber(wmi), sec = tonumber(ws) })) or nil
+            local function hasScript(list, want)
+                for name in (list or ''):gmatch('[^,]+') do
+                    local n = trim(name:lower())
+                    local seg = n:match('([^/]+)$') or n
+                    if want == 'watch' then
+                        if seg == 'watch' then return true end
+                    elseif want == 'adventuretime' then
+                        if n:match('^adventuretime') then return true end
+                    elseif want == 'turbo' then
+                        if seg == 'turbo' or seg:match('^turbo%s') or n:match('^turbo/') then return true end
+                    elseif want == 'turbogear' then
+                        if seg == 'turbogear' or seg:match('^turbogear[_ ]') then return true end
+                    end
+                end
+                return false
+            end
+            local meLow = (core.me() and core.me():lower()) or ''
+            local who, at, scripts = nil, nil, nil
+            local function checkToon()
+                if not who or not scripts or scripts == '' then return end
+                if reported[who:lower()] then return end        -- its live file is old: "not reporting" already says it
+                if writtenAt and at then
+                    local ph, pm, ps = at:match('(%d+):(%d+):(%d+)')
+                    if ph then
+                        local partAt = os.time({ year = tonumber(wy), month = tonumber(wmo), day = tonumber(wd), hour = tonumber(ph), min = tonumber(pm), sec = tonumber(ps) })
+                        if partAt > writtenAt then partAt = partAt - 86400 end   -- the part is from before midnight
+                        if writtenAt - partAt > 300 then return end  -- its part is old: a crashed toon's last list, not what runs now
+                    end
+                end
+                local isMe = who:lower() == meLow
+                if not hasScript(scripts, 'adventuretime') then
+                    add(L, { level = 'warn', area = 'Bots', title = who .. ': AdventureTime is not running on this toon',
+                        detail = 'AdventureTime is the one that rezzes the group and hands out death saves. Without it on this toon, a death here means running back or a rez by hand.',
+                        fixes = { { label = 'Start AdventureTime there', fn = function() core.sendTo(who, '/lua run adventuretime') end } } })
+                end
+                -- (no Turbo check on bots: bots run only TurboGear's helper, turbogear_bg - Turbo itself runs on the driver,
+                -- where its windows are. The crew's dump of 2026-12-04: every bot ran turbogear_bg, one ran turbo too.)
+                if not isMe and not hasScript(scripts, 'turbogear') then
+                    add(L, { level = 'warn', area = 'Bots', title = who .. ': TurboGear\'s helper is not running on this toon',
+                        detail = 'Neither TurboGear nor its helper (turbogear_bg) is running here. The helper shares this toon\'s gear with the group, so without it this toon\'s gear is not shared and its best-in-slot list is not kept. Starting the helper again is safe.',
+                        fixes = { { label = 'Start TurboGear\'s helper there', fn = function() core.sendTo(who, '/lua run turbogear_bg') end } } })
+                end
+            end
+            for line in (botText .. '\n'):gmatch('([^\n]*)\n') do
+                line = line:gsub('\r$', '')
+                local n, t = line:match('^### (%S+) %([^)]*%)%s+%S+%s+reported (%d+:%d+:%d+)')
+                if n then checkToon(); who, at, scripts = n, t, nil
+                elseif line:match('^### ') then checkToon(); who, at, scripts = nil, nil, nil
+                else
+                    local list = line:match('^%-%- LUA SCRIPTS RUNNING HERE: (.*)$')
+                    if list and who then scripts = list end
+                end
+            end
+            checkToon()
+        end
+    end
+    -- a scan that never got to "done": the toon most likely crashed in that part
     local prog = core.dumpDir() .. '/Scans/progress'
     for _, f in ipairs(core.listDir(prog)) do
         local text = core.readFile(prog .. '/' .. f) or ''
         local who = f:match('^(.-)%.txt$') or f
         local what = text:match('^(.-) at ') or text
         local at = core.modTime(prog .. '/' .. f) or os.time()
-        if not text:find(' done at ', 1, true) and not text:find('saving the scan', 1, true) and os.time() - at > 120 then
-            add(L, { level = 'error', area = 'Bots', title = string.format('%s stopped during %s (%s)', who:gsub(' mystats$', ''), what, os.date('%m-%d %H:%M', at)),
-                detail = 'That toon most likely crashed or was closed in that part. Turn the part off in Toons > Scan options (or leave #mystats off), and upload the one dump so the AI can look at it.',
+        -- (old #mystats runs left "<toon> mystats.txt" here: #mystats is gone, so those are not problems any more)
+        local old = who:lower():find(' mystats$') ~= nil or tostring(what):lower():find('mystats', 1, true) ~= nil
+        if not old and not text:find(' done at ', 1, true) and not text:find('saving the scan', 1, true) and os.time() - at > 120 then
+            add(L, { level = 'error', area = 'Bots', title = string.format('%s stopped during %s (%s)', who, what, os.date('%m-%d %H:%M', at)),
+                detail = 'That toon most likely crashed or was closed in that part. Turn the part off in Toons > Scan options, and upload the one dump so the AI can look at it.',
                 fixes = { { label = 'Open Toons', fn = function() core.goTab('toons') end } } })
         end
     end
@@ -245,6 +405,23 @@ local function findAll(cfg, core)
         end
     end
 
+    -- the repair, while it runs and after
+    if tgfix then
+        local lvl = (tgfix.step ~= 0) and 'info' or (tgfix.done and 'info' or 'error')
+        add(L, { level = lvl, area = 'Scripts', title = (tgfix.step ~= 0) and 'Repairing TurboGear\'s database...' or (tgfix.done and 'TurboGear\'s database was rebuilt' or 'TurboGear\'s repair could not finish'),
+            detail = table.concat(tgfix.log, '\n'),
+            fixes = tgfix.done and { { label = 'Start TurboGear\'s helper on the other toons', fn = function() core.sendAll('/lua run turbogear_bg') end } } or nil })
+    end
+    -- what TurboGear printed when it failed (caught from MacroQuest's chat)
+    if #tgSaid > 0 then
+        local lines = {}
+        for i = math.max(1, #tgSaid - 4), #tgSaid do lines[#lines + 1] = os.date('%H:%M ', tgSaid[i].t) .. tgSaid[i].line end
+        local corrupt = false
+        for _, x in ipairs(tgSaid) do if x.line:lower():find('malformed', 1, true) or x.line:lower():find('corrupt', 1, true) then corrupt = true end end
+        add(L, { level = 'error', area = 'Scripts', title = 'TurboGear reported a problem (' .. #tgSaid .. ' line' .. (#tgSaid == 1 and '' or 's') .. ')',
+            detail = table.concat(lines, '\n') .. (corrupt and '\nIts database is damaged: Repair it rebuilds it.' or '\nPut it in the file for the AI to find out why.'),
+            fixes = corrupt and { { label = 'Repair it (stop TurboGear everywhere, back up, rebuild)', fn = function() tgRepairStart(core) end } } or nil })
+    end
     -- TurboGear: its folder, the library it cannot load without, its files, and whether it is running.
     -- (It is a separate tool, not part of EQmanager; Troubleshoot only exempted it from the duplicate warning before.)
     local tgDir = core.luaDir .. '/turbogear'
@@ -281,12 +458,7 @@ local function findAll(cfg, core)
                 if bad then
                     add(L, { level = 'error', area = 'Scripts', title = 'TurboGear\'s gear database is corrupt (database disk image is malformed)',
                         detail = 'TurboGear dies at start reading ' .. dbPath .. ' (' .. tostring(why) .. '). Back it up, delete the .db (not TurboGear_cache.lua), and start TurboGear again - it rebuilds the database from the helpers on each box.',
-                        fixes = { { label = 'Back it up and rebuild it', fn = function()
-                            local stamp = os.date('%Y-%m-%d')
-                            core.copyFile(dbPath, dbPath .. '.corrupt-' .. stamp)
-                            os.remove(dbPath)
-                            core.runHere('/lua run turbogear')
-                        end } } })
+                        fixes = { { label = 'Repair it (stop TurboGear everywhere, back up, rebuild)', fn = function() tgRepairStart(core) end } } })
                 end
             end
         end
@@ -341,6 +513,18 @@ local function findAll(cfg, core)
                 fixes = { { label = 'Stop it here', fn = function() core.runHere('/lua stop ' .. name) end },
                           { label = 'Stop it on every toon', fn = function() core.send('/lua stop ' .. name) end } } })
         end
+    end
+
+    -- where Fight stats found its fights (every history file, and what is in each) - for the one dump
+    local fsrc = core.shared.fightSources
+    if type(fsrc) == 'table' and type(fsrc.sources) == 'table' then
+        local lines = {}
+        for _, x in ipairs(fsrc.sources) do
+            lines[#lines + 1] = string.format('%s: %d session(s), %d fight(s) in it, %d new', tostring(x.label), x.sessions or 0, x.inFile or x.fights or 0, x.fights or 0)
+        end
+        add(L, { level = 'info', area = 'Bots', title = string.format('Fight history: %d fight(s) from %d file(s)', fsrc.total or 0, #fsrc.sources),
+            detail = (#lines > 0 and table.concat(lines, '\n') or 'No history file found.') .. '\n(Fight stats > History files found has the same list.)',
+            fixes = { { label = 'Open Fight stats', fn = function() core.goTab('fightstats') end } } })
     end
 
     -- a newer EQmanager is out (Setup > Updates found it)
@@ -501,7 +685,7 @@ local function findAll(cfg, core)
         if type(d) == 'table' and (tonumber(d.version) or 1) < 3 then old[#old + 1] = tostring(d.name or f) end
     end
     if #old > 0 then
-        add(L, { level = 'info', area = 'Setup', title = 'Old scans (no stats, AAs or #mystats): ' .. table.concat(old, ', '),
+        add(L, { level = 'info', area = 'Setup', title = 'Old scans (no stats or AAs): ' .. table.concat(old, ', '),
             detail = 'Scan them again for the Toons and Inventory tabs.', fixes = { { label = 'Scan "Send to"', fn = function() core.send('/lua run EQmanager/scan') end } } })
     end
 
@@ -528,6 +712,15 @@ local function count(core)
 end
 
 local function tick(ctx)
+    pcall(tgCollector)
+    pcall(tgRepairTick, ctx.core)
+    -- show what TurboGear said and how the repair is going straight away (the list is otherwise kept until Check again)
+    if ctx.core.shared.tsRefresh then ctx.core.shared.tsRefresh = nil; st.list = nil end
+    if tgSaid.changed or (tgfix and tgfix.changed) then
+        tgSaid.changed = nil
+        if tgfix then tgfix.changed = nil end
+        st.list = nil
+    end
     local core = ctx.core
     if not core.shared.troubleText then core.shared.troubleText = function() return st.aiText(ctx.cfg, core) end end
     -- every 5 minutes in the background, so the banner's chip can show what was found

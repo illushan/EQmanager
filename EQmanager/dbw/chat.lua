@@ -148,7 +148,7 @@ function C:onBurn(line)
 end
 
 -- ---- 5. red text: a toon's problem ---------------------------------------------------------------------------------------------
--- E3 and MacroQuest print problems in red ("Need a target to 5 Min Burn", "Can't cast ... stacking issues", "<Cleric> DAMAGE! ...").
+-- E3 and MacroQuest print problems in red ("Need a target to 5 Min Burn", "Can't cast ... stacking issues", "<Healy> DAMAGE! ...").
 -- A line is red when it carries MacroQuest's red colour (\ar, \a-r, or a red \a#rrggbb). Should this MacroQuest hand the lines over
 -- without their colours, E3 lines with the usual problem words are taken instead (C.PROBLEM_WORDS).
 C.PROBLEM_WORDS = { 'need a target', "can't cast", 'cannot cast', 'not enough mana', 'out of range', "can't see", 'cannot see', 'not in line of sight',

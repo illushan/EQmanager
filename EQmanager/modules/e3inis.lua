@@ -2,10 +2,10 @@
   E3 inis - an editor for every toon's E3 ini (and E3's general files),
   built to go with E3's own /e3config:
     - sections down the left, the chosen section's lines on the right;
-    - every section and setting explained (E3Next wiki), with its default and
-      the values it takes as buttons;
+    - every section and setting explained (E3Next wiki), with its default, the
+      values it takes as buttons, and what goes wrong if it is wrong;
     - click a line's name to open the line helper: the spell/item/AA/disc and
-      each /Tag|value explained, warnings, the toon's own spells, discs and
+      each /Tag|value explained, what goes wrong if each is wrong, warnings, the toon's own spells, discs and
       clickies as suggestions (from its scan), and buttons to add or remove tags;
     - "Check this ini" lists anything that looks wrong: tags E3 does not list
       for that section, /Ifs names that do not exist, gems past the toon's gem
@@ -123,7 +123,7 @@ local function toonData(core, toon)
     local raw = core.loadData(path)
     local data = nil
     if type(raw) == 'table' then
-        data = { spells = {}, items = {}, discs = {}, numGems = tonumber(raw.numGems) or 0, hasBook = type(raw.book) == 'table' and #raw.book > 0, names = {} }
+        data = { spells = {}, items = {}, discs = {}, gems = {}, numGems = tonumber(raw.numGems) or 0, hasBook = type(raw.book) == 'table' and #raw.book > 0, names = {} }
         local function add(set, n)
             n = trim(n)
             if n ~= '' then
@@ -136,6 +136,13 @@ local function toonData(core, toon)
         for _, d in ipairs(raw.discs or {}) do add(data.discs, d) end
         for _, it in ipairs(raw.items or {}) do if type(it) == 'table' then add(data.items, it.name) end end
         table.sort(data.names, function(a, b) return a:lower() < b:lower() end)
+        -- the gem each spell is memorized in, and the full scan detail (for the line helper's plain sentence
+        -- about what a spell, AA, disc or item is: lib/e3suggest.lua)
+        for _, g in ipairs(raw.gems or {}) do
+            if type(g) == 'table' and g.name and tonumber(g.gem) then data.gems[trim(g.name):lower()] = tonumber(g.gem) end
+        end
+        local SG = lib(core, 'e3suggest')
+        if SG then data.sgT = SG.toonOf(raw) end
     end
     st.scans[key] = { data = data, next = now + 10 }
     return data
@@ -334,6 +341,8 @@ local function drawHelper(cfg, core, K, I, D, secName, ln)
     ImGui.Text(esc(trim(ln.key)))
     if know then
         ImGui.TextWrapped(esc(know.what .. ((know.sure == false) and '  (check this: not on the wiki)' or '')))
+        local wrong = K.keyWrong and K.keyWrong(secName, ln.key)
+        if wrong then ImGui.TextWrapped(esc('If this is wrong: ' .. wrong)) end
         if know.default then ImGui.TextDisabled(esc('Default: ' .. know.default)) end
         if know.values then
             ImGui.Text('Set it to:')
@@ -348,8 +357,15 @@ local function drawHelper(cfg, core, K, I, D, secName, ln)
     if not (sec and sec.spell) then return end
 
     local p = K.parseLine(ln.value)
+    local data = D.entry.toon and toonData(core, D.entry.toon)
     ImGui.Separator()
     ImGui.Text(esc('Fires: ' .. (p.name ~= '' and p.name or '(nothing yet)')))
+    -- one plain sentence about what the named thing is (from the toon's own scan)
+    if p.name ~= '' and data and data.sgT then
+        local SG = lib(core, 'e3suggest')
+        local sent = SG and SG.describe(data.sgT, p.name)
+        if sent then ImGui.TextWrapped(esc(sent)) end
+    end
     for oi, o in ipairs(p.others) do
         ImGui.TextDisabled(esc('  /' .. o .. ' - who it is for (a toon or pet owner name)'))
         ImGui.SameLine()
@@ -371,10 +387,26 @@ local function drawHelper(cfg, core, K, I, D, secName, ln)
             setValue(I, D, ln.id, K.joinLine(p))
             return
         end
+        if info and info.wrong then ImGui.TextWrapped(esc('    If this is wrong: ' .. info.wrong)) end
+    end
+
+    -- what is missing from this line (an item click without /CastType|Item, a memorized spell without /Gem|)
+    if p.name ~= '' and data then
+        local nm = trim(p.name):lower()
+        local hasCastType, hasGem = false, false
+        for _, t in ipairs(p.tags) do
+            if t.k:lower() == 'casttype' then hasCastType = true end
+            if t.k:lower() == 'gem' then hasGem = true end
+        end
+        if data.items[nm] and not hasCastType then
+            ImGui.TextColored(0.96, 0.78, 0.35, 1, esc('! This is an item click with no /CastType|Item: E3 may look for a spell of that name first and skip the click.'))
+        end
+        if data.spells[nm] and not data.items[nm] and data.gems and data.gems[nm] and not hasGem then
+            ImGui.TextColored(0.96, 0.78, 0.35, 1, esc('! This spell is in gem ' .. data.gems[nm] .. ' right now. Add /Gem|' .. data.gems[nm] .. ' so E3 puts it back there if it ever drops out of the gems.'))
+        end
     end
 
     -- warnings for this line
-    local data = D.entry.toon and toonData(core, D.entry.toon)
     local warns = checkLine(core, K, D, secName, ln, data, ifsNames(core, I, D.doc), sectionNames(I, D.doc, 'Events'))
     for _, w in ipairs(warns) do
         if w.level == 'warn' then ImGui.TextColored(0.96, 0.78, 0.35, 1, esc('! ' .. w.text)) else ImGui.TextDisabled(esc('i ' .. w.text)) end
@@ -408,6 +440,7 @@ local function drawHelper(cfg, core, K, I, D, secName, ln)
             end
         end
         if info then ImGui.TextDisabled(esc('/' .. tk .. ': ' .. info.what .. '  e.g. ' .. info.example)) end
+        if info and info.wrong then ImGui.TextWrapped(esc('If this is wrong: ' .. info.wrong)) end
         if tk == 'Ifs' then
             local names = {}
             for _, n in pairs(ifsNames(core, I, D.doc)) do names[#names + 1] = n end
@@ -501,8 +534,10 @@ local function drawSection(cfg, core, K, I, D, sec)
     ImGui.Text(esc(name ~= '' and ('[' .. name .. ']') or '(top of the file)'))
     if know then
         ImGui.TextWrapped(esc(know.what .. ((know.sure == false) and '  (check this: not on the wiki)' or '')))
+        local wrong = K.sectionWrong and K.sectionWrong(name)
+        if wrong then ImGui.TextWrapped(esc('If this is wrong: ' .. wrong)) end
     elseif K.isClassSection(name) then
-        ImGui.TextWrapped('This class\'s own automation settings.')
+        ImGui.TextWrapped(esc((K.classLine and K.classLine(name)) or 'This class\'s own automation settings.'))
     elseif name ~= '' then
         ImGui.TextDisabled('A section E3\'s list does not cover - fine for your own or newer settings.')
     end
@@ -534,7 +569,11 @@ local function drawSection(cfg, core, K, I, D, sec)
             st.addKeyValue = ''
         end
         local k = know.keys[st.addKeyIdx]
-        if k then ImGui.TextDisabled(esc(k.what)) end
+        if k then
+            ImGui.TextDisabled(esc(k.what))
+            local wrong = K.keyWrong and K.keyWrong(name, k.key)
+            if wrong then ImGui.TextWrapped(esc('If this is wrong: ' .. wrong)) end
+        end
     end
 
     -- the line helper
@@ -551,6 +590,77 @@ local function drawSection(cfg, core, K, I, D, sec)
 end
 
 -- For Troubleshoot: check every toon's ini, and open one at a section
+-- suggestions underneath the editor (lib/e3suggest.lua): change, take out (switch off with ;), put in - with why,
+-- and for guesses what would settle them. Do it changes the open ini only; Save writes it (a backup first, as always).
+local function drawSuggestions(cfg, core, K, I, D)
+    local SG = lib(core, 'e3suggest')
+    if not SG then return end
+    local entry = D.entry
+    st.sug = st.sug or {}
+    local c = st.sug[entry.path]
+    local now = os.clock()
+    if not c or now - c.at > 2 then
+        local raw = entry.toon and core.loadData(core.dumpDir() .. '/Scans/' .. entry.toon .. '.lua') or nil
+        local okB, list = pcall(SG.build, I, K, D.doc, SG.toonOf(raw), protector(core, entry))
+        c = { at = now, list = okB and list or {}, err = (not okB) and tostring(list) or nil, scan = raw ~= nil }
+        st.sug[entry.path] = c
+    end
+    cfg.e3sugHide = type(cfg.e3sugHide) == 'table' and cfg.e3sugHide or {}
+    local hideKey = tostring(entry.toon or entry.path):lower()
+    local hidden = cfg.e3sugHide[hideKey] or {}
+    local groups = { { kind = 'change', title = 'Change' }, { kind = 'remove', title = 'Take out (switched off with ;, never deleted)' }, { kind = 'add', title = 'Put in' } }
+    local total = 0
+    for _, x in ipairs(c.list) do if not hidden[x.kind .. '|' .. x.what] then total = total + 1 end end
+    ImGui.Separator()
+    ImGui.TextColored(0.97, 0.83, 0.42, 1, esc(core.withIcon('FA_LIGHTBULB_O', string.format('Suggestions for %s (%d)', tostring(entry.toon or 'this ini'), total))))
+    if c.err then ImGui.TextColored(0.96, 0.46, 0.46, 1, esc('The suggestions could not be worked out: ' .. c.err)) end
+    if not c.scan then ImGui.TextDisabled('No scan for this toon yet: only the ini itself is looked at. Scan it (Play > Database > Scan) for spells, AAs, discs and clickies.') end
+    ImGui.TextDisabled('Do it changes the ini here; nothing is written until you press Save (a backup is made first). Turbo\'s, AdventureTime\'s rez and ToggleMeleeDist lines are never suggested.')
+    for gi, g in ipairs(groups) do
+        local items = {}
+        for i, x in ipairs(c.list) do if x.kind == g.kind and not hidden[x.kind .. '|' .. x.what] then items[#items + 1] = { i = i, x = x } end end
+        if #items > 0 then
+            ImGui.TextColored(0.52, 0.86, 0.62, 1, esc(string.format('%s (%d)', g.title, #items)))
+            for n, it in ipairs(items) do
+                if n > 25 then ImGui.TextDisabled(esc(string.format('... %d more', #items - 25))); break end
+                local x = it.x
+                ImGui.PushID('sg' .. gi .. '_' .. n)
+                ImGui.Bullet()
+                ImGui.SameLine()
+                ImGui.TextWrapped(esc(x.what))
+                ImGui.Indent(18)
+                ImGui.TextDisabled(esc('Why: ' .. tostring(x.why or '')))
+                if x.guess then ImGui.TextColored(0.96, 0.70, 0.35, 1, esc('A guess - ' .. tostring(x.settle or 'check it in game first.'))) elseif x.settle then ImGui.TextDisabled(esc(x.settle)) end
+                if x.action and ImGui.SmallButton('Do it##do') then
+                    local okA, done = pcall(SG.apply, I, D.doc, x, addSection)
+                    if okA and done then
+                        D.msg = 'Done: ' .. x.what .. ' - press Save to write it (a backup is made first).'
+                        if x.section and x.section ~= '' then st.secSel[entry.path] = x.section end
+                        if x.id then st.lineSel[entry.path] = x.id end
+                    else D.msg = 'Could not do it: ' .. tostring(done) end
+                    st.sug[entry.path] = nil
+                end
+                if x.id then
+                    ImGui.SameLine()
+                    if ImGui.SmallButton('Go##go') then st.secSel[entry.path] = x.section; st.lineSel[entry.path] = x.id; st.nameFilter = nil end
+                end
+                ImGui.SameLine()
+                if ImGui.SmallButton('Not this one##no') then
+                    cfg.e3sugHide[hideKey] = cfg.e3sugHide[hideKey] or {}
+                    cfg.e3sugHide[hideKey][x.kind .. '|' .. x.what] = true
+                    core.markDirty()
+                end
+                ImGui.Unindent(18)
+                ImGui.PopID()
+            end
+        end
+    end
+    if total == 0 and c.scan then ImGui.TextDisabled('Nothing to suggest for this ini.') end
+    local nh = 0
+    for _ in pairs(hidden) do nh = nh + 1 end
+    if nh > 0 and ImGui.SmallButton(string.format('Show the %d hidden again##sg_unhide', nh)) then cfg.e3sugHide[hideKey] = nil; core.markDirty() end
+end
+
 local function exposeTo(cfg, core)
     if core.shared.e3CheckAll then return end
     core.shared.e3CheckAll = function()
@@ -799,6 +909,9 @@ local function draw(ctx)
         end
         ImGui.EndTable()
     end
+    -- the suggestions, underneath
+    local ok3, err3 = pcall(drawSuggestions, cfg, core, K, I, D)
+    if not ok3 then ImGui.TextColored(0.96, 0.46, 0.46, 1, esc('Suggestions: ' .. tostring(err3))) end
 end
 
 return {

@@ -1,7 +1,7 @@
 --[[
   Start here - for someone new to EQmanager, and for someone starting over.
     New here         a checklist that ticks itself as you go: folders found, toons
-                     scanned, #mystats, DPS and Bot watcher, nothing to fix, a backup
+                     scanned, DPS and Bot watcher, nothing to fix, a backup
                      of your EQ files, a look picked. Each step has its button.
     Starting over    an advanced character whose setup was lost (a new PC, a wiped
                      folder): everything EQmanager kept, and a button to put each
@@ -60,7 +60,6 @@ local function steps(cfg, core)
     st.nextLook = now + 5
     local n, new = scanCount(core)
     local ms = 0
-    for _, f in ipairs(core.listDir(core.dumpDir() .. '/Scans/mystats')) do if f:match('%.lua$') then ms = ms + 1 end end
     local tc = core.shared.tsCounts or {}
     local L = {
         { done = core.path('game') ~= nil and core.path('e3inis') ~= nil, title = 'EQmanager has found your folders',
@@ -69,9 +68,6 @@ local function steps(cfg, core)
         { done = new > 0, title = string.format('Your toons are scanned (%d scan%s, %d up to date)', n, n == 1 and '' or 's', new),
           why = 'A scan reads a toon\'s gear, clickies, spells, discs, AAs, skills and stats. Toons, Inventory, Database and the suggestions all come from it.',
           button = 'Scan everyone', fn = function() core.send('/lua run EQmanager/scan'); st.msg = 'Scanning - each toon takes about 5 seconds.' end },
-        { done = ms > 0, title = 'You have #mystats for a toon',
-          why = 'The server\'s own readout of a toon: armor class, attack, haste and more that MacroQuest does not show.',
-          button = 'Open Toons', fn = function() core.shared.toonsView = '#mystats'; core.shared.toonsPick = core.me(); core.goTab('toons') end },
         { done = core.scriptRunning('eqmanager/dbw'), title = 'DPS and Bot watcher is running',
           why = 'It counts damage and watches every bot: what fired, what did not, who died and why. It writes the files to upload for help.',
           button = 'Start it', fn = function() core.runHere('/lua run EQmanager/dbw') end },
@@ -249,7 +245,7 @@ local TOUR = {
     { 'Troubleshoot', 'FA_MEDKIT', 'Every problem found - inis, bots, Lua tools, files - with fix buttons and a file for the AI.' },
     { 'Play', 'FA_PLAY_CIRCLE', 'Commands, burns (and editing them), toggles, the Database of everything your toons can use, Use bars.' },
     { 'DPS & bots', 'FA_BAR_CHART', 'DPS and Bot watcher: damage, what each bot fired, deaths - and Fight stats: every fight broken down, with trends and problems to fix.' },
-    { 'Toons', 'FA_ID_CARD', 'Each toon: suggestions, stats explained, #mystats, AAs, spells, discs, skills, clickies, buffs, bot watcher.' },
+    { 'Toons', 'FA_ID_CARD', 'Each toon: suggestions, stats explained, AAs, spells, discs, skills, clickies, buffs, bot watcher.' },
     { 'Inventory', 'FA_SHOPPING_BAG', 'Every toon\'s gear, bags and bank, a search across all of them, giving items, and every toon\'s coin and currency.' },
     { 'Maps', 'FA_MAP', 'EverQuest\'s maps and World Atlas, with everyone on them - click a spot or a place and send yourself, everyone or one toon there (MQ2Nav).' },
     { 'BiS', 'FA_TROPHY', 'lazbisalt\'s best-in-slot lists for every toon at once: who has what, who needs what, missing spells, lockouts.' },
@@ -272,7 +268,6 @@ local WORDS = {
     { 'Clicky', 'An item you right-click for an effect (a buff, a heal, a burn).' },
     { 'Hotkey / social', 'A button in EverQuest\'s own hotbars that runs lines you set. ButtonMaster is a Lua tool for the same, with more room.' },
     { 'Scan', 'EQmanager reading a toon\'s gear, spells, AAs and stats into a file for its tabs. Nothing in the game changes.' },
-    { '#mystats', 'The server\'s own readout of a toon\'s stats, including armor class and attack.' },
     { 'Cap', 'The most a stat counts for. Points over it do nothing.' },
     { 'Heroic stats', 'Extra stats on gear that count past the normal cap, each with a bonus of its own.' },
     { 'Resist', 'Your chance to resist a kind of spell (magic, fire, cold, poison, disease, corruption).' },

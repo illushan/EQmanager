@@ -13,14 +13,14 @@
   personal lives in personal.lua, which only the personal zip has. This
   code loads it when it is there and works fine without it.
 
-  Version 1.36 - 2026-12-03.
+  Version 1.44 - 2026-12-04.
 ]]
 
 local mq = require('mq')
 local okImGui, ImGuiLib = pcall(require, 'ImGui')
 local ImGui = (okImGui and type(ImGuiLib) == 'table') and ImGuiLib or _G.ImGui
 
-local VERSION = '1.36'
+local VERSION = '1.51'
 
 ---------------------------------------------------------------------------
 -- Where things are
@@ -416,6 +416,18 @@ local function targetLabel()
     return trim(cfg.target)
 end
 
+-- the whole crew, whatever "Send to" says (for repairs that must reach every toon), over your network setting
+local function sendAll(cmd)
+    cmd = trim(cmd)
+    if cmd == '' then return end
+    local old = cfg.target
+    cfg.target = 'all'
+    local ok, line = pcall(routeText, cmd)
+    cfg.target = old
+    if ok and line then mq.cmd(line) end
+    addLog('Whole crew: ' .. cmd)
+end
+
 local function send(cmd)
     cmd = trim(cmd)
     if cmd == '' then return end
@@ -520,6 +532,7 @@ local core = {
     personalLoaded = personalLoaded,
     -- commands
     send = send,
+    sendAll = sendAll,
     sendTo = sendTo,
     toonText = toonText,
     runHere = runHere,
@@ -1382,6 +1395,38 @@ do
     end
 end
 
+-- how to use each tab, and what it means for your game (lib/tabhelp.lua): one line at the top of every tab,
+-- "How to use" opens the steps. Look & feel can turn the boxes off. Column help is shown on table headers.
+local TABHELP = nil
+local function tabHelp()
+    if TABHELP == nil then
+        local f = loadfile(core.scriptDir .. '/lib/tabhelp.lua')
+        local ok, m = false, nil
+        if f then ok, m = pcall(f) end
+        TABHELP = (ok and type(m) == 'table') and m or false
+        if TABHELP and core.sortTable then core.sortTable.help = function(id, h) return TABHELP.column(id, h) end end
+    end
+    return TABHELP or nil
+end
+local function drawTabHelp(id)
+    local H = tabHelp()
+    if cfg.ui.tabHelp == false then return end
+    local h = H and H.tabs[id]
+    if not h then return end
+    cfg.ui.helpOpen = type(cfg.ui.helpOpen) == 'table' and cfg.ui.helpOpen or {}
+    local open = cfg.ui.helpOpen[id] == true
+    if ImGui.SmallButton((open and withIcon('FA_QUESTION_CIRCLE', 'Hide how to use') or withIcon('FA_QUESTION_CIRCLE', 'How to use')) .. '##th_' .. id) then
+        cfg.ui.helpOpen[id] = not open; markDirty()
+    end
+    ImGui.SameLine()
+    ImGui.TextColored(0.62, 0.78, 0.95, 1, esc(h.tip or ''))
+    if open then
+        for i, line in ipairs(h.use or {}) do ImGui.TextColored(0.85, 0.88, 0.95, 1, esc('  ' .. i .. '. ' .. line)) end
+        if h.game then ImGui.TextColored(0.52, 0.86, 0.62, 1, esc('  What it means for your game: ' .. h.game)) end
+    end
+    ImGui.Separator()
+end
+
 local function drawGroups()
     local byGroup = {}
     for _, id in ipairs(state.moduleOrder) do
@@ -1390,6 +1435,7 @@ local function drawGroups()
         if m.enabled and m.def then
             entry = { id = id, label = m.def.label, fn = function()
                 if cfg.ui.lastTab ~= id then cfg.ui.lastTab = id; markDirty() end
+                pcall(drawTabHelp, id)
                 m.def.draw(ctx)
             end }
         elseif m.enabled and m.err and not m.skipped then
@@ -1563,6 +1609,29 @@ local function drawBody()
         ImGui.TextColored(0.96, 0.46, 0.46, 1, esc('Problem drawing the window: ' .. state.drawErr))
     end
     pcall(drawBanner)
+    -- a newer EQmanager is out: say so across the top of the window, on
+    -- every tab, with one click to update. "Not now" hides it until a
+    -- still-newer version comes out (the dismissed version is remembered).
+    local ua = core.shared.updateAvailable
+    if ua then
+        cfg.update = type(cfg.update) == 'table' and cfg.update or {}
+        if cfg.update.dismissed ~= tostring(ua) then
+            ImGui.TextColored(0.97, 0.83, 0.42, 1, esc('EQmanager ' .. tostring(ua) .. ' is out - you have ' .. VERSION .. '.'))
+            ImGui.SameLine()
+            local pushed = 0
+            if ImGuiCol and pcall(ImGui.PushStyleColor, ImGuiCol.Button, 0.85, 0.65, 0.15, 1) then pushed = pushed + 1 end
+            if ImGuiCol and pcall(ImGui.PushStyleColor, ImGuiCol.ButtonHovered, 0.95, 0.75, 0.25, 1) then pushed = pushed + 1 end
+            if ImGui.Button(core.withIcon('FA_DOWNLOAD', 'Update now') .. '##eqm_updatenow') then
+                core.shared.updateGo = true
+                core.goTab('updates')
+            end
+            if pushed > 0 then pcall(ImGui.PopStyleColor, pushed) end
+            ImGui.SameLine()
+            if ImGui.SmallButton('Not now##eqm_updatenotnow') then cfg.update.dismissed = tostring(ua); markDirty() end
+            if ImGui.IsItemHovered() then ImGui.SetTooltip('Hides this until a newer version than ' .. tostring(ua) .. ' comes out.') end
+            ImGui.Separator()
+        end
+    end
     drawTargetBar()
     ImGui.SameLine()
     if ImGui.SmallButton(withIcon('FA_COMPRESS', 'Mini') .. '##eqm_mini') then state.mini = true; state.open = false; cfg.ui.mini = true; markDirty() end
@@ -1576,7 +1645,7 @@ local function drawBody()
             -- First run (or "Run setup again"): only Setup, so nobody stares at empty tabs.
             local m = state.modules['setup']
             if m and m.def and m.enabled then
-                tab('Setup##tab_setup', function() m.def.draw(ctx) end)
+                tab('Setup##tab_setup', function() pcall(drawTabHelp, 'setup'); m.def.draw(ctx) end)
             else
                 tab('Setup##tab_setup', function()
                     ImGui.TextWrapped(esc('Setup could not load: ' .. tostring(m and m.err or 'modules/setup.lua is missing')))
@@ -1806,6 +1875,7 @@ if not cfg.setupDone then addLog('First run: the Setup tab walks you through it.
 echo(string.format('v%s started. Type \ay/eqmanager\ax to show or hide the window.', VERSION))
 
 while state.running do
+    pcall(mq.doevents)           -- EQmanager's own chat events (the tool-error collector)
     if state.dirty and os.time() - state.dirtyAt >= 2 then saveConfig() end
     while #shellQueue > 0 do
         local c = table.remove(shellQueue, 1)

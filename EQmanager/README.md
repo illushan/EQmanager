@@ -1,7 +1,7 @@
 # EQmanager
 
 One window that runs your whole EverQuest crew, for MacroQuest with E3Next.
-Version 1.36 (2026-12-03).
+Version 1.51 (2026-12-04).
 
 ## Install
 
@@ -461,6 +461,178 @@ EQmanager (for a friend) is the same folder without `personal.lua`.
   different version of EQmanager. Delete it.
 - **A folder shows as missing:** set it in Files > Locations.
 - **Commands go to the wrong toons:** check "Send to" at the top.
+
+## What changed in 1.51
+
+- **Troubleshoot no longer says "Turbo is not running" on every bot.** The bots run only TurboGear's helper
+  (turbogear_bg); Turbo itself runs on the driver, where its windows are (the crew's dump of 2026-12-04: every bot ran
+  turbogear_bg, one ran turbo too). Now a bot is flagged only when neither TurboGear nor its helper is running there,
+  with "Start TurboGear's helper there". The driver's Turbo and TurboGear checks are as before.
+
+## What changed in 1.50
+
+- **Fight stats says why there are no fights.** With none, it shows what this PC's sessions were - how many, the
+  zones, the seconds in combat ("7 sessions in potranquility, 0 seconds in combat - no fighting was seen") - so an
+  empty list is not mistaken for a broken one. (The laptop's dump of 2026-12-04 showed exactly that: every session
+  in the Plane of Tranquility; the 20 real fights were played on the desktop.)
+- **Another PC's fights:** each PC keeps its own dump folder. Copy the other PC's Progressive file into this PC's
+  Progressive dumps folder under another name ("Progressive file - from my desktop.txt") and Fight stats reads it
+  too, each fight counted once. A button opens the folder.
+
+## What changed in 1.49
+
+- **#mystats is gone, all of it.** Running it made each toon target itself, say #mystats and open the server's popup -
+  on every toon at once when scans included it - and it kept crashing toons. The Get #mystats button, the "Also
+  #mystats in every scan" option (a saved "on" is ignored), the scripts that ran it (mystats.lua, lib/mystats.lua -
+  an update takes them out), its readouts and its part of the one dump are removed. Toons > **Stats explained** keeps
+  every number in plain words - from MacroQuest's own data only, nothing sent to the server, no window read.
+  Troubleshoot no longer reports old stopped #mystats runs.
+- **Old fights from other sessions are found.** Fight stats now looks for every "Progressive file" a few folders
+  down from the dump folder, every dump folder used before, the **lua folder** (DPS and Bot watcher's old standalone
+  copy kept its history in lua\dpsbotwatcher\Dumps - those fights were never read), MacroQuest's config folder and
+  OneDrive. **History files found** in Fight stats lists every file with its sessions and fights, and Troubleshoot's
+  "Fight history" item has the same list (so it is in the one dump). Fight stats loads in the background now, so
+  the fights are ready when you open it.
+
+## What changed in 1.48
+
+- **Fight stats reads every dump file by itself when it loads**, so earlier sessions are in the trends: every
+  Progressive file in the folder (the one now and the "before the move" copies), the Progressive files in your
+  earlier dump folders (MacroQuest's config\EQmanager dumps, OneDrive\EQmanager dumps, DPS and Bot watcher's old
+  folder, and every dump folder EQmanager has used from now on), and the Fights folder's full records (1.36 on) for
+  fights none of them has. A fight that is in several files counts once. Hover "From N files" beside the fight
+  count to see how many fights came from each. It looks again every few seconds and reads only files that changed.
+
+## What changed in 1.47
+
+- **A zone dropdown on the Zone map**: every zone with a map, by part of the world (EverQuest's own World Atlas
+  pages: Antonica, Faydwer, Odus, Kunark, Velious, Luclin, Planes...; zones on no Atlas page under Other zones),
+  with your zone and your recent zones at the top. Pick one to look at it. The filter at the top of the list takes
+  part of a zone's name (crescent) or a part of the world (luclin shows all of Luclin). The search box is still
+  there too.
+
+## What changed in 1.46
+
+Built on Muse's 1.45 (1.43-1.45: expanded ini help and suggestions, per-toon script checks, the map mouse rebuilt,
+the gold update banner), checked against the crew's real inis and scans:
+- **Ini suggestions no longer offer emergency buttons that are not.** Life Support is only for what takes damage
+  off you (absorbs, blocks, guards, a heal on you): not Resistant, Fearless or Indomitable Discipline (resists, fear
+  and stun immunity), not Focused Will Discipline (any attack breaks it). Those situational discs are not put in a
+  burn either - only one disc runs at a time, so one fired in a burn would block a damage disc like Deadeye.
+- **Never suggested:** snares (Halt the Dead, Poison Spikes Trap), and abilities whose description the game data
+  does not have ("Unknown DB String" - Act of Valor, Projection of Piety, Marr's Salvation, Counterattack
+  Discipline): nothing can say what they do, so E3 should not fire them on its own.
+- An AA that makes your heals stronger (Fundament: Second Spire of Divinity) goes to Burn, not to Life Support.
+- Note: the "Read the #mystats popup" switch does not exist any more (1.39 took it out - reading the popup crashed
+  the game). #mystats explains itself in Toons > What #mystats means.
+
+## What changed in 1.45
+
+- **The map mouse is rebuilt, so it works in this build.** Dragging and the wheel used to depend on two calls (IsMouseDragging, IsItemHovered) that return nothing here, so the map would not move and the wheel would not zoom. Now the map works out where the mouse is from its position alone: drag with the left, right or middle button to move it, the wheel zooms where the mouse is, and clicking a spot centres the map on it as well as dropping the pick pin. Clicking a mob dot still selects the mob. The + / - buttons and keys still zoom if the wheel ever reports nothing.
+- **A new update is impossible to miss.** When a newer version is out, a gold banner sits across the top of the window on every tab saying the new version is out and which version you have, with a big **Update now** button and a smaller **Not now**. Update now starts the update straight away (same check, backup and restart as before); Not now hides the banner until a still-newer version comes out. The small green chip in the banner is still there, and the daily check is unchanged.
+
+## What changed in 1.44
+
+- **The map moves with the mouse now, and says so.** Drag with the left, right or middle button to move the map; a hand cursor shows while you hover it, and a short line under the buttons says what the mouse does. Dragging turns Follow me off (the box unticks and a note says so), and Follow no longer snaps the map back while you are dragging. Clicking without dragging still picks a spot or a mob, as before.
+- **The map looks better.** Walls now have a soft wide underlay under a crisp line, so they read with depth; the canvas has a soft-edged rounded frame and the zone's name as a small title on it; your arrow is brighter, with a dark outline and a soft ring, so it reads at any zoom; place names have a touch more contrast. The background choice (Parchment, Light or Dark) is still on the toolbar.
+
+## What changed in 1.43
+
+- **Ini editor help, much bigger.** Every section now says in plain words what it does in the game, and what
+  goes wrong if it is wrong. Clicking a line's name now explains the thing on it, each `/Tag|value` on it, and
+  warns when a line is missing `/CastType|Item` (item click) or `/Gem|N` (memorized spell). The suggestions
+  now cover far more of what a toon is missing: taunt, emergency heal and heal-over-time for healers, cure
+  lines, stuns, buff kinds, pet spells, burn lines, defensive discs moved to Life Support, and wrong gem
+  numbers fixed from the toon's own scan. Every suggestion still only uses what the toon's scan proves it
+  owns - nothing is invented - and nothing writes until you press Save (backup first).
+- **#mystats words fit on the screen now.** The long "What it means" explanations wrap inside their column
+  instead of running off the right edge, in every #mystats table. "Look up a word" works as before.
+- **Troubleshoot now checks each toon's own scripts.** The bot watcher on every toon reports which Lua scripts
+  are running on its box, so Troubleshoot can say plainly, per toon, when AdventureTime, Turbo or TurboGear
+  is not running on that toon - instead of only checking the driver, whose scripts can be fine while a bot
+  that crashed loading in has lost them. A toon that crashed still just shows as "not reporting"; its
+  last-known script list is stale, so no script warnings are made for it.
+
+## What changed in 1.42
+
+- **How to use, on every tab.** One line at the top of each of the 41 tabs says what it is for; **How to use** opens
+  the steps and **what it means for your game** (why it matters in a fight or for the crew). Look & feel can turn
+  the boxes off.
+- **Every column explains itself**: hover a table's header for what that column means (DPS, Taken/s, Share, Timer
+  group, Heroic...), then click to sort as before. Every header in every table has its text.
+- All of it lives in one file, lib/tabhelp.lua, in plain words - easy to add to.
+
+## What changed in 1.41
+
+- **What #mystats means** (Toons, under Get #mystats): every line of the #mystats window in plain words, laid out
+  like the window - who you are (the first line, part by part: race, gender, texture), health/mana/endurance, regen,
+  not getting hurt, hurting them, spells, the seven stats, resists, moving and aggro. Each row: the toon's own number
+  (from MacroQuest), which way is better, how much it matters for that toon's kind of class (tank, healer, melee,
+  caster) and what it means; hover for why it matters and any cap (caps marked as guesses for this server).
+  **Look up a word from the #mystats window**: type anything you see there and get its meaning.
+
+## What changed in 1.40
+
+- **Suggestions under the E3 ini editor** (E3 > E3 inis), for the toon whose ini is open, from its scan. Each says
+  what, why, and - when it is a guess - what would settle it:
+  - **Change**: an item click without /CastType|Item (or a spell with it); a lower rank when the toon has a higher
+    one in its book; an older spell of the same kind when a much newer one is in the book (a guess).
+  - **Take out** - switched off with ;, never deleted: spells, discs or items the toon does not have (not settings,
+    toon names, debuffs to cure, potions you carry only sometimes, or Life Support items), and the same line twice.
+  - **Put in**: active AAs and discs the toon has that the ini never uses (burns by their reuse time, quick
+    abilities in Melee Abilities; not travel, illusions, movement or invulnerability), worn clickies whose buff is on
+    you now, and what the class needs and lacks - a healer with no Tank Heal or Group Heal, a slower with no slow
+    (it checks slowing AAs and CheckFor too).
+  **Do it** makes the change in the open ini only; nothing is written until you press Save (the backup, BOM and
+  CRLF as always). **Go** jumps to the line, **Not this one** hides it for that toon. Turbo's, AdventureTime's rez
+  and ToggleMeleeDist lines are never part of a suggestion. Checked on the crew's real inis and scans.
+
+## What changed in 1.39
+
+- **#mystats no longer reads its popup window - reading it crashed the game.** The "Read the #mystats popup"
+  switch is gone, and a saved "on" from 1.33-1.38 is ignored, so neither Get #mystats nor a scan with #mystats
+  can crash a toon. EQmanager keeps what reaches the chat (the first line); the numbers the popup shows - stats,
+  caps, bonuses, resists, regen - come from MacroQuest itself in Toons.
+
+## What changed in 1.38
+
+- **TurboGear's repair really repairs.** Every toon runs TurboGear's helper on the same gear database file, and
+  Windows does not delete a file another toon has open - so the old "Back it up and rebuild it" could leave the
+  broken file in place. Repair it now stops TurboGear and its helper on every toon, waits, backs up the database
+  and its -wal/-shm/-journal files (Backups\TurboGear\<date time>), removes them and checks they are gone (it
+  says which one is still held open, and by what, if one is), then starts TurboGear here; a button starts its
+  helper on the other toons.
+- **What TurboGear says when it fails is kept.** EQmanager listens for TurboGear's error lines in MacroQuest's chat
+  ("database disk image is malformed" and the like): Troubleshoot shows them (with Repair it when the database is
+  damaged) and they go in the one dump - so the reason is known, not guessed.
+- **No Drop items are never suggested for trading.** BiS > Who needs it says for each toon that has the item
+  whether it can be traded (can be traded - with Give it to <toon> -, No Drop, worn, in the bank, or not known yet:
+  scan that toon again), and when nobody can trade it. The checklist's "<toon> has it in the bank" hint is never
+  given for a No Drop copy; it says "<toon> has one, but it is No Drop" instead. (Inventory, the Trade panel and
+  "from <toon>" have only offered tradable items since 1.31.)
+- **Tools > Windows: TurboGear has Show and Hide** (/tgear show, /tgear hide - 1.34 said it had none; it does).
+- Fixed before release: Troubleshoot's checks would all have failed with this version's first build (the new
+  TurboGear lines were read before they were set up).
+
+## What changed in 1.37
+
+Two builds of 1.36 were made the same day (Muse's - the one published on GitHub - and Claude's). 1.37 is both together:
+- **Sorting holds still, really.** Muse's sticky order (a table is sorted when you click, and its rows stay put
+  while their numbers change) and Claude's fix for the header itself: in MacroQuest a header asked "is this
+  column selected?" answers yes every frame, which flipped the sorted column's order every frame. Headers now
+  count only real clicks; the sorted one shows in gold.
+- **Fight details, as deep as you like** (Fight stats > Fights, click a fight): Summary, Toons (click one for every
+  ability it used and its DPS every 5 seconds), Mobs (each mob's damage taken, time to kill, killed, boss, top toon -
+  click one for every toon on it and their abilities on it, then the same mob across all sessions), Taken (who
+  each mob hit and with what), Heals (by healer, spell and who was healed), Casting (interrupts and why, fizzles)
+  and Timeline (the group's damage each second). DPS and Bot watcher writes every fight in full as it ends
+  (Dumps\Fights, the newest 500), so damage taken per toon and healing per fight are recorded now - fights from
+  before have their summary and their first mob across all sessions.
+- **Your crew's E3 switches are back in the bot watcher's report**, from your own personal.lua (its switches, and
+  watchSwitches for HealySavesDown) instead of the shared code. Double cures are checked for every pair of toons
+  that cured.
+- Kept from Muse's 1.36: the Troubleshoot fix for one dump folder written two ways, the debuff icons, the trends,
+  Break it down, Toons and Problems & fixes.
 
 ## What changed in 1.36
 

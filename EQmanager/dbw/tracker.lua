@@ -214,6 +214,13 @@ function T:addDamage(ev, wall, key, info, src)
   local crit = ev.tags and ev.tags.crit
   local label = ev.label or ev.ability or 'Melee'
   local p, pa = addTo(f, key, info, amt, t, crit, label)
+  -- the timeline (for EQmanager's fight details): the group's damage each second, each toon's each 5 seconds
+  do
+    local sec = math.max(0, t - f.startT)
+    f.tl = f.tl or {}
+    f.tl[sec + 1] = (f.tl[sec + 1] or 0) + amt
+    if p then p.tl5 = p.tl5 or {}; local b = math.floor(sec / 5) + 1; p.tl5[b] = (p.tl5[b] or 0) + amt end
+  end
   local votes = (src and src.guess == 'spell') and self:castVotes(t) or nil
   if src then addUnknown(f, src, amt, t, ev, votes) end
   local m = f.mobs[ev.tgt]
@@ -616,7 +623,7 @@ function T:usedSet(f, name)
   return set
 end
 
--- one interrupt of a toon, with the spell it stopped. The same interrupt can come twice: from your log ("Cleric's casting is
+-- one interrupt of a toon, with the spell it stopped. The same interrupt can come twice: from your log ("Healy's casting is
 -- interrupted!", cause unknown) and from that toon's helper (with its cause and spell): within 3 seconds they are one, and the
 -- helper's cause and spell are kept.
 function T:addInterrupt(name, t, cause, fromHelper, spell)
@@ -675,13 +682,13 @@ function T:castingOf(f, name)
 end
 
 -- ---- problems: red text in the MacroQuest windows ------------------------------------------------------------------------------
--- "[E3]12:41:10<Cleric> DAMAGE! for 5616 damage from ..." -> toon Cleric, "DAMAGE! for # damage from ..." (numbers count as one)
+-- "[E3]12:41:10<Healy> DAMAGE! for 5616 damage from ..." -> toon Healy, "DAMAGE! for # damage from ..." (numbers count as one)
 function T.problemKey(text, toon)
   local s = tostring(text or '')
   s = s:gsub('\a#%x%x%x%x%x%x', ''):gsub('\a%-?%a', ''):gsub('\a', ''):gsub('[%c]', ' ')   -- MacroQuest's colour codes
   s = s:gsub('^%s+', ''):gsub('%s+$', '')
   s = s:gsub('^%[E3%]%s*[%d:%.]*%s*%-?%s*', '')              -- E3's "[E3]12:41:09.082 - " in front
-  local who, rest = s:match('^<([%w`\']+)>%s*(.*)$')         -- "<Cleric> ..." : said by (or about) that toon
+  local who, rest = s:match('^<([%w`\']+)>%s*(.*)$')         -- "<Healy> ..." : said by (or about) that toon
   if who then s = rest end
   local key = s:gsub('%d+', '#'):gsub('%s+', ' '):sub(1, 200)
   return key, (who or toon), s

@@ -142,7 +142,9 @@ local function findSpare(core, C, r, toons, needer)
                     tradable = okL and nd == false
                 end
                 if hit and hit.count > 0 and hit.where == 'bags' and tradable then return { owner = o.name, name = hit.name, where = hit.where } end
-                if hit and hit.count > 0 and not st.spareBank then st.spareBank = { owner = o.name, name = hit.name, where = hit.where } end
+                -- the hint "<toon> has it in its bank": never for a copy known to be No Drop (banking does not make it tradable)
+                if hit and hit.count > 0 and hit.nd ~= true and not st.spareBank then st.spareBank = { owner = o.name, name = hit.name, where = hit.where, unknown = hit.nd == nil } end
+                if hit and hit.count > 0 and hit.nd == true and not st.spareNoDrop then st.spareNoDrop = { owner = o.name, name = hit.name } end
             end
         end
     end
@@ -252,8 +254,13 @@ local function drawChecklist(core, C)
                         end
                         ImGui.TextColored(c[1], c[2], c[3], 1, esc(text))
                         local spare = nil
-                        if r and status == 'missing' then st.spareBank = nil; spare = findSpare(core, C, r, toons, d) end
-                        if ImGui.IsItemHovered() then ImGui.SetTooltip(esc(cellTip(C, L.id, slot, d, r, spare or st.spareBank))) end
+                        if r and status == 'missing' then st.spareBank, st.spareNoDrop = nil, nil; spare = findSpare(core, C, r, toons, d) end
+                        if ImGui.IsItemHovered() then
+                            local tip = cellTip(C, L.id, slot, d, r, spare or st.spareBank)
+                            if not spare and st.spareBank and st.spareBank.unknown then tip = tip .. '\n(Whether it is No Drop is not known yet: scan ' .. tostring(st.spareBank.owner) .. ' again.)' end
+                            if not spare and not st.spareBank and st.spareNoDrop then tip = tip .. '\n' .. tostring(st.spareNoDrop.owner) .. ' has ' .. tostring(st.spareNoDrop.name) .. ', but it is No Drop - it cannot be traded.' end
+                            ImGui.SetTooltip(esc(tip))
+                        end
                         if spare and core.shared.giveItem then
                             ImGui.SameLine()
                             if ImGui.SmallButton(core.withIcon('FA_GIFT', 'from ' .. spare.owner) .. '##bis_g' .. ri .. '_' .. i) then
@@ -287,7 +294,7 @@ local function drawWhoNeeds(core, C)
                 local hit = r.want.display:lower():find(needle, 1, true)
                 for _, p in ipairs(r.want.parts) do if p.name and p.name:lower():find(needle, 1, true) then hit = true end end
                 if hit then
-                    local row = { toon = d, list = L.name, slot = slot, item = r.want.display, where = r.where }
+                    local row = { toon = d, list = L.name, slot = slot, item = r.want.display, where = r.where, parts = r.want.parts }
                     if r.status == 'have' or r.status == 'later' then has[#has + 1] = row else needs[#needs + 1] = row end
                 end
             end
@@ -303,9 +310,50 @@ local function drawWhoNeeds(core, C)
         names[#names + 1] = tostring(r.toon.name)
     end
     ImGui.TextColored(0.40, 0.86, 0.52, 1, esc(string.format('Had by %d', #has)))
+    -- can that toon's copy be traded? (the same rule as everywhere: only when known not to be No Drop)
+    local function tradeOf(holder, item, parts)
+        local key = tostring(holder.name):lower()
+        st.ix[key] = st.ix[key] or E.index(holder)
+        local ix = st.ix[key]
+        -- the copy the toon really has: one of the line's items (a line can list several)
+        local hit, name = nil, tostring(item)
+        for _, p in ipairs(parts or {}) do
+            local h = (p.id and ix.ids[p.id]) or (p.name and ix.names[p.name:lower()])
+            if h then hit, name = h, h.name or p.name; break end
+        end
+        hit = hit or ix.names[tostring(item):lower()]
+        if tostring(holder.name):lower() == tostring(core.me()):lower() then
+            local okL, nd = pcall(function() local f = mq.TLO.FindItem('=' .. name); if f() then return f.NoDrop() end end)
+            if okL and nd == true then return 'nodrop' elseif okL and nd == false then return 'tradable', hit, name end
+        end
+        if not hit then return 'worn' end
+        if hit.nd == true then return 'nodrop' end
+        if hit.nd == false then return (hit.where == 'bags') and 'tradable' or 'banked', hit, name end
+        return 'unknown', hit, name
+    end
+    local giveable = 0
     for i, r in ipairs(has) do
         if i > 60 then break end
         ImGui.Text(esc(string.format('   %s - %s   (%s, %s)', tostring(r.toon.name), r.item, r.list, tostring(r.where))))
+        ImGui.SameLine()
+        local how, _, realName = tradeOf(r.toon, r.item, r.parts)
+        if how == 'nodrop' then ImGui.TextColored(0.96, 0.46, 0.46, 1, 'No Drop - cannot be traded')
+        elseif how == 'worn' then ImGui.TextDisabled('worn')
+        elseif how == 'banked' then ImGui.TextDisabled('can be traded - take it out of the bank first')
+        elseif how == 'unknown' then ImGui.TextDisabled(esc('No Drop not known yet - scan ' .. tostring(r.toon.name) .. ' again'))
+        else
+            giveable = giveable + 1
+            ImGui.TextColored(0.40, 0.86, 0.52, 1, 'can be traded')
+            if needs[1] and core.shared.giveItem then
+                ImGui.SameLine()
+                if ImGui.SmallButton(esc('Give it to ' .. tostring(needs[1].toon.name)) .. '##bis_wgive' .. i) then
+                    core.shared.giveItem(r.toon.name, realName or r.item, tostring(needs[1].toon.name))
+                end
+            end
+        end
+    end
+    if #needs > 0 and #has > 0 and giveable == 0 then
+        ImGui.TextColored(0.96, 0.78, 0.35, 1, 'Nobody who has it can trade it (No Drop, worn or banked) - it has to be got another way.')
     end
     if #needs > 0 then
         local seen, uniq = {}, {}

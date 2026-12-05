@@ -62,6 +62,20 @@ local function tick(ctx)
         if os.time() - (tonumber(o.lastCheck) or 0) > 86400 and source(core, cfg) ~= '' then st.want, st.quiet = 'check', true end
     end
     -- start what was asked (here, in the main loop - never while drawing)
+    -- "Update now" from the banner in the main window: one click starts
+    -- the update (the banner is the confirmation). If the newest version
+    -- is already known, fetch it straight away; if not, check first and
+    -- fetch as soon as the check says it is newer.
+    if core.shared.updateGo then
+        core.shared.updateGo = nil
+        if st.job then
+            st.autoFetch = true -- a check or download is already running; fetch when it lands
+        elseif st.m and Uu.cmp(core.version, st.m.version) < 0 then
+            st.want, st.confirm, st.err = 'fetch', false, ''
+        else
+            st.want, st.autoFetch, st.err = 'check', true, ''
+        end
+    end
     if st.want == 'check' then
         st.want = nil
         local job, err = Uu.check(core, (source(core, cfg)))
@@ -78,6 +92,7 @@ local function tick(ctx)
             local job = st.job
             st.job = nil
             if res ~= 'OK' then
+                st.autoFetch = nil
                 st.err = 'It did not work (' .. res .. '). ' .. (trim(log):sub(-300))
                 st.phase = (job.name == 'check') and 'idle' or 'checked'
             elseif job.name == 'check' then
@@ -90,6 +105,10 @@ local function tick(ctx)
                     core.shared.updateAvailable = newer and m.version or nil
                     o.latest = m.version
                     st.msg = newer and ('EQmanager ' .. m.version .. ' is out (you have ' .. core.version .. ').') or ('You have the newest (' .. core.version .. ').')
+                    if st.autoFetch then
+                        st.autoFetch = nil
+                        if newer then st.want, st.confirm, st.err = 'fetch', false, '' end
+                    end
                 end
                 st.quiet = nil
             elseif job.name == 'update' then

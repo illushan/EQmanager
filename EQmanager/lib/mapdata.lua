@@ -248,6 +248,50 @@ function D.zoneNames(game, listDir)
     return out
 end
 
+-- the zones by part of the world, from the World Atlas pages (Antonica's five pages are one group, Planes and
+-- PlanesOther another); a zone on several pages goes in the first. For the zone dropdown.
+local ORDER = { 'Antonica', 'Faydwer', 'Odus', 'Kunark', 'Velious', 'Luclin', 'Planes', 'Gates', 'Omens', 'Darkhollow' }
+local function groupOf(page)
+    local p = tostring(page)
+    if p:lower():find('^antonica') then return 'Antonica' end
+    if p:lower():find('^planes') then return 'Planes' end
+    if p:lower():find('^luclin') then return 'Luclin' end
+    if p:lower() == 'houseofthule' then return 'House of Thule' end
+    -- "RainofFear" -> "Rain of Fear", "Luclin_Underground" -> "Luclin Underground"
+    local t = p:gsub('_', ' '):gsub('(%l)of(%u)', '%1 of %2'):gsub('(%l)(%u)', '%1 %2')
+    t = t:gsub('^(%l)', string.upper)
+    return t
+end
+function D.zoneGroups(game, listDir)
+    if D._groups then return D._groups end
+    local of, groups, byName = {}, {}, {}
+    local dir = D.atlasDir(game)
+    if dir then
+        for _, pg in ipairs(D.pagesIn(dir, listDir)) do
+            if pg ~= 'Default' then
+                local P = D.page(dir, pg)
+                local g = groupOf(pg)
+                for _, l in ipairs(P and P.links or {}) do
+                    if l.zone and not of[l.zone] then
+                        of[l.zone] = g
+                        if not byName[g] then byName[g] = { name = g, zones = {} }; groups[#groups + 1] = byName[g] end
+                        byName[g].zones[#byName[g].zones + 1] = l.zone
+                    end
+                end
+            end
+        end
+    end
+    local rank = {}
+    for i, n in ipairs(ORDER) do rank[n] = i end
+    table.sort(groups, function(a, b)
+        local ra, rb = rank[a.name] or 100, rank[b.name] or 100
+        if ra ~= rb then return ra < rb end
+        return a.name < b.name
+    end)
+    D._groups = { groups = groups, of = of }
+    return D._groups
+end
+
 -- the pages there are (from the Atlas folder)
 function D.pagesIn(dir, listDir)
     local out = {}

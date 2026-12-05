@@ -115,10 +115,7 @@ function G.forToon(d, others, part)
     end
     -- things to collect
     if (tonumber(d.version) or 1) < 4 then
-        add('idea', 'Scan again', 'This scan is from an older EQmanager: a new one adds stats, AAs, spells, skills and #mystats.', nil)
-    end
-    if not (type(d.mystats) == 'table' and #(d.mystats.lines or {}) > 3) and not d.hasMystats then
-        add('idea', 'Get #mystats', 'AC and attack only show in the server\'s #mystats readout (Toons > #mystats, one button).', '#mystats')
+        add('idea', 'Scan again', 'This scan is from an older EQmanager: a new one adds stats, AAs, spells and skills.', nil)
     end
     table.sort(out, function(a, b) return ORDER[a.level] < ORDER[b.level] end)
     return out

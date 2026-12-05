@@ -4,7 +4,7 @@
                 gear gives (augments too), and the rest - buffs and AAs; heroic
                 stats, resists, hit points, mana, endurance, haste, regen and
                 every bonus; each one explained (hover a name).
-    #mystats    the server's own breakdown, line by line, explained where
+    Stats explained  every number in plain words, which way is better and how much it matters for the class
                 EQmanager knows the words (AC and attack only show here).
     AAs         points spent and unspent, and every AA bought: rank of max,
                 reuse, cast, duration and what it does.
@@ -19,6 +19,32 @@ local st = { toons = {}, order = {}, sel = nil, nextLoad = 0, stamps = {}, find 
 
 local function trim(s) return (tostring(s or ''):gsub('^%s+', ''):gsub('%s+$', '')) end
 local function esc(s) return (tostring(s or ''):gsub('%%', '%%%%')) end
+-- coloured text that wraps instead of running off the screen (TextColored has no wrapped form)
+local function wrappedColored(r, g, b, text)
+    if ImGuiCol and pcall(ImGui.PushStyleColor, ImGuiCol.Text, r, g, b, 1) then
+        ImGui.TextWrapped(text)
+        pcall(ImGui.PopStyleColor, 1)
+    else
+        ImGui.TextWrapped(text)
+    end
+end
+-- wrapped text in one table cell (the fallback path below, when lib/sorttable.lua is missing):
+-- wrap at the cell's right edge, not the window's edge
+local function wrappedCell(text)
+    local okA, avail = pcall(ImGui.GetContentRegionAvail)
+    local w = nil
+    if okA then
+        if type(avail) == 'number' then w = avail
+        elseif type(avail) == 'table' and tonumber(avail.x) then w = avail.x end
+    end
+    local pushed = false
+    if w and w > 40 then
+        local okX, cx = pcall(ImGui.GetCursorPosX)
+        if okX and tonumber(cx) then pushed = pcall(ImGui.PushTextWrapPos, cx + w) end
+    end
+    ImGui.TextWrapped(text)
+    if pushed then pcall(ImGui.PopTextWrapPos) end
+end
 
 local BARS = nil
 local function bars(core)
@@ -79,25 +105,6 @@ local function load(core)
             end
         end
     end
-    -- #mystats taken by the button (Scans\mystats\<Toon>.lua): newer than the scan's, it wins
-    local mdir = folder .. '/mystats'
-    st.mys = st.mys or {}
-    for _, f in ipairs(core.listDir(mdir)) do
-        local who = f:match('^(.+)%.lua$')
-        if who then
-            local path = mdir .. '/' .. f
-            local stamp = core.modTime(path)
-            if stamp ~= st.stamps[path] then
-                st.stamps[path] = stamp
-                local d = core.loadData(path)
-                if type(d) == 'table' then
-                    st.mys[who:lower()] = d
-                    local base = who:lower():gsub('%.skip$', '')
-                    if st.waiting and st.waiting.who == base then st.waiting = nil end
-                end
-            end
-        end
-    end
     local pdir = core.dumpDir() .. '/DPS and Bot watcher/Dumps/parts'
     for _, f in ipairs(core.listDir(pdir)) do
         local who = f:match('^(.+)%.txt$')
@@ -133,19 +140,45 @@ end
 ---------------------------------------------------------------------------
 -- Tables
 ---------------------------------------------------------------------------
-local function table_(id, headers, rows, tipCol)
+local function table_(id, headers, rows, tipCol, opts)
     -- click a header to sort (lib/sorttable.lua); the shared helper when there, else plain rows
+    -- opts: wrapCol (a column number, or a set of them) holds sentences, so its text wraps at the
+    -- cell's edge instead of running off the screen; widths[ci] is a fixed width in pixels for a
+    -- plain column, or a stretch weight for a wrapped one
     local core0 = st.core
-    if core0 and core0.sortTable then core0.sortTable.table(id, headers, rows, { tipCol = tipCol, max = 500 }); return end
+    opts = opts or {}
+    if core0 and core0.sortTable then
+        core0.sortTable.table(id, headers, rows, { tipCol = tipCol, max = 500, wrapCol = opts.wrapCol, widths = opts.widths })
+        return
+    end
     local flags = ((ImGuiTableFlags and ImGuiTableFlags.RowBg) or 0) + ((ImGuiTableFlags and ImGuiTableFlags.BordersInnerH) or 0)
+    if (opts.widths or opts.wrapCol) and ImGuiTableFlags and ImGuiTableFlags.SizingStretchProp then
+        flags = flags + ImGuiTableFlags.SizingStretchProp
+    end
     if not ImGui.BeginTable(id, #headers, flags) then return end
     pcall(function()
-        for _, h in ipairs(headers) do pcall(ImGui.TableSetupColumn, h) end
+        for ci, h in ipairs(headers) do
+            local w = opts.widths and opts.widths[ci]
+            local wrap = opts.wrapCol == ci or (type(opts.wrapCol) == 'table' and opts.wrapCol[ci])
+            if wrap then
+                local f = (ImGuiTableColumnFlags and ImGuiTableColumnFlags.WidthStretch) or 0
+                if w then pcall(ImGui.TableSetupColumn, h, f, w) else pcall(ImGui.TableSetupColumn, h, f) end
+            elseif w then
+                local f = (ImGuiTableColumnFlags and ImGuiTableColumnFlags.WidthFixed) or 0
+                pcall(ImGui.TableSetupColumn, h, f, w)
+            else
+                pcall(ImGui.TableSetupColumn, h)
+            end
+        end
         pcall(ImGui.TableHeadersRow)
         for ri, r in ipairs(rows) do
             if ri > 500 then break end
             ImGui.TableNextRow()
-            for ci = 1, #headers do ImGui.TableNextColumn(); ImGui.Text(esc(n(r[ci]))) end
+            for ci = 1, #headers do
+                ImGui.TableNextColumn()
+                local wrap = opts.wrapCol == ci or (type(opts.wrapCol) == 'table' and opts.wrapCol[ci])
+                if wrap then wrappedCell(esc(n(r[ci]))) else ImGui.Text(esc(n(r[ci]))) end
+            end
         end
     end)
     ImGui.EndTable()
@@ -239,7 +272,7 @@ local function drawStats(core, d)
         local v = s.pools and s.pools[k]
         local g = s.gear and s.gear[k]
         local p = I and I.pools[k]
-        prow[#prow + 1] = { p and p.name or k, v ~= nil and n(v) or 'see #mystats', n(g), tip = p and p.what or nil }
+        prow[#prow + 1] = { p and p.name or k, v ~= nil and n(v) or '-', n(g), tip = p and p.what or nil }
     end
     for _, k in ipairs({ 'HP', 'Mana', 'Endurance' }) do
         local r = I and I.regen[k]
@@ -267,97 +300,69 @@ local function drawStats(core, d)
     ImGui.TextDisabled('Hover a name for what it does in the game.')
 end
 
-local function mystatsTable(core, I, lines, id)
-    local rows, loose = {}, {}
-    for _, line in ipairs(lines or {}) do
-        local sec, P = I.pairs(line)
-        if #P > 0 then
-            for _, p in ipairs(P) do
-                rows[#rows + 1] = { sec ~= '' and sec or '-', p.key, p.value, I.explainKey(p.key) or '', tip = I.explainKey(p.key) }
-            end
-        else
-            loose[#loose + 1] = line
+-- what each of this toon's numbers means (lib/statsguide.lua), from MacroQuest's own data
+local GUIDE = nil
+local function guide(core)
+    if GUIDE == nil then
+        local f = loadfile(core.scriptDir .. '/lib/statsguide.lua')
+        local ok, m = false, nil
+        if f then ok, m = pcall(f) end
+        GUIDE = (ok and type(m) == 'table') and m or false
+    end
+    return GUIDE or nil
+end
+local function drawStatsExplained(core, d)
+    local G = guide(core)
+    if not G then return end
+    local who = tostring(d.name)
+    local role = G.ROLE[tostring(d.class or '')]
+    local roleName = role and G.ROLE_NAME[role] or 'this class'
+    ImGui.Separator()
+    ImGui.TextColored(0.97, 0.83, 0.42, 1, esc(core.withIcon('FA_BOOK', 'What your stats mean' .. (role and (' - ' .. who .. ' is ' .. roleName) or ''))))
+    ImGui.TextWrapped(esc('Each of ' .. who .. '\'s numbers in plain words, from MacroQuest\'s own data (nothing is sent to the server). "Matters" is how much it counts for ' .. roleName .. '. Hover a row for why, and for any cap.'))
+    -- look up any stat
+    ImGui.SetNextItemWidth(260)
+    st.statFind = ImGui.InputText(core.withIcon('FA_SEARCH', 'Look up a stat') .. '##tn_statfind', st.statFind or '') or st.statFind
+    if st.statFind and st.statFind ~= '' then
+        local found = G.lookup(st.statFind)
+        if #found == 0 then ImGui.TextDisabled('Not one EQmanager knows - put the line in the file for the AI and ask.') end
+        for i, t in ipairs(found) do
+            if i > 3 then break end
+            local v = t.value and t.value(d)
+            ImGui.TextColored(0.52, 0.86, 0.62, 1, esc(t.name .. (v and ('   (' .. who .. ': ' .. v .. ')') or '')))
+            ImGui.TextWrapped(esc(t.what))
+            if t.why then ImGui.TextDisabled(esc('Why it matters: ' .. t.why)) end
+            local mt = G.matters(t, role)
+            if mt then ImGui.TextDisabled(esc('For ' .. roleName .. ': matters ' .. mt .. '.')) end
+            if t.cap then ImGui.TextColored(0.96, 0.70, 0.35, 1, esc(t.cap)) end
         end
     end
-    if #rows > 0 then table_(id, { 'Part', 'Stat', 'Value', 'What it means' }, rows) end
-    for _, l in ipairs(loose) do
-        ImGui.Text(esc(l))
-        local why = I.explainLine(l)
-        if why then ImGui.TextDisabled(esc('      ' .. why)) end
+    -- every stat, group by group
+    local IMP = { ['a lot'] = 3, ['some'] = 2, ['a little'] = 1, ['not at all'] = 0 }
+    for _, g in ipairs(G.groups) do
+        if g.id ~= 'who' then
+            local rows = {}
+            for _, t in ipairs(G.terms) do
+                if t.g == g.id then
+                    local v = t.value and t.value(d) or '-'
+                    local better = (t.good == 'higher' and 'higher') or (t.good == 'lower' and 'lower') or ''
+                    local mt = G.matters(t, role) or ''
+                    rows[#rows + 1] = { t.name, v, better, mt, t.what,
+                        tip = (t.why or '') .. (t.cap and ('\n' .. t.cap) or ''),
+                        keys = { t.name:lower(), nil, better, IMP[mt] or -1, t.what } }
+                end
+            end
+            if #rows > 0 then
+                ImGui.TextColored(0.52, 0.86, 0.62, 1, esc(g.title))
+                -- "What it means" gets twice the room of the name and the number (weight 2);
+                -- the name, the number and the explanation all wrap, "Better" and "Matters" stay narrow
+                table_('tn_mysg_' .. g.id, { 'What', who, 'Better', 'Matters', 'What it means' }, rows, 5,
+                    { wrapCol = { [1] = true, [2] = true, [5] = true }, widths = { [3] = 60, [4] = 76, [5] = 2 } })
+            end
+        end
     end
 end
 
-local function drawMystats(core, d)
-    local I = info(core)
-    local who = tostring(d.name)
-    local C = st.cfg or {}
-    local mp = ImGui.Checkbox('Read the #mystats popup##tn_mspop', C.mystatsPopup == true)
-    if type(mp) == 'boolean' and mp ~= (C.mystatsPopup == true) then C.mystatsPopup = mp; core.markDirty(); core.save() end
-    if ImGui.IsItemHovered() then ImGui.SetTooltip('On some servers #mystats puts its numbers in a popup window, which chat and the log never see.\nOn: EQmanager reads that popup and closes it. Reading a window\'s text crashed toons before (that was the chat window) - try it on one toon first.') end
-    ImGui.SameLine()
-    if ImGui.Button(core.withIcon('FA_COMMENT', 'Get #mystats for ' .. who) .. '##tn_mystats') then
-        -- runs on that toon: it targets itself, says #mystats, takes the readout off the chat and saves it here
-        if who:lower() == core.me():lower() then core.runHere('/lua run EQmanager/mystats')
-        else core.sendTo(who, '/lua run EQmanager/mystats') end
-        st.waiting = { who = who:lower(), at = os.time() }
-        st.nextLoad = os.time() + 2
-        st.msg = 'Asked ' .. who .. ' for #mystats - it shows here in about 5 seconds.'
-    end
-    if ImGui.IsItemHovered() then ImGui.SetTooltip(esc(who .. ' targets itself, says #mystats, and the readout from its chat window comes here (its pet too). Its target is put back after.')) end
-    if st.waiting and st.waiting.who == who:lower() then
-        ImGui.SameLine()
-        if os.time() - st.waiting.at < 20 then
-            ImGui.TextColored(0.96, 0.78, 0.35, 1, esc(string.format('waiting for %s... %ds', who, os.time() - st.waiting.at)))
-            st.nextLoad = math.min(st.nextLoad, os.time() + 1)
-        else
-            ImGui.TextColored(0.96, 0.46, 0.46, 1, 'Nothing came back in 20 seconds - is EQmanager on that toon, and is it in the game?')
-        end
-    end
-    local sk = st.mys and st.mys[who:lower() .. '.skip']
-    if type(sk) == 'table' and sk.skipped then
-        local mb0 = st.mys[who:lower()]
-        if not (type(mb0) == 'table' and tostring(mb0.at or '') > tostring(sk.at or '')) then
-            ImGui.TextColored(0.96, 0.70, 0.36, 1, esc(core.withIcon('FA_PAUSE', who .. ' did not take #mystats at ' .. tostring(sk.at) .. ': ' .. sk.skipped .. '.')))
-        end
-    end
-    -- the newest readout: from the button (Scans\mystats) or from the last scan
-    local m = d.mystats
-    local mb = st.mys and st.mys[who:lower()]
-    if type(mb) == 'table' and (type(m) ~= 'table' or tostring(mb.at or '') >= tostring(m.at or '')) then
-        m = { lines = mb.lines, at = mb.at, from = mb.from, raw = mb.raw, note = mb.note, popups = mb.popups, popupLines = mb.popupLines }
-        d.petMystats = mb.pet and { lines = mb.pet.lines, name = mb.pet.name } or d.petMystats
-    end
-    if type(m) ~= 'table' or #(m.lines or {}) == 0 then
-        ImGui.TextDisabled('No #mystats in this scan yet - scan this toon again (it targets the toon itself, sends /say #mystats and keeps the answer).')
-    elseif I then
-        ImGui.TextDisabled(esc('Taken ' .. tostring(m.at) .. (m.from and ('  (from ' .. m.from .. ')') or '')))
-        mystatsTable(core, I, m.lines, 'tn_mys')
-        if #(m.lines) <= 2 then
-            -- the rest is in the #mystats window that pops up: say so, and offer to read it
-            local popped = false
-            for _, w in ipairs(type(m.popups) == 'table' and m.popups or {}) do if w == 'LargeDialogWindow' then popped = true end end
-            local C = st.cfg or {}
-            if popped and C.mystatsPopup ~= true then
-                ImGui.TextColored(0.96, 0.78, 0.35, 1, 'The rest of #mystats is in the window that pops up. Tick "Read the #mystats popup" (above) and press the button again.')
-                if ImGui.SmallButton('Turn it on and get #mystats again##tn_mspopgo') then
-                    C.mystatsPopup = true; core.markDirty(); core.save()
-                    if who:lower() == core.me():lower() then core.runHere('/lua run EQmanager/mystats') else core.sendTo(who, '/lua run EQmanager/mystats') end
-                end
-            else
-                ImGui.TextColored(0.96, 0.78, 0.35, 1, esc(m.note or 'Only the first line came through: the rest is in the #mystats window that pops up. Tick "Read the #mystats popup" (above) and press the button again.'))
-            end
-        end
-        if type(m.raw) == 'table' and #m.raw > 0 and ImGui.CollapsingHeader(esc(string.format('Everything that came back (%d lines)', #m.raw)) .. '###tn_mysraw') then
-            for i, l in ipairs(m.raw) do if i > 200 then break end; ImGui.TextDisabled(esc(l)) end
-        end
-    end
-    local pm = d.petMystats
-    if type(pm) == 'table' and #(pm.lines or {}) > 0 and I then
-        ImGui.Separator()
-        ImGui.TextColored(0.52, 0.86, 0.62, 1, esc(core.withIcon('FA_PAW', 'Your pet' .. (pm.name and pm.name ~= '' and (': ' .. pm.name) or ''))))
-        mystatsTable(core, I, pm.lines, 'tn_pmys')
-    end
-end
 
 local function drawAAs(core, d)
     local p = d.aaPoints or {}
@@ -547,8 +552,6 @@ st.computeSuggestions = function(core)
     local all, out = {}, {}
     for _, d in ipairs(st.order) do if d.stats then all[#all + 1] = d end end
     for _, d in ipairs(st.order) do
-        local mb = st.mys and st.mys[tostring(d.name):lower()]
-        d.hasMystats = type(mb) == 'table' and #(mb.lines or {}) > 3
         local ok, list = pcall(G.forToon, d, all, upgradeCounts(core, d, partCounts(readPart(core, d.name))))
         if ok then out[#out + 1] = { name = d.name, class = d.class, list = list } end
     end
@@ -559,8 +562,6 @@ end
 local function drawSuggestions(core, d)
     local G = suggestLib(core)
     if not G then ImGui.TextDisabled('lib/suggest.lua is missing.'); return end
-    local mb = st.mys and st.mys[tostring(d.name):lower()]
-    d.hasMystats = type(mb) == 'table' and #(mb.lines or {}) > 3
     local all = {}
     for _, o in ipairs(st.order) do if o.stats then all[#all + 1] = o end end
     local list = G.forToon(d, all, upgradeCounts(core, d, partCounts(readPart(core, d.name))))
@@ -712,18 +713,6 @@ st.aiText = function(core)
             table.sort(bo)
             A('Bonuses (MacroQuest; 35 / 100 are item caps): ' .. table.concat(bo, ', '))
         end
-        local mb = st.mys and st.mys[tostring(d.name):lower()]
-        local m = (type(mb) == 'table' and #(mb.lines or {}) > 0) and mb or d.mystats
-        if type(m) == 'table' and #(m.lines or {}) > 0 then
-            A('#mystats (' .. tostring(m.at) .. (m.from and (', from ' .. m.from) or '') .. '):')
-            for _, l in ipairs(m.lines) do A('   ' .. l) end
-            if m.note then A('   note: ' .. m.note) end
-            if type(m.popups) == 'table' then A('   popup windows open after #mystats: ' .. (#m.popups > 0 and table.concat(m.popups, ', ') or 'none') .. (m.popupLines and (' (read ' .. m.popupLines .. ' lines from it)') or '')) end
-            if type(m.raw) == 'table' and #m.raw > 0 then
-                A('   everything that came back (' .. #m.raw .. ' lines, the first 40):')
-                for i, l in ipairs(m.raw) do if i > 40 then break end; A('      ' .. l) end
-            end
-        end
         local cur = d.currency
         if type(cur) == 'table' then
             local parts = {}
@@ -858,13 +847,6 @@ local function drawFocus(core, d)
 end
 
 -- the whole crew side by side
-local function mystatsValue(lines, key)
-    for _, l in ipairs(lines or {}) do
-        local v = tostring(l):match(key .. ':%s*(%-?%d+)')
-        if v then return tonumber(v) end
-    end
-    return nil
-end
 local function drawCrew(core)
     local B = bars(core)
     local list = {}
@@ -927,7 +909,7 @@ local function drawCrew(core)
             ImGui.TextColored(col[1], col[2], col[3], 1, esc(string.format('%s %s', r[2], v and tostring(v) or '-')))
             ImGui.SameLine()
         end
-        -- wasted over caps, #mystats, suggestions, upgrades
+        -- wasted over caps, suggestions, upgrades
         local over = 0
         if d.stats then
             for _, k in ipairs({ 'STR', 'STA', 'AGI', 'DEX', 'WIS', 'INT', 'CHA' }) do
@@ -936,10 +918,6 @@ local function drawCrew(core)
             end
         end
         ImGui.TextColored(over > 100 and 0.96 or 0.62, over > 100 and 0.70 or 0.66, over > 100 and 0.36 or 0.75, 1, esc(string.format('  %d over caps', over)))
-        local mb = st.mys and st.mys[tostring(d.name):lower()]
-        local ml = (type(mb) == 'table' and mb.lines) or (d.mystats and d.mystats.lines)
-        local ac, atk = mystatsValue(ml, 'Armor Class'), mystatsValue(ml, 'Attack')
-        if ac or atk then ImGui.SameLine(); ImGui.TextDisabled(esc(string.format('  AC %s  ATK %s', tostring(ac or '?'), tostring(atk or '?')))) end
         local L = sug[tostring(d.name):lower()] or {}
         local cnt = { ['do'] = 0, look = 0, idea = 0 }
         for _, g in ipairs(L) do cnt[g.level] = (cnt[g.level] or 0) + 1 end
@@ -1023,7 +1001,7 @@ local function draw(ctx)
     st.cfg = ctx.cfg
     if ImGui.SmallButton(core.withIcon('FA_REFRESH', 'Scan this toon') .. '##tn_scanme') then
         core.runHere('/lua run EQmanager/scan'); st.nextLoad = os.time() + 3
-        st.msg = 'Scanning this toon (about 5 seconds: AAs, spells and #mystats).'
+        st.msg = 'Scanning this toon (about 5 seconds: AAs, spells and stats).'
     end
     ImGui.SameLine()
     if ImGui.SmallButton(core.withIcon('FA_USERS', 'Scan "Send to"') .. '##tn_scanall') then
@@ -1031,9 +1009,6 @@ local function draw(ctx)
         st.msg = 'Scanning ' .. core.targetLabel() .. ' - each toon shows here when its scan is saved.'
     end
     ImGui.SameLine()
-    local mv = ImGui.Checkbox('Also #mystats in every scan##tn_scanms', ctx.cfg.scanMystats == true)
-    if type(mv) == 'boolean' and mv ~= (ctx.cfg.scanMystats == true) then ctx.cfg.scanMystats = mv; core.markDirty(); core.save() end
-    if ImGui.IsItemHovered() then ImGui.SetTooltip('Off: #mystats only when you press its button (Toons > #mystats). On: every scan also targets the toon itself for a moment and says #mystats.') end
     ImGui.SameLine()
     if ImGui.SmallButton(core.withIcon('FA_USERS', st.crew and 'One toon at a time' or 'Compare the crew') .. '##tn_crew') then st.crew = not st.crew end
     -- what a scan reads (saved at once: every toon's next scan uses it)
@@ -1091,7 +1066,7 @@ local function draw(ctx)
             { 'FA_CROSSHAIRS', 'Focus effects', function() drawFocus(core, d) end },
             { 'FA_STAR', 'What counts', function() drawClassValue(core, d) end },
             { 'FA_BAR_CHART', 'Stats', function() drawStats(core, d) end },
-            { 'FA_COMMENT', '#mystats', function() drawMystats(core, d) end },
+            { 'FA_BOOK', 'Stats explained', function() drawStatsExplained(core, d) end },
             { 'FA_STAR', 'AAs', function() drawAAs(core, d) end },
             { 'FA_MAGIC', 'Spells', function() drawSpellList(core, d.spells, 'tn_spells', 'mana') end },
             { 'FA_BOLT', 'Discs', function() drawSpellList(core, d.discList, 'tn_discs', 'end') end },

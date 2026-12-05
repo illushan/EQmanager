@@ -122,16 +122,67 @@ function T.headers(id, headers, tips)
         ImGui.TableNextColumn()
         local arrow = (s.col == ci) and (s.asc and '  ^' or '  v') or ''
         local label = tostring(h):gsub('%%', '%%%%') .. arrow .. '##sort_' .. id .. '_' .. ci
+        -- Selectable(label, selected) returns the NEW selected state in MacroQuest (true every frame for a
+        -- selected one), so asking it with the sorted column's state made that column report a click every
+        -- frame and flip its order - the shimmer (with the sticky order above, the flip also reset the order).
+        -- It is always asked with false, so it is true only on a real click; the sorted column shows in gold.
         local clicked = false
-        local okS, r = pcall(ImGui.Selectable, label, s.col == ci)
+        local pushed = 0
+        if s.col == ci and ImGuiCol then if pcall(ImGui.PushStyleColor, ImGuiCol.Text, 0.97, 0.83, 0.42, 1) then pushed = 1 end end
+        local okS, r = pcall(ImGui.Selectable, label, false)
+        if pushed > 0 then pcall(ImGui.PopStyleColor, pushed) end
         if okS then clicked = (r == true) or (type(r) == 'table' and r[1] == true) end
         if clicked then
             if s.col == ci then s.asc = not s.asc else s.col, s.asc = ci, (ci == 1) end
         end
         if ImGui.IsItemHovered() then
-            ImGui.SetTooltip(((tips and tips[ci]) and (tostring(tips[ci]):gsub('%%', '%%%%') .. '\n') or '') .. 'Click to sort by this; again to turn it around.')
+            -- what the column means: the table's own tip, else EQmanager's column help (lib/tabhelp.lua)
+            local tip = (tips and tips[ci]) or (T.help and T.help(id, h)) or nil
+            ImGui.SetTooltip((tip and (tostring(tip):gsub('%%', '%%%%') .. '\n') or '') .. 'Click to sort by this; again to turn it around.')
         end
     end
+end
+
+-- a column that holds sentences ("What it means"): opts.wrapCol is that column's number, or a set
+-- of column numbers. It gets a stretch width, and its text wraps at the cell's edge instead of
+-- running off the screen in one line. opts.widths[ci] is a fixed width in pixels for a plain
+-- column, or a stretch weight for a wrapped one.
+local function isWrapCol(opts, ci)
+    local w = opts.wrapCol
+    return w == ci or (type(w) == 'table' and w[ci] == true)
+end
+local function setupColumn(h, ci, opts)
+    local w = opts.widths and opts.widths[ci]
+    if isWrapCol(opts, ci) then
+        local f = (ImGuiTableColumnFlags and ImGuiTableColumnFlags.WidthStretch) or 0
+        if w then pcall(ImGui.TableSetupColumn, tostring(h), f, w) else pcall(ImGui.TableSetupColumn, tostring(h), f) end
+    elseif w then
+        local f = (ImGuiTableColumnFlags and ImGuiTableColumnFlags.WidthFixed) or 0
+        pcall(ImGui.TableSetupColumn, tostring(h), f, w)
+    else
+        pcall(ImGui.TableSetupColumn, tostring(h))
+    end
+end
+-- wrapped text in a cell: TextWrapped on its own wraps at the window's edge, so push the wrap
+-- point to the cell's right edge first (how far is left in the cell; the binding answers a
+-- number or a table with .x). Coloured text has no wrapped form, so push the colour instead.
+local function wrappedText(text, c)
+    local okA, avail = pcall(ImGui.GetContentRegionAvail)
+    local w = nil
+    if okA then
+        if type(avail) == 'number' then w = avail
+        elseif type(avail) == 'table' and tonumber(avail.x) then w = avail.x end
+    end
+    local pushed = false
+    if w and w > 40 then
+        local okX, cx = pcall(ImGui.GetCursorPosX)
+        if okX and tonumber(cx) then pushed = pcall(ImGui.PushTextWrapPos, cx + w) end
+    end
+    local pushedColor = false
+    if c and ImGuiCol then pushedColor = pcall(ImGui.PushStyleColor, ImGuiCol.Text, c[1], c[2], c[3], 1) end
+    ImGui.TextWrapped(text)
+    if pushedColor then pcall(ImGui.PopStyleColor, 1) end
+    if pushed then pcall(ImGui.PopTextWrapPos) end
 end
 
 -- a whole simple table: headers, sorted rows, each cell drawn by draw(row, col) or as text
@@ -139,9 +190,14 @@ function T.table(id, headers, rows, opts)
     opts = opts or {}
     local flags = ((ImGuiTableFlags and ImGuiTableFlags.RowBg) or 0) + ((ImGuiTableFlags and ImGuiTableFlags.BordersInnerH) or 0)
         + ((ImGuiTableFlags and ImGuiTableFlags.Resizable) or 0)
+    -- a table with long-text columns shares the width by weight, not equally, so the
+    -- explanation column gets the room and the narrow ones stay narrow
+    if (opts.widths or opts.wrapCol) and ImGuiTableFlags and ImGuiTableFlags.SizingStretchProp then
+        flags = flags + ImGuiTableFlags.SizingStretchProp
+    end
     if not ImGui.BeginTable(id, #headers, flags) then return end
     local ok, err = pcall(function()
-        for _, h in ipairs(headers) do pcall(ImGui.TableSetupColumn, tostring(h)) end
+        for ci, h in ipairs(headers) do setupColumn(h, ci, opts) end
         T.headers(id, headers, opts.tips)
         T.sort(id, rows)
         for ri, r in ipairs(rows) do
@@ -154,7 +210,8 @@ function T.table(id, headers, rows, opts)
                     local v = r[ci]
                     local c = (type(r.colors) == 'table' and r.colors[ci]) or (ci == 1 and r.color) or nil
                     local text = tostring(v == nil and '' or v):gsub('%%', '%%%%')
-                    if c then ImGui.TextColored(c[1], c[2], c[3], 1, text) else ImGui.Text(text) end
+                    if isWrapCol(opts, ci) then wrappedText(text, c)
+                    elseif c then ImGui.TextColored(c[1], c[2], c[3], 1, text) else ImGui.Text(text) end
                     if r.tip and (ci == (opts.tipCol or 1)) and ImGui.IsItemHovered() then
                         if pcall(ImGui.BeginTooltip) then
                             pcall(ImGui.PushTextWrapPos, 420)

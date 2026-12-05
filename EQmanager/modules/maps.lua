@@ -1,8 +1,9 @@
 --[[
   Maps - EverQuest's own maps and World Atlas inside EQmanager, and Nav to (MQ2Nav).
+               clickies as suggestions (from its scan), and buttons to add or remove tags;
     Zone map   the zone's map (EverQuest\maps\<zone>.txt and its layers) with you, your group (class
                colours) and your target live on it; mouse wheel, + / - buttons, + / - keys and
-               double-click to zoom, drag (either button) to move, Follow me, Center on me,
+               double-click to zoom, drag (any button) to move, Follow me, Center on me,
                This floor only, places' names. Live mobs near you (red dots, named ones as
                diamonds) with a Target button. Click a spot: "Nav me here", "Nav everyone here"
                (Send to) or one toon - /nav locyxz. Click a mob: its name, level and distance.
@@ -169,6 +170,18 @@ local function keyCode(names, fallback)
     return fallback
 end
 
+-- a hand cursor over the map canvas, so it is plain the map can be grabbed.
+-- Best-effort: if this MQ2Lua build has no mouse-cursor call, nothing happens
+-- and the map works as before.
+local function setHandCursor()
+    if type(ImGui.SetMouseCursor) ~= 'function' then return end
+    if type(ImGuiMouseCursor) == 'table' and ImGuiMouseCursor.Hand then
+        pcall(ImGui.SetMouseCursor, ImGuiMouseCursor.Hand)
+    else
+        pcall(ImGui.SetMouseCursor, 7) -- Dear ImGui ImGuiMouseCursor_Hand
+    end
+end
+
 -- live spawns near you, refreshed twice a second. First try mq.getAllSpawns() (the
 -- documented way in newer MQ2Lua); otherwise count + NearestSpawn. Nothing here is
 -- trusted: every call is pcall-guarded, and if no spawn call exists at all the list
@@ -314,7 +327,7 @@ local function drawZoneMap(core, cfg)
     local names = DD.zoneNames and DD.zoneNames(game, core.listDir) or {}
     local function long(z) return names[tostring(z or '')] or tostring(z or '?') end
     local function show(z)
-        st.zone, st.zoom, st.zoomT, st.panT, st.pick, st.zoneFind = z, nil, nil, nil, nil, ''
+        st.zone, st.zoom, st.zoomT, st.panT, st.pick, st.zoneFind, st.followNote = z, nil, nil, nil, nil, '', nil
         M.recent = type(M.recent) == 'table' and M.recent or {}
         for i = #M.recent, 1, -1 do if M.recent[i] == z then table.remove(M.recent, i) end end
         table.insert(M.recent, 1, z)
@@ -329,6 +342,58 @@ local function drawZoneMap(core, cfg)
         ImGui.SameLine()
         if ImGui.SmallButton('Back to my zone##mp_here') then show(here) end
     end
+    -- the zone dropdown: every zone with a map, by part of the world (the World Atlas pages), a filter at the top
+    st.zoneList = st.zoneList or DD.zones(game, core.listDir, M.set)
+    ImGui.SetNextItemWidth(240)
+    local comboOpen = ImGui.BeginCombo('##mp_zcombo', esc(long(st.zone)))
+    if not comboOpen and ImGui.IsItemHovered() then ImGui.SetTooltip('Every zone with a map, by part of the world. Pick one to look at it.') end
+    if comboOpen then
+        local hasMap = {}
+        for _, z in ipairs(st.zoneList or {}) do hasMap[z] = true end
+        ImGui.SetNextItemWidth(220)
+        st.zoneComboFind = ImGui.InputText(core.withIcon('FA_SEARCH', 'Filter') .. '##mp_zcf', st.zoneComboFind or '') or st.zoneComboFind
+        if ImGui.IsItemHovered() then ImGui.SetTooltip('Part of a zone\'s name (crescent, knowledge...) or a part of the world (Luclin, Kunark, Planes...).') end
+        local f = trim(st.zoneComboFind or ''):lower()
+        local function matches(z) local ln = long(z); return f == '' or z:find(f, 1, true) or ln:lower():find(f, 1, true) end
+        local function item(z, tag, idp)
+            local ln = long(z)
+            local pushed = 0
+            if z == st.zone and ImGuiCol then if pcall(ImGui.PushStyleColor, ImGuiCol.Text, 0.97, 0.83, 0.42, 1) then pushed = 1 end end
+            if ImGui.Selectable(esc(ln .. (ln ~= z and ('  (' .. z .. ')') or '') .. (tag or '')) .. '##mp_zc_' .. (idp or '') .. z, false) then
+                show(z); pcall(ImGui.CloseCurrentPopup)
+            end
+            if pushed > 0 then pcall(ImGui.PopStyleColor, pushed) end
+        end
+        if f == '' and here and hasMap[here] then ImGui.TextDisabled('Your zone'); item(here, '  - you are here', 'me_') end
+        if f == '' and type(M.recent) == 'table' and #M.recent > 0 then
+            local any = false
+            for _, z in ipairs(M.recent) do
+                if hasMap[z] and z ~= here then
+                    if not any then ImGui.TextDisabled('Recent'); any = true end
+                    item(z, nil, 'rec_')
+                end
+            end
+        end
+        local G = (DD.zoneGroups and DD.zoneGroups(game, core.listDir)) or { groups = {}, of = {} }
+        local count = 0
+        local function groupList(title, zones)
+            -- the filter matches a zone's name, or a part of the world ("luclin" shows all of Luclin)
+            local whole = f ~= '' and tostring(title):lower():find(f, 1, true)
+            local list = {}
+            for _, z in ipairs(zones) do if hasMap[z] and (whole or matches(z)) then list[#list + 1] = z end end
+            if #list == 0 then return end
+            table.sort(list, function(a, b) return long(a):lower() < long(b):lower() end)
+            ImGui.TextColored(0.52, 0.86, 0.62, 1, esc(string.format('%s (%d)', title, #list)))
+            for _, z in ipairs(list) do item(z); count = count + 1 end
+        end
+        for _, g in ipairs(G.groups) do groupList(g.name, g.zones) end
+        local others = {}
+        for _, z in ipairs(st.zoneList or {}) do if not G.of[z] then others[#others + 1] = z end end
+        groupList('Other zones', others)
+        if count == 0 then ImGui.TextDisabled('No zone with a map has that in its name.') end
+        ImGui.EndCombo()
+    end
+    ImGui.SameLine()
     ImGui.SetNextItemWidth(200)
     st.zoneFind = ImGui.InputText(core.withIcon('FA_SEARCH', 'Show another zone') .. '##mp_zfind', st.zoneFind) or st.zoneFind
     if ImGui.IsItemHovered() then ImGui.SetTooltip('Type part of a zone\'s name (Plane of Knowledge, crescent...): every zone with a map can be shown. The Atlas tab is another way in.') end
@@ -365,7 +430,7 @@ local function drawZoneMap(core, cfg)
     local W, H = availW, math.max(260, math.min(560, availW * 0.75))
     local mw, mh = m.maxX - m.minX, m.maxY - m.minY
     local fitZ = math.min(W / math.max(1, mw), H / math.max(1, mh)) * 0.95
-    local b1 = ImGui.Checkbox('Follow me##mp_follow', st.follow); if type(b1) == 'boolean' then st.follow = b1 end
+    local b1 = ImGui.Checkbox('Follow me##mp_follow', st.follow); if type(b1) == 'boolean' then if b1 then st.followNote = nil end; st.follow = b1 end
     ImGui.SameLine(); local b2 = ImGui.Checkbox('This floor only##mp_floor', st.floor); if type(b2) == 'boolean' then st.floor = b2 end
     ImGui.SameLine(); local b3 = ImGui.Checkbox('Names##mp_labels', st.labels); if type(b3) == 'boolean' then st.labels = b3 end
     ImGui.SameLine(); local b4 = ImGui.Checkbox('Flip##mp_flip', M.flip == true); if type(b4) == 'boolean' and b4 ~= (M.flip == true) then M.flip = b4; core.markDirty() end
@@ -405,6 +470,12 @@ local function drawZoneMap(core, cfg)
     if rNum and math.floor(rNum) ~= (M.mobRadius or 400) then M.mobRadius = math.max(50, math.min(2000, math.floor(rNum))); core.markDirty() end
     if ImGui.IsItemHovered() then ImGui.SetTooltip('How far out mobs show, in map units (50 to 2000).') end
     if st.spawnNote then ImGui.SameLine(); ImGui.TextDisabled(esc(st.spawnNote)) end
+    -- what the mouse does (right above the canvas, where it is seen) and, when a
+    -- drag has just turned Follow off, what happened
+    ImGui.TextDisabled('Drag the map to move it  ·  wheel zooms where the mouse is  ·  double-click zooms in  ·  click a spot to centre on it')
+    if st.followNote and not st.follow then
+        ImGui.TextColored(0.96, 0.78, 0.35, 1, 'Following off - tick Follow me to track you again.')
+    end
     -- the canvas
     local ox, oy = xy(ImGui.GetCursorScreenPos())
     ox, oy = tonumber(ox) or 0, tonumber(oy) or 0
@@ -441,7 +512,6 @@ local function drawZoneMap(core, cfg)
     local me = nil
     for _, p in ipairs(pos) do if p.kind == 'me' then me = p end end
     if not inZone then pos, me = {}, nil end          -- another zone's map: nobody of yours is on it
-    if st.follow and me and st.zone == here then st.cx, st.cy = me.x, me.y end
     local z = st.zoom
     local function S(x, y) return ox + W / 2 + (x - st.cx) * z, oy + H / 2 + (y - st.cy) * z end
     local function back(sx, sy) return st.cx + (sx - ox - W / 2) / z, st.cy + (sy - oy - H / 2) / z end
@@ -457,60 +527,115 @@ local function drawZoneMap(core, cfg)
             st.panT = nil
         end
     end
-    -- the mouse: an invisible button over the canvas
+    -- the mouse: worked out from the mouse position and the canvas rectangle
+    -- alone. The old path gated everything on the invisible button being
+    -- hovered (IsItemHovered) and on IsMouseDragging / GetMouseDragDelta -
+    -- in this build both failed silently, so a drag did nothing and the
+    -- wheel did nothing. GetMousePos and IsMouseDown are the only mouse
+    -- calls used now; the button below only reserves the canvas space.
     local okB = pcall(ImGui.InvisibleButton, '##mp_canvas', W, H)
     if not okB then pcall(ImGui.InvisibleButton, '##mp_canvas', v2(W, H)) end
-    local hovered = ImGui.IsItemHovered()
+    local mx, my = xy(ImGui.GetMousePos())
+    local hovered = tonumber(mx) and tonumber(my) and mx >= ox and mx <= ox + W and my >= oy and my <= oy + H
+    if hovered then setHandCursor() end
+    local function mouseDown(btn)
+        if type(ImGui.IsMouseDown) ~= 'function' then return false end
+        local ok, d = pcall(ImGui.IsMouseDown, btn)
+        return ok and d == true
+    end
     if hovered then
+        -- wheel: zoom where the mouse is (Ctrl: finer). GetIO does not
+        -- error here; if this build reports no wheel at all the + / -
+        -- buttons and the + / - keys below still zoom.
         local okIO, io = pcall(ImGui.GetIO)
         local wheel = okIO and io and tonumber(io.MouseWheel) or 0
         if wheel ~= 0 then
-            local mx, my = xy(ImGui.GetMousePos())
             local ctrl = false
             pcall(function() ctrl = io.KeyCtrl == true end)
-            if tonumber(mx) then zoomAt(mx, my, (ctrl and 1.06 or 1.2) ^ wheel) end
+            zoomAt(mx, my, (ctrl and 1.06 or 1.2) ^ wheel)
         end
         -- keyboard zoom (+ / -) while the canvas is hovered, unless typing somewhere
         if type(ImGui.IsKeyPressed) == 'function' then
             local wantText = false
             if okIO and io then pcall(function() wantText = io.WantTextInput == true end) end
             if not wantText then
-                local mx, my = xy(ImGui.GetMousePos())
-                if tonumber(mx) then
-                    local okP, pressedP = pcall(ImGui.IsKeyPressed, keyCode({ 'Equal', 'KeypadAdd' }, 602))
-                    if okP and pressedP then zoomAt(mx, my, 1.25) end
-                    local okM, pressedM = pcall(ImGui.IsKeyPressed, keyCode({ 'Minus', 'KeypadSubtract' }, 598))
-                    if okM and pressedM then zoomAt(mx, my, 0.8) end
-                end
+                local okP, pressedP = pcall(ImGui.IsKeyPressed, keyCode({ 'Equal', 'KeypadAdd' }, 602))
+                if okP and pressedP then zoomAt(mx, my, 1.25) end
+                local okM, pressedM = pcall(ImGui.IsKeyPressed, keyCode({ 'Minus', 'KeypadSubtract' }, 598))
+                if okM and pressedM then zoomAt(mx, my, 0.8) end
             end
         end
         -- double-click zooms in on the cursor (the pick from the first click is cleared)
         if type(ImGui.IsMouseDoubleClicked) == 'function' then
             local okDbl, dbl = pcall(ImGui.IsMouseDoubleClicked, 0)
             if okDbl and dbl then
-                local mx, my = xy(ImGui.GetMousePos())
-                if tonumber(mx) then zoomAt(mx, my, 2) end
+                zoomAt(mx, my, 2)
                 st.justDbl = true
                 st.pick = nil
             end
         end
-        if ImGui.IsMouseDragging(0, 3) then
-            local dx, dy = xy(ImGui.GetMouseDragDelta(0))
-            if tonumber(dx) then st.cx, st.cy = st.cx - dx / z, st.cy - dy / z; pcall(ImGui.ResetMouseDragDelta, 0); st.follow = false; st.dragged = true; st.panT = nil; if type(st.anchor) == 'table' then st.anchor = 'center' end end
-        end
-        if ImGui.IsMouseDragging(1, 3) then
-            local dx, dy = xy(ImGui.GetMouseDragDelta(1))
-            if tonumber(dx) then st.cx, st.cy = st.cx - dx / z, st.cy - dy / z; pcall(ImGui.ResetMouseDragDelta, 1); st.follow = false; st.dragged = true; st.panT = nil; if type(st.anchor) == 'table' then st.anchor = 'center' end end
-        end
-        if ImGui.IsItemClicked(0) then st.dragged = false end
     end
-    local okD, deact = pcall(function() return ImGui.IsItemDeactivated() end)
-    if okD and deact and not st.dragged and hovered then
-        local mx, my = xy(ImGui.GetMousePos())
-        if st.justDbl then
+    -- drag, tracked frame to frame from the mouse position alone: a press
+    -- that starts inside the canvas starts a drag; while it is held the map
+    -- follows the mouse; on release, if the mouse barely moved it was a
+    -- click, not a drag. Only one button drags at a time.
+    if st.dragBtn == nil then
+        if hovered and type(ImGui.IsMouseDown) == 'function' then
+            for _, b in ipairs({ 0, 1, 2 }) do
+                if mouseDown(b) then
+                    st.dragBtn, st.dragLX, st.dragLY, st.dragSX, st.dragSY, st.dragMoved = b, mx, my, mx, my, false
+                    if st.follow then st.followNote = true end
+                    st.follow = false
+                    st.panT = nil
+                    if type(st.anchor) == 'table' then st.anchor = 'center' end
+                    break
+                end
+            end
+        end
+    elseif mouseDown(st.dragBtn) then
+        local dx, dy = mx - (st.dragLX or mx), my - (st.dragLY or my)
+        if dx ~= 0 or dy ~= 0 then
+            st.cx, st.cy = st.cx - dx / z, st.cy - dy / z
+            st.dragLX, st.dragLY = mx, my
+            if math.abs(mx - (st.dragSX or mx)) + math.abs(my - (st.dragSY or my)) > 3 then st.dragMoved = true end
+        end
+    else
+        -- released: a click (no real movement) picks, a drag does not
+        local moved = st.dragMoved
+        st.dragBtn, st.dragLX, st.dragLY, st.dragSX, st.dragSY, st.dragMoved = nil, nil, nil, nil, nil, nil
+        if not moved and hovered then
+            if st.justDbl then
+                st.justDbl = false
+            else
+                -- a mob dot wins over picking a spot
+                local best, bestD = nil, 14
+                for _, s in ipairs(st.mobScreen or {}) do
+                    local d = math.sqrt((s.sx - mx) ^ 2 + (s.sy - my) ^ 2)
+                    if d < bestD then best, bestD = s, d end
+                end
+                if best then
+                    st.mobPick = best.mob
+                    st.pick = nil
+                else
+                    local wx, wy = back(mx, my)
+                    st.pick = { x = wx, y = wy, z = me and me.z or 0 }
+                    st.mobPick = nil
+                    -- and the map centres on the spot clicked, so the
+                    -- mouse can always move the map even if a drag fails
+                    st.cx, st.cy = wx, wy
+                    st.panT = nil
+                end
+            end
+        elseif st.justDbl then
             st.justDbl = false
-        elseif tonumber(mx) and tonumber(my) then
-            -- a mob dot wins over picking a spot
+        end
+    end
+    -- last resort, only if this build has no IsMouseDown at all: a plain
+    -- click on the canvas still picks and centres, so the mouse is never
+    -- completely dead on the map.
+    if type(ImGui.IsMouseDown) ~= 'function' and hovered and type(ImGui.IsItemClicked) == 'function' then
+        local okC, clicked = pcall(ImGui.IsItemClicked, 0)
+        if okC and clicked then
             local best, bestD = nil, 14
             for _, s in ipairs(st.mobScreen or {}) do
                 local d = math.sqrt((s.sx - mx) ^ 2 + (s.sy - my) ^ 2)
@@ -523,9 +648,14 @@ local function drawZoneMap(core, cfg)
                 local wx, wy = back(mx, my)
                 st.pick = { x = wx, y = wy, z = me and me.z or 0 }
                 st.mobPick = nil
+                st.cx, st.cy = wx, wy
+                st.panT = nil
             end
         end
     end
+    -- Follow me: the map stays on you. It runs here, after the mouse, so a drag
+    -- turns Follow off before any snap-back can run that frame.
+    if st.follow and me and st.zone == here then st.cx, st.cy = me.x, me.y end
     -- drawing
     local okDL, dl = pcall(ImGui.GetWindowDrawList)
     if okDL and dl then
@@ -582,6 +712,8 @@ local function drawZoneMap(core, cfg)
                 if not st.floor and myZ and math.abs(z1 - myZ) >= 40 then alpha = 0.28 end
                 local sx1, sy1 = S(x1, y1)
                 local sx2, sy2 = S(x2, y2)
+                -- depth: a wide soft underlay, then the crisp core line
+                pcall(function() dl:AddLine(v2(sx1, sy1), v2(sx2, sy2), U32(r, g, b, alpha * 0.30), thick * 2.6 + 1) end)
                 dl:AddLine(v2(sx1, sy1), v2(sx2, sy2), U32(r, g, b, alpha), thick)
                 drawn = drawn + 1
             end
@@ -596,8 +728,8 @@ local function drawZoneMap(core, cfg)
                     local c = ks and ks.c or { 0.97, 0.83, 0.42 }
                     drawMarker(dl, ks and ks.shape or 'circle', sx, sy, U32(c[1], c[2], c[3], 1), 3.5)
                     if (p.size or 2) >= 3 or z > 0.5 then
-                        local lc = T.light and { c[1] * 0.55, c[2] * 0.55, c[3] * 0.55 } or c
-                        haloText(dl, sx + 6, sy - 7, U32(lc[1], lc[2], lc[3], 1), C(T.halo, T.light and 0.85 or 0.6), p.label)
+                        local lc = T.light and { c[1] * 0.45, c[2] * 0.45, c[3] * 0.45 } or c
+                        haloText(dl, sx + 6, sy - 7, U32(lc[1], lc[2], lc[3], 1), C(T.halo, T.light and 0.95 or 0.75), p.label)
                     end
                     if mmx then
                         local d = math.sqrt((sx - mmx) ^ 2 + (sy - mmy) ^ 2)
@@ -635,6 +767,7 @@ local function drawZoneMap(core, cfg)
             local c = (p.kind == 'me' and { 1.0, 0.85, 0.30 }) or (p.kind == 'target' and { 0.96, 0.36, 0.36 }) or core.classColor(p.class) or { 0.55, 0.75, 0.95 }
             pcall(function() dl:AddCircleFilled(v2(sx, sy), p.kind == 'me' and 6 or 5, U32(c[1], c[2], c[3], 1)) end)
             pcall(function() dl:AddCircle(v2(sx, sy), p.kind == 'me' and 8 or 6, U32(0, 0, 0, 0.8), 12, 1.5) end)
+            if p.kind == 'me' then pcall(function() dl:AddCircle(v2(sx, sy), 12, U32(1, 0.85, 0.3, 0.30), 20, 1.5) end) end
             if p.kind == 'me' and p.heading then
                 local a = math.rad(p.heading)
                 local f = (M.flip and -1 or 1)
@@ -642,6 +775,8 @@ local function drawZoneMap(core, cfg)
                 local tx, ty = sx + dx * 12, sy + dy * 12
                 local bx, by = sx - dx * 6, sy - dy * 6
                 local px, py = -dy * 5, dx * 5
+                -- a dark under-triangle, a touch larger, so the bright arrow reads at any zoom
+                pcall(function() dl:AddTriangleFilled(v2(sx + (tx - sx) * 1.35, sy + (ty - sy) * 1.35), v2(sx + (bx + px - sx) * 1.35, sy + (by + py - sy) * 1.35), v2(sx + (bx - px - sx) * 1.35, sy + (by - py - sy) * 1.35), U32(0.15, 0.10, 0.02, 1)) end)
                 local okT = pcall(function() dl:AddTriangleFilled(v2(tx, ty), v2(bx + px, by + py), v2(bx - px, by - py), U32(1, 0.85, 0.3, 1)) end)
                 if not okT then
                     pcall(function() dl:AddLine(v2(tx, ty), v2(bx + px, by + py), U32(1, 0.85, 0.3, 1), 2) end)
@@ -692,6 +827,16 @@ local function drawZoneMap(core, cfg)
         pcall(function() dl:AddTriangleFilled(v2(nx, ny - ndir * 12), v2(nx - 6, ny), v2(nx + 6, ny), C(T.text, 0.55)) end)
         if not okN then pcall(function() dl:AddLine(v2(nx, ny + ndir * 10), v2(nx, ny - ndir * 8), C(T.text), 2) end) end
         pcall(function() dl:AddText(v2(nx - 3, ny + (ndir > 0 and 19 or -33)), C(T.text), 'N') end)
+        -- the zone's name, as a small title on the canvas itself
+        local title = long(st.zone)
+        local okC, tw1, tw2 = pcall(ImGui.CalcTextSize, title)
+        local tw, th = xy(tw1, tw2)
+        if okC and tonumber(tw) and tonumber(th) then
+            pcall(function() dl:AddRectFilled(v2(ox + 8, oy + 8), v2(ox + 16 + tw, oy + 16 + th), C(T.panel, 0.9), 4) end)
+            pcall(function() dl:AddText(v2(ox + 12, oy + 12), C(T.text), title) end)
+        else
+            haloText(dl, ox + 12, oy + 12, C(T.text), C(T.halo, 0.9), title)
+        end
         -- a soft dark edge (vignette) and a frame
         local edge = 26
         local e0, e1 = U32(0, 0, 0, T.light and 0.16 or 0.30), U32(0, 0, 0, 0)
@@ -702,6 +847,8 @@ local function drawZoneMap(core, cfg)
             dl:AddRectFilledMultiColor(v2(ox + W - edge, oy), v2(ox + W, oy + H), e1, e0, e0, e1)
         end)
         pcall(function() dl:PopClipRect() end)
+        -- a soft outer edge, then the crisp frame
+        pcall(function() dl:AddRect(v2(ox, oy), v2(ox + W, oy + H), C(T.frame, 0.35), 6, 0, 5) end)
         pcall(function() dl:AddRect(v2(ox, oy), v2(ox + W, oy + H), C(T.frame), 6, 0, 2) end)
         st.drawn = drawn
     end
@@ -1075,7 +1222,7 @@ return {
     group = 'Maps',
     icon = 'FA_MAP',
     order = 10,
-    version = '1.30',
+    version = '1.31',
     draw = draw,
     tick = tick,
 }

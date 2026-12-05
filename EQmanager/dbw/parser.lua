@@ -67,7 +67,7 @@ local function splitTail(rest)
 end
 
 -- the first thing in brackets that is not a tag like (Critical): on this server it is the ability name:
---   Bard hit a training dummy for 4009 points of non-melee damage. (Vainglorious Shout)
+--   Bardly hit a training dummy for 4009 points of non-melee damage. (Vainglorious Shout)
 local TAG_WORDS = { 'critical', 'crippling', 'lucky', 'twincast', 'flurry', 'riposte', 'strikethrough', 'rampage', 'finishing', 'headshot', 'assassinate' }
 local function abilityFromTail(tail)
   if not tail or tail == '' then return nil end
@@ -125,7 +125,7 @@ parseLine = function(body, t)
       return { type = 'heal', t = t, src = src, tgt = tgt, amount = tonumber(amt), ability = spell or 'Heal' }
     end
   end
-  --   You healed Tank for 1234 hit points by Light of Life.     Cleric healed Tank for 1234 hit points by Light of Life.
+  --   You healed Tankard for 1234 hit points by Light of Life.     Healy healed Tankard for 1234 hit points by Light of Life.
   if body:find(' hit points', 1, true) and body:find('healed ', 1, true) then
     local src, tgt, amt, spell = body:match('^(.-) healed (.-) for (%d+) hit points? by (.-)%.')
     if src then
@@ -169,7 +169,7 @@ parseLine = function(body, t)
         return { type = 'dmg', kind = 'melee', t = t, src = who, tgt = target, amount = tonumber(amt3), ability = SKILL_VERB[verb] or 'Melee', verb = verb, tags = tags(tail3) }
       end
     end
-    -- damage with no source at all:  You have taken 1234 points of damage.   Cleric has taken 1234 points of damage.
+    -- damage with no source at all:  You have taken 1234 points of damage.   Healy has taken 1234 points of damage.
     -- often with the spell's own message in front (2026-11-30 log):  You shriek as your bones are ablaze.  You have taken 412 points of damage.
     local who2, amt4 = body:match('^(.-) ha[sv]e? taken (%d+) points? of damage')
     if who2 then
@@ -201,7 +201,7 @@ parseLine = function(body, t)
     end
   end
 
-  -- damage over time, as this server writes it:   a gnoll has taken 345 damage from Shaman by Curse of Emoush.
+  -- damage over time, as this server writes it:   a gnoll has taken 345 damage from Shammy by Curse of Emoush.
   --                                               and your own:   a gnoll has taken 345 damage from your Poison Bolt.
   if body:find(' has taken ', 1, true) then
     local tgt, amt, rest = body:match('^(.-) has taken (%d+) damage from (.*)$')
@@ -238,7 +238,7 @@ parseLine = function(body, t)
   local spell = body:match('^You begin casting (.-)%.$') or body:match('^You begin singing (.-)%.$')
   if spell then return { type = 'cast', t = t, src = 'You', ability = spell } end
   -- interrupted spells, fizzles and stuns (the fight detail's "Casting" line)
-  --   Shaman's casting is interrupted!   (seen on this server)     Your spell is interrupted.     Your spell fizzles!
+  --   Shammy's casting is interrupted!   (seen on this server)     Your spell is interrupted.     Your spell fizzles!
   if body:find('interrupt', 1, true) or body:find('fizzle', 1, true) or body:find('stunned', 1, true) then
     if body:match('^Your spell is interrupted') or body:match('^Your casting has been interrupted') or body:match('^Your spell was interrupted') then
       return { type = 'interrupt', t = t, src = 'You' }
@@ -250,7 +250,7 @@ parseLine = function(body, t)
     if who then return { type = 'fizzle', t = t, src = who } end
     if body:match('^You are stunned') or body:match('^You have been stunned') then return { type = 'stunned', t = t, src = 'You' } end
   end
-  -- someone else casting, as this server writes it:  Cleric begins to cast a spell. <Squall Blade Strike>
+  -- someone else casting, as this server writes it:  Healy begins to cast a spell. <Squall Blade Strike>
   -- (used to guess whose "no caster named" spell damage is)
   if body:find(' begins to ', 1, true) or body:find(' begins casting ', 1, true) then
     -- names of several words too ("a gnoll shaman begins to cast a spell. <Fire Bolt>"): the mobs' spells, for the encounter report
@@ -267,7 +267,7 @@ parseLine = function(body, t)
   local rt, rsp = body:match('^(.-) resisted your (.-)!$')
   if rt then return { type = 'resist', t = t, src = 'You', tgt = rt, ability = rsp } end
 
-  -- a mob's special attacks and moods:  a gnoll goes on a RAMPAGE!   ... has become ENRAGED.   ... executes a FLURRY of attacks on Tank!
+  -- a mob's special attacks and moods:  a gnoll goes on a RAMPAGE!   ... has become ENRAGED.   ... executes a FLURRY of attacks on Tankard!
   if body:find('RAMPAGE', 1, true) or body:find('FLURRY', 1, true) or body:find('ENRAGED', 1, true) or body:find('enraged', 1, true)
     or body:find('berserker frenzy', 1, true) or body:find('infuriated', 1, true) or body:find(' summoned', 1, true) or body:find(' Gates%.') then
     local who, what
@@ -284,7 +284,7 @@ parseLine = function(body, t)
     if who then return { type = 'special', t = t, src = who, tgt = victim, what = what } end
   end
 
-  -- misses and defences:  a gnoll tries to hit YOU, but misses!    a gnoll tries to hit Tank, but Tank parries!
+  -- misses and defences:  a gnoll tries to hit YOU, but misses!    a gnoll tries to hit Tankard, but Tankard parries!
   if body:find(' tries to ', 1, true) and body:find(', but ', 1, true) then
     local att, verb, def, rest = body:match('^(.-) tries to (%S+) (.-), but (.-)!$')
     if att then

@@ -13,10 +13,10 @@
 =============================================================================
 
 WHAT IT IS
-One folder, one command. On your driver:
+One folder, one command. On your driver (Tankard):
     /lua run dpsbotwatcher
 and everything starts by itself:
-  - the DPS window (what the DPS overlay was), reading the driver's log;
+  - the DPS window (what the DPS overlay was), reading Tankard's log;
   - the bot watcher (what e3watch was) here and on every other toon of the
     group (it runs as  /lua run EQmanager/dbw/watch  on each toon, so a problem
     in one part never freezes the other);
@@ -316,7 +316,7 @@ marked it so.
 Problems: the red text in the MacroQuest windows during the fight - E3's
 "Need a target to 5 Min Burn", "Can't cast ... stacking issues", script
 errors - counted and sorted, most frequent first, with
-the toon it was about ("<Cleric> ..." is the cleric's; anything else in your MQ
+the toon it was about ("<Healy> ..." is Healy's; anything else in your MQ
 window is your main toon's; with "Helpers" ticked each bot's own red text is
 counted for that bot). Numbers do not split them: "... in 15 seconds" and
 "... in 12 seconds" are one kind. E3's red "DAMAGE! for ... damage from ..."
@@ -488,7 +488,7 @@ Someone's damage seems missing
   was not understood: upload it to Claude to get those formats added.
 "Log file not found"
   Type /log on, or give the path:
-      /dbw log C:\EQ\Project Lazarus\Logs\eqlog_<Toon>_Project Lazarus.txt
+      /dbw log C:\EQ\Project Lazarus\Logs\eqlog_Tankard_Project Lazarus.txt
 A red "Window problem" line in the window
   Something could not be drawn. Send a screenshot of that line; the other
   bars keep working meanwhile.

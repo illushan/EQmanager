@@ -227,6 +227,9 @@ local function draw(ctx)
             ImGui.TextDisabled('Put your own pictures in lua\\EQmanager\\art (png, tga, dds, jpg) - they show here first, marked *.')
         end
     end
+    local th = ImGui.Checkbox('How-to box at the top of every tab##lk_tabhelp', cfg.ui.tabHelp ~= false)
+    if type(th) == 'boolean' and th ~= (cfg.ui.tabHelp ~= false) then cfg.ui.tabHelp = th; core.markDirty() end
+    if ImGui.IsItemHovered() then ImGui.SetTooltip('One line on every tab saying what it is for, with How to use (the steps, and what it means for your game). Column headers explain themselves when you hover them either way.') end
     local hc = ImGui.Checkbox('Dropdown sections start closed##lk_hclosed', cfg.ui.headersClosed ~= false)
     if type(hc) == 'boolean' and hc ~= (cfg.ui.headersClosed ~= false) then cfg.ui.headersClosed = hc; core.markDirty() end
     if ImGui.IsItemHovered() then ImGui.SetTooltip('Every time EQmanager starts, its dropdown sections are closed. Off: they open as you left them last time.') end

@@ -392,7 +392,11 @@ function M.main(mq)
     problem = function(text) tracker:addProblem(api.me(), text, os.time(), false) end })   -- red text in your MQ window
   S.chat:attach()
   -- every fight, saved by itself when it ends (the whole fight, every mob, everything opened up); autosaves older than 24 hours go
+  local FightFile = nil
+  pcall(function() FightFile = require('EQmanager.dbw.fightfile') end)
   tracker.onClose = function(f)
+    -- the whole fight for EQmanager's Fight stats (every toon, ability, mob, heal, the timeline)
+    if FightFile then pcall(FightFile.write, mq, DBW_BASE(), f) end
     if cfg.autoSave then S.toAutosave = S.toAutosave or {}; S.toAutosave[#S.toAutosave + 1] = f end
     S.sessionQueue[#S.sessionQueue + 1] = f        -- and into the whole session (added from the loop)
   end

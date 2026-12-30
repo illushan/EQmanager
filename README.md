@@ -1,4 +1,15 @@
+<div align="center">
+
 # EQmanager
+
+<a href="https://github.com/illushan/EQmanager/releases/latest"><img src="https://img.shields.io/github/v/release/illushan/EQmanager?style=for-the-badge&label=CLICK%20HERE%20TO%20DOWNLOAD&color=2ea44f&labelColor=1f6feb" alt="Click here to download the latest version of EQmanager" height="60"></a>
+
+</div>
+
+> [!IMPORTANT]
+> **Download EQmanager with the button above, not from the file list.**
+> On the page that opens, look under **Assets** and click the file named **EQmanager-** with the version number, ending in **.zip**.
+> The green *Code* button and the folders on this page give you a very old version.
 
 **One window that runs your whole EverQuest box crew.**
 For MacroQuest with E3Next. Made and tested on Project Lazarus; most of it works on any E3Next setup.
@@ -7,8 +18,7 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 
 ## Install
 
-1. Go to **[Releases](https://github.com/illushan/EQmanager/releases/latest)** and download `EQmanager-<version>.zip`.
-   Please don't use the green *Code* button: the files on this page are older than the release.
+1. **[Download the latest version](https://github.com/illushan/EQmanager/releases/latest)**: under **Assets**, click `EQmanager-<version>.zip`.
 2. If you already have a `lua\EQmanager` folder, stop it in game with `/lua stop EQmanager` and delete the old folder.
 3. Unzip, and copy the `EQmanager` folder into MacroQuest's `lua` folder, so you have `<MacroQuest>\lua\EQmanager\init.lua`.
 4. In game, on the toon you drive from: `/lua run EQmanager`

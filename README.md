@@ -19,20 +19,20 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.83** (2026-12-30)
+Newest version: **3.84** (2026-12-30)
 
-**3.83, are you still there?**
+**3.84, every toon loots his own epic pieces**
 
-- Epics: after 20 minutes without a sign of you he asks. No answer in five minutes: everybody goes to the Plane of Knowledge, and he stops.
-- Warnings about the rules of the server stand at the buttons: epics, the armor trip, Port everyone, Come to me.
+- Gear & loot > Epic pieces: TurboLoot leaves a piece in the corpse while a toon that is on still needs it, and that toon goes and loots it. Only for the epics that are still ahead of him, and only the steps that are left.
+- A piece he carries for a later step is never sold. When it is used up, the old rule is back. One tick switches it all off.
 
 Before that:
 
+- **3.83:** are you still there?
 - **3.82:** everything we know, for your AI
 - **3.81:** what we know, as a database
 - **3.80:** walking from zone to zone without MQ2EasyFind
 - **3.79:** the front page and the directions are always up to date
-- **3.78:** the group comes along, from whichever computer you start it
 <!-- end of NEW -->
 
 ## Install
@@ -64,6 +64,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 **Epics**
 - **Every class, from Pre-1.5 to 2.75:** the steps one by one, with what each needs. For most classes the 1.0 as well.
 - **It does the steps for you:** goes there with your group, talks, hands in, buys, combines and fights. One step at a time, or on by itself.
+- **Every toon loots his own epic pieces:** with TurboLoot, a piece stays in the corpse for the toon who needs it, and is never sold while he still needs it.
 - **It asks when it matters:** before a dangerous zone, a boss or a big payment. Then you say go, or do that step yourself.
 
 **Gear, bags and items**
@@ -134,6 +135,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 **Gear & loot**
 
 - **BiS**: Best-in-slot checklists for every toon at once.
+- **Epic pieces**: Every toon loots the pieces of his own epic, and nobody else takes them.
 - **Food and water**: Food and water of the team: what everyone has, and where it goes.
 - **Inventory**: Every toon's gear, bags and bank, laid out like EZInventory - and trading between toons (never No Drop items).
 - **Loot**: What your toons have looted and sold.
@@ -542,6 +544,20 @@ Who drops it, who sells it, which quest gives it, and what it is made from.
 If not:
 - It is not there: the server has made this item itself. The data is the public one.
 
+#### Let every toon loot his own epic pieces
+TurboLoot leaves a piece in the corpse while somebody who is on still needs it, and EQmanager sends that toon to loot it.
+
+1. EQmanager runs on the computer where these toons play, and every toon was scanned once.
+2. Open **Gear & loot > Epic pieces**. The tick is on **Do this by itself**.
+3. Open a toon: what he still has to loot, and for which epic.
+4. Play and use TurboLoot as always. About ten seconds after it was found, the toon who needs it goes and takes it.
+
+*It worked when:* The page says who loots what. A piece he carries for a later step is neither looted again nor sold. When it is used up, TurboLoot has its old rule again.
+
+If not:
+- A toon wants a piece he does not need any more: do the epic with EQmanager, or open the step where he is and press **Everything before this is done: begin here**.
+- You want your own rules back: take the tick away.
+
 #### Make a Sated Soul or a Tranquil Soul
 Feeds The Ravenous Shadow in the Ossuary of Blighted Fates: 25 Radiant Morsels for a tank, 5 Placid Voids for everybody else.
 
@@ -895,6 +911,12 @@ EverQuest's own settings (eqclient.ini), each explained.
 
 - Sections on the left, settings on the right with buttons for their values.
 - Save writes it (a backup first); EverQuest reads it at start.
+
+#### Epic pieces
+Every toon loots the pieces of his own epic, and nobody else takes them.
+
+- It works by itself while the tick is on. Open a toon to see what he still has to loot.
+- Take the tick away: every rule of TurboLoot goes back to what it was.
 
 #### Epics
 Who of the team has which epic, and the way to the next one.

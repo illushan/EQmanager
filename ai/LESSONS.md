@@ -152,6 +152,8 @@ Read this before you build, change or advise anything. Every line is something t
 
 - **Before he is asked to look something up: can EQmanager check it with what it has already fetched? Then it does so by itself, and puts right what is sure.**
   Because: He offered to copy many pages, to confirm what was written from guides. The names were on his computer already, in the public database.
+- **A rule for a No Drop thing needs a WHO, not only a WHAT. A rule of his that is changed for a while is written down first and put back afterwards.**
+  Because: Over a hundred epic pieces stood on KEEP: the looter took them, whatever class he was, and most of them are No Drop.
 - **Follow the whole chain from the finger to the toon: was it pressed, sent, received, read, done? The first link without a trace is the place. One cause found does not mean it is the only one.**
   Because: They stood still after a button. One cause was found and fixed, and called THE cause. The log did not even have the press in it: the button had never reached the other computer.
 - **A fact goes into lib/facts.lua with a status and a source, in the same delivery in which it was learned. A wrong one is corrected there. His standing rules stand in his notes as well, not only in the memory of an AI.**

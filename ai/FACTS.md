@@ -92,7 +92,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 
 ## Other Lua tools and macros
 
-- `game` TurboLoot has one rule list (turboloot.ini, [ItemLimits]) for the whole computer, and one toon loots. KEEP is never sold. IGNORE stays in the corpse and is not logged. ANNOUNCE stays in the corpse and is logged. *(its code, 2026-12-30)*
+- `game` TurboLoot has one rule list (turboloot.ini, [ItemLimits]) for the whole computer, and one toon loots. KEEP is never sold, but the looter takes it, whoever needs it. IGNORE stays in the corpse, is not logged, and is never sold either. ANNOUNCE stays in the corpse and is logged. *(its code, 2026-12-30)*
 - `game` TurboLoot writes what it left behind into Turbo/settings/TurboLoot_skips_log.txt: time, zone, reason, corpse, item number, name, looter. *(the file, 2026-12-30)*
 - `guess` The number after "corpse=" in that log is the number of the corpse in the game. *(not checked, 2026-12-30)*
 - `game` LazCraft knows what merchants sell (merchants.ini), recipes (tradeskills.ini) and how to buy in the Bazaar and pick up parcels. *(its files, 2026-12-28)*

@@ -19,23 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.87** (2026-12-30)
+Newest version: **3.88** (2026-12-30)
 
-**3.87, runs and epics are safer**
+**3.88, more ways from zone to zone**
 
-- The library run: the driver counts every mob that is after the group, begins only when all are ready and close, stops when somebody is more than 90 behind, and stands still in a fight. A wipe is noticed: get up, buff, and he tries the same named again.
-- Kaedric Morryn hears the right words at once: "second spiral".
-- Travel: the old zones of the server (Commonlands, North Ro, Freeport) are known. The nearest port is found under both names of a zone. A new way is made when he stands somewhere else than planned.
-- New button BRING US TOGETHER, for a group that got separated. When you walk yourself, the others are called over at every zone line.
-- The way over a zone line is hit exactly, tried in more directions, and also looked up on the game's own map.
+- The way to Freeport that a player has walked is built in: West Commonlands, East Commonlands, West Freeport, East Freeport. When a short way does not work, the toons take one that was really walked.
+- New travel data: where one lands in a zone, right beside the line that leads back. Home > Epics has a button for it, press it once.
+- Your turn on a way: walk, and the others follow you over every zone line. The way is remembered.
 
 Before that:
 
+- **3.87:** runs and epics are safer
 - **3.86:** runs: the Kaesora Library by itself
 - **3.85:** you did a step by hand, and EQmanager learns from it
 - **3.84:** every toon loots his own epic pieces
 - **3.83:** are you still there?
-- **3.82:** everything we know, for your AI
 <!-- end of NEW -->
 
 ## Install
@@ -445,6 +443,7 @@ The toon goes, talks, hands in and comes back by himself, his group comes along 
 *It worked when:* The window says WORKING and the step, with everything about it. Finished steps turn grey.
 
 If not:
+- HE DOES NOT FIND THE WAY into the next zone: just walk there. The others follow you, and it is remembered for ever. On top of the page there may be a yellow line **Fetch the new travel data**: press it once, then he knows many more.
 - THE GROUP GOT SEPARATED: press **BRING US TOGETHER**. Everybody meets again in the nearest zone that has a port, and he goes on from there. In a run: Temple of Marr, and in again.
 - You did a step by hand and have the piece: you need not press anything. After a few seconds it says FOUND BY ITSELF and stands at the right step. Press **Go on by itself** or **Do ONE step**.
 - ARE YOU STILL THERE: after 20 minutes without a sign of you he asks. Press **I AM HERE**. Without an answer in five minutes he brings everybody to the Plane of Knowledge and stops. Moving the mouse over the game counts as a sign.

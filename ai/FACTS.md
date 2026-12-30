@@ -39,6 +39,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 - `game` In laznewb whereX is the X of the game and whereY the Y. *(its place for the Elegant Shank is the room of Shoqui, 2026-12-30)*
 - `guide` Druid 1.0: never give the Warmly Glowing Stone to Telin Darkforest. He makes the ranger's sword of it, whatever the class. *(TAKP AllaClone, 2026-12-30)*
 - `guide` Enchanter 1.0: never give Jeb's Seal back to Jeb. *(EverQuest Legends wiki, 2026-12-30)*
+- `game` Kargek Redblade tells his story and sends to Drevlon, although Korbuk had no need for the plans and the shank. *(epic log, 2026-12-30)*
 
 ## Items and augments
 
@@ -62,6 +63,8 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 - `game` Kaedric Morryn opens the Kaesora Library when he hears "second spiral" (the others: "first spiral", "third spiral"). Two hours. The expedition is called Library Relics. *(run log, 2026-12-30)*
 - `game` Kaesora Library, one enters at about 34, -21. Cryptic Soothsayer stands at 290, -2046, Hateful Revenant at -1327, -1265, Master Librarian at -2425, -1447 (X, Y). All three are up from the beginning. *(run log, 2026-12-30)*
 - `game` Project Lazarus has the OLD Commonlands: commons (west) and ecommons (east), not the one new zone of the public data. From commons one gets into ecommons at about X -1609, Y -251. *(walked by a player, 2026-12-30)*
+- `game` On foot to Kargek Redblade: commons > ecommons at X -1609, Y -251; ecommons > freportw at -1545, 376; freportw > freporte at -622, -395. Kargek stands at about -567, -236 in freporte. The server has the OLD Freeport (freportw, freporte), laznewb calls it freeportwest and freeporteast. *(walked by a player, 2026-12-30)*
+- `guide` East Karana lies straight east of North Karana, over the bridge. The exact spot of the zone line: not known yet. *(Almar's Guides, Project 1999 wiki, 2026-12-30)*
 - `game` Valium ports to commons and to nro (North Ro). To East Freeport the shortest way is North Ro and one zone line. *(his list; the zone line itself is from public data, not walked yet, 2026-12-30)*
 - `game` Say "return" to Klonopin or Valium: they bring a toon into his active expedition. *(what Valium whispers, a player's hotkey, 2026-12-30)*
 - `game` /throne uses Marr's Calling: to the Temple of Marr. /dzquit leaves the expedition. *(hotkeys, 2026-12-30)*

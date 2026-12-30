@@ -59,6 +59,10 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 
 - `game` The Citadel of the Worldslayer (Nightveil) is the zone discordtower. The Nightveil Dream Catcher, or its AA "Port - Nightveil Dream Catcher", takes there everybody of the group who stands near. It takes 20 seconds. *(scan, logs of 24 and 26 December, 2026-12-30)*
 - `game` The Kaesora Library is the zone oldkaesoraa. *(logs, 2026-12-30)*
+- `game` Kaedric Morryn opens the Kaesora Library when he hears "second spiral" (the others: "first spiral", "third spiral"). Two hours. The expedition is called Library Relics. *(run log, 2026-12-30)*
+- `game` Kaesora Library, one enters at about 34, -21. Cryptic Soothsayer stands at 290, -2046, Hateful Revenant at -1327, -1265, Master Librarian at -2425, -1447 (X, Y). All three are up from the beginning. *(run log, 2026-12-30)*
+- `game` Project Lazarus has the OLD Commonlands: commons (west) and ecommons (east), not the one new zone of the public data. From commons one gets into ecommons at about X -1609, Y -251. *(walked by a player, 2026-12-30)*
+- `game` Valium ports to commons and to nro (North Ro). To East Freeport the shortest way is North Ro and one zone line. *(his list; the zone line itself is from public data, not walked yet, 2026-12-30)*
 - `game` Say "return" to Klonopin or Valium: they bring a toon into his active expedition. *(what Valium whispers, a player's hotkey, 2026-12-30)*
 - `game` /throne uses Marr's Calling: to the Temple of Marr. /dzquit leaves the expedition. *(hotkeys, 2026-12-30)*
 - `game` Port NPC: say the short name of the zone to Valium in the Plane of Knowledge. He has 107 zones. Klonopin in the Temple of Marr brings you to the Plane of Knowledge. *(logs, 2026-12-30)*

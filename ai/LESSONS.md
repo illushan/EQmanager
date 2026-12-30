@@ -49,6 +49,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: New armor with clicks was worn, and no ini used them.
 - **A way is only learned where one can walk. From the zones with the port NPCs nobody walks out.**
   Because: A port from the Plane of Knowledge was remembered as a way on foot, because the toon was moving when it began.
+- **The public data has the new zones, the server the old ones. Compare zones by their key (lib/zonealias.lua), and look at the ports under both names. A way that was planned is only a plan: when he stands somewhere else, make a new one from there.**
+  Because: The way to East Freeport went through a new Commonlands that this server does not have. The port NPC had a zone right beside it, under its other name.
+- **mq.doevents, a short wait, and again, before what was heard is judged.**
+  Because: What an NPC said was read one step too late: one call of mq.doevents was not enough.
 - **Look each special fight up (guides, quest scripts) and give it a plan of its own: lib/epicfights.lua, with the source. Nothing known: adds first, then back to the boss, and when they never end, the boss alone. What the player sees in the game corrects it.**
   Because: One rule for all bosses was in the program. The guides say very different things: with one the adds vanish when he dies, with another the room has to be cleared first, a third begins with a hand-in.
 - **Consider him before every hand-in. The standing counts the race too: some start 500 lower.**
@@ -62,6 +66,10 @@ Read this before you build, change or advise anything. Every line is something t
 
 - **A warning stands where the button is, before it does something. The words and the sums are in lib/serverrules.lua: every new button that sends toons out or lets them fight uses it, and a job that can run long asks whether somebody is there.**
   Because: The rule about being away stood only in a help text that nobody opens.
+- **Count EVERYBODY who is after us (A.hunted). Begin only when each one has said that he is ready. In a run the driver stands still and fights with the group around him (A.stand), he never runs after a mob. More than 90 apart = stop.**
+  Because: The first library run was a wipe. The driver counted only the mobs within 80 or 200: 3 instead of 13. He had set out while E3 of the others was still paused, was 308 ahead, and in the fight he ran after a mob, away from the healers.
+- **"Not there any more" is only true in the same zone and alive. After a death: say WIPE, let the player get everybody up, then the same step again.**
+  Because: After the wipe the driver woke up in another zone, the named was not there, and so he counted as dead.
 - **What the leader does with his body (jump, door, lift), the group does after him. Look for it in every new step.**
   Because: Seven epic steps go forward over an edge. Only the one who does the epic would have jumped.
 - **Zones are compared by lib/zonealias.lua, never letter by letter. A new list: run every zone name against those that Valium and laznewb use.**

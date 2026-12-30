@@ -19,21 +19,23 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.86** (2026-12-30)
+Newest version: **3.87** (2026-12-30)
 
-**3.86, runs: the Kaesora Library by itself**
+**3.87, runs and epics are safer**
 
-- Home > Runs: the Nightveil run of the second spire. Leave the old expedition, open the new one at Kaedric Morryn, meet in the Temple of Marr, go in, and kill the three named with the group.
-- On the way up to six mobs are taken along. With more, or when somebody gets low, the driver stops and the group fights, loots and rests.
-- How a run goes is written down, by hand or by EQmanager, and is in the dump, so that it gets better from run to run.
+- The library run: the driver counts every mob that is after the group, begins only when all are ready and close, stops when somebody is more than 90 behind, and stands still in a fight. A wipe is noticed: get up, buff, and he tries the same named again.
+- Kaedric Morryn hears the right words at once: "second spiral".
+- Travel: the old zones of the server (Commonlands, North Ro, Freeport) are known. The nearest port is found under both names of a zone. A new way is made when he stands somewhere else than planned.
+- New button BRING US TOGETHER, for a group that got separated. When you walk yourself, the others are called over at every zone line.
+- The way over a zone line is hit exactly, tried in more directions, and also looked up on the game's own map.
 
 Before that:
 
+- **3.86:** runs: the Kaesora Library by itself
 - **3.85:** you did a step by hand, and EQmanager learns from it
 - **3.84:** every toon loots his own epic pieces
 - **3.83:** are you still there?
 - **3.82:** everything we know, for your AI
-- **3.81:** what we know, as a database
 <!-- end of NEW -->
 
 ## Install
@@ -443,6 +445,7 @@ The toon goes, talks, hands in and comes back by himself, his group comes along 
 *It worked when:* The window says WORKING and the step, with everything about it. Finished steps turn grey.
 
 If not:
+- THE GROUP GOT SEPARATED: press **BRING US TOGETHER**. Everybody meets again in the nearest zone that has a port, and he goes on from there. In a run: Temple of Marr, and in again.
 - You did a step by hand and have the piece: you need not press anything. After a few seconds it says FOUND BY ITSELF and stands at the right step. Press **Go on by itself** or **Do ONE step**.
 - ARE YOU STILL THERE: after 20 minutes without a sign of you he asks. Press **I AM HERE**. Without an answer in five minutes he brings everybody to the Plane of Knowledge and stops. Moving the mouse over the game counts as a sign.
 - DANGER: everybody stands as near as it is safe. Press **GO ANYWAY**: he looks for the way and all walk in. Or just walk there yourself: the others follow you, and EQmanager remembers the way for the next time.
@@ -467,6 +470,7 @@ The Nightveil run of the second spire: open it, bring everybody in, and kill the
 If not:
 - YOUR TURN: do the step by hand. It goes on by itself when it sees that it is done, or press **I did it, go on**.
 - You know a better way: press **STOP** and do it your way. Everything is written down. Make a dump afterwards and give it to the AI.
+- WIPE: get everybody up and buffed, then press **I did it, go on**. All go back in, and he tries the same named again.
 - Kaedric Morryn does not open it: is the lockout of two hours over? What he said is in the dump.
 
 ### Items, bags and faction

@@ -30,6 +30,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: The safe way of fighting and the coming back after a death had been built for the library run only. The epics and the armor trips went on with the old mistakes: running after mobs, and "not there any more" = dead.
 - **Before a list is run: ask the data who really drops it, and go for him first (W.drops, I.best). tests/audit_epics.lua checks all lists against the data.**
   Because: At 104 of 134 farm steps the toons killed whatever was nearest, although the public data says who has the piece, sometimes one kind five times as often as the others.
+- **Everything that is seen in the game is worth keeping (lib/collect.lua, Config/EQmanager/Seen data). What was seen here goes before the public data, and the public data before the guides.**
+  Because: The public data is from another server version: zones, places and drops can be different here. What the toons see every day was thrown away.
+- **Before something is searched far away: look what the tools on his computer have brought along (lib/toolread.lua). Old logs and the maps of the game are data, too (win/scan.ps1).**
+  Because: Respawn times and placeholders were missing everywhere, and they lay on his computer all the time: TurboMobs had brought them along (alla_seeds).
 - **Do not build a program that reads those pages by itself. What is free to download: the database of EQEmulator (github.com/peqarchive/peqdatabase), which the server is built on; it does not have the server’s own changes. For the characters: he opens and copies the page. Fully automatic only when the staff allows it.**
   Because: The website of the server asks programs to stay away from all its pages (characters and the item and NPC lists).
 - **Keep what he has to upload under 30 MB. Leave out what both halves have, and the code of other tools.**
@@ -194,6 +198,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: Things were farmed for hours that another toon had in his bank, or that were for sale.
 - **HIS RULE: second.lua is only in his own package, never in the public one. The page looks whether the file is there.**
   Because: He plays two groups on two computers. Other players get a version for one group.
+- **In a raid: both computers, the corpse that is open, what others call out, and the raid chat.**
+  Because: Who gets it knew only the TurboLoot of one computer and said it only to the group.
 - **Follow the whole chain from the finger to the toon: was it pressed, sent, received, read, done? The first link without a trace is the place. One cause found does not mean it is the only one.**
   Because: They stood still after a button. One cause was found and fixed, and called THE cause. The log did not even have the press in it: the button had never reached the other computer.
 - **A fact goes into lib/facts.lua with a status and a source, in the same delivery in which it was learned. A wrong one is corrected there. His standing rules stand in his notes as well, not only in the memory of an AI.**

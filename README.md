@@ -19,21 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.92** (2026-12-30)
+Newest version: **3.94** (2026-12-30)
 
-**3.92, ask your own toons first, Anguish, and who gets it**
+**3.94, eight scans for the database**
 
-- Before a piece is farmed: his own bank, then every other toon that has one to give (never No Drop, never what he needs himself): they meet, and he hands it over. Nobody has one: may I look in the Bazaar? It says the subtotal, and buys only when you say so. Else it is farmed.
-- Home > Runs: the Citadel of Anguish, in the order of a real clear. Before each boss it says what matters and waits for you. The way in and the two last bosses are yours for now. Not tried by anybody yet.
-- Gear & loot > Who gets it: what was left in the corpses, who needs it (BiS lists and epics), and one click sends him to loot it.
+- Home > Scans. Without playing: your old logs (kills, loot, faction hits, spells, sentences of NPCs), the maps of the game (ways from zone to zone), and the data that TurboMobs has brought along (places, respawn times, placeholders).
+- By itself: everybody in the whole zone, not only near the leader, and how long a named stays away.
+- Tours of one toon: all merchants of a city, talking to its NPCs, and a scout tour through every zone that has a port.
+- Epics use it: a mob is not up, but his placeholder stands there: that one dies first.
 
 Before that:
 
+- **3.93:** a database that grows by itself, and who gets it in a raid
+- **3.92:** ask your own toons first, Anguish, and who gets it
 - **3.91:** every lesson for every epic
 - **3.90:** the right toon loots his epic piece
 - **3.89:** the library run goes on where it was
-- **3.88:** more ways from zone to zone
-- **3.87:** runs and epics are safer
 <!-- end of NEW -->
 
 ## Install
@@ -81,7 +82,9 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Organize inventory:** sorts bags and bank by kind, and inside that by armor type, tradeskill or augment type.
 - **Inventory, BiS and loot** for the whole crew.
 - **Food and water:** every toon keeps 1,000 of each and fills up in a safe zone. The best food of the class for toons that never use it up.
-- **Who gets it:** what is left in the corpses, which toon needs it, and one click to send him.
+- **Who gets it:** what is left in the corpses, which toon needs it, and one click to send him. Works in raids too.
+- **Scans:** it reads your old logs, the maps of the game and TurboMobs' data, and can send one toon to look at every zone, merchant and NPC.
+- **A database that grows by itself:** your toons write down the NPCs, drops, prices and sentences they see on your server. It stays on your computer, and no names are in it.
 - **Soul augments:** who has The Sated Soul or The Tranquil Soul, who has the parts, and one button to make it.
 - **Bazaar shopping:** search, see the total, then buy. Never more than that total.
 - **Factions:** remembers how NPCs feel about each toon, read from the game as you play.
@@ -113,6 +116,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **NPCs and factions**: Where an NPC stands, whose side he is on, and what you have to kill for a faction.
 - **Next session**: The task list, the armor trip, and sorting the bags.
 - **Runs**: Runs that you do again and again: EQmanager does them while you look on.
+- **Scans**: Programs that fill the database of this server: old logs, maps, other tools, and tours of one toon.
 - **Search**: Search through everything EQmanager knows at once.
 - **Setup Check**: Is the game set up the way the Optimization guide says?
 - **Start here**: A checklist for getting going - it ticks itself as you go.
@@ -590,6 +594,7 @@ Shows what was left in the corpses and which of your toons needs it. One click s
 *It worked when:* It says what he has looted, and the thing is gone from the list.
 
 If not:
+- IN A RAID: open the corpse, or wait until somebody calls the thing out in the raid chat. It is in the list with everybody of yours who needs it, on both computers. **Tell the raid** says it. **Somebody else** shows the players of the raid.
 - Nobody is named: it is in no BiS list and in no epic. Tick **Show also what nobody needs**, then **Somebody else**.
 - It is not in the list at all: TurboLoot took it already, or has a rule for it.
 
@@ -780,6 +785,33 @@ Compares your settings with the Optimization guide.
 
 If not:
 - You want it back: **Revert this change**.
+
+#### Fill the database with scans
+Reads your old logs, the maps of the game and the data of TurboMobs, and sends one toon to look around.
+
+1. Open **Home > Scans** and press **Read all of it**. Do it once on each computer.
+2. Merchants: press the name of a toon who stands in the Plane of Knowledge, then **Read all merchants here**.
+3. Words of NPCs: bring him into a peaceful city, then **Talk to the NPCs here**.
+4. New zones: **Scout tour through all zones**. He is ported from zone to zone, looks, and goes on.
+
+*It worked when:* It says READY and what was found. The green line in **Home > NPCs and factions** grows.
+
+If not:
+- No answer: PowerShell is blocked on this computer.
+- The scout died: he goes on with the next zone when you start the tour again. Zones of this week are left out.
+- Press **STOP** at any time: he goes to the Temple of Marr.
+
+#### The database that grows by itself
+While you play, all toons write down what they see: NPCs, corpses and what was in them, merchants with prices, and what NPCs say. It is the truth about this server.
+
+1. You need not do anything. EQmanager and the bot watcher have to run.
+2. Open **Home > NPCs and factions**: the green line says how much there is.
+3. Want it to grow faster? Open corpses and merchants, and hail NPCs.
+
+*It worked when:* The numbers in the green line grow. The epics believe it more than the public data.
+
+If not:
+- It is in every dump, and in the zip of **Database for my AI**. No names of your toons are in it.
 
 #### Give your AI the big database
 NPCs, drops, quests and zone lines, with everything we know, in one zip. For an AI that can open files.
@@ -1191,6 +1223,13 @@ Runs that you do again and again: EQmanager does them while you look on.
 - You stopped, everybody died, or there was an update: press GO ON. It knows what is open and who is dead.
 - Something goes wrong: do that step by hand, and make a dump. What you did is written down for the AI.
 
+#### Scans
+Programs that fill the database of this server: old logs, maps, other tools, and tours of one toon.
+
+- Press Read all of it, once on each computer. It takes a while, go on playing.
+- Tours: press the name of a toon first. Merchants and talking: bring him into a peaceful city.
+- Scout tour: he visits every zone that has a port, alone. Stay at the computer.
+
 #### Search
 Search through everything EQmanager knows at once.
 
@@ -1313,7 +1352,8 @@ What was left in the corpses, who needs it, and one click to send him.
 - Look who needs a thing: a green name is in the zone.
 - Click a name: this toon goes to the corpse and loots it.
 - Somebody else: every toon who is in the zone.
-- Tell the group: says in the group chat who needs it and for what.
+- Tell the group, or the raid: says in the chat who needs it and for what.
+- In a raid: a thing that somebody calls out in the raid chat, and a corpse that you have open, are in the list too. Somebody else shows the players of the raid.
 
 #### Windows
 Fewer windows: how to put each tool's window away.

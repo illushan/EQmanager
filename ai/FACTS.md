@@ -99,6 +99,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 
 ## MacroQuest
 
+- `game` When a toon comes into a zone the game tells him of EVERY NPC in it, however far away: NearestSpawn without a radius finds them all. *(run log: all three named of the Kaesora Library from the entrance, 2026-12-30)*
 - `game` /lua run does not start a script with an argument that begins with a minus. Write m709 for -709. *(four trips that never started, 2026-12-29)*
 - `game` /travelto belongs to MQ2EasyFind. When that plugin is not loaded nothing happens and nothing is said. *(a dump with MQ2EasyFind=0, 2026-12-30)*
 - `game` Taking a whole stack: /nomodkey /shift /itemnotify in pack1 4 leftmouseup. A part of it: a plain click, then the quantity window. A /ctrl click takes nothing out of the bank. *(EZInventory, TurboGive, logs, 2026-12-28)*
@@ -115,6 +116,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 
 ## Other Lua tools and macros
 
+- `player` Order for an epic piece: his own bank, another toon who can give it, the Bazaar with a subtotal and permission, and only then farming. *(the player's rule, 2026-12-30)*
 - `game` TurboLoot has one rule list (turboloot.ini, [ItemLimits]) for the whole computer, and one toon loots. KEEP is never sold, but the looter takes it, whoever needs it. IGNORE stays in the corpse, is not logged, and is never sold either. ANNOUNCE stays in the corpse and is logged. *(its code, 2026-12-30)*
 - `game` TurboLoot writes what it left behind into Turbo/settings/TurboLoot_skips_log.txt: time, zone, reason, corpse, item number, name, looter. *(the file, 2026-12-30)*
 - `guess` The number after "corpse=" in that log is the number of the corpse in the game. *(not checked, 2026-12-30)*
@@ -122,6 +124,8 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 
 ## Where to look things up
 
+- `game` TurboMobs brings data from Project Lazarus' own site along: lua/alla_seeds (about 110 zones, Hardcore ones too) and Config/TurboMobs/respawns.lua: places, respawn times, chances and placeholders of named mobs. *(files on a player's computer, 2026-12-30)*
+- `game` This server's own database grows in Config/EQmanager/Seen data while one plays: NPCs with level and place, corpses with what was in them and how often, merchants with prices, and what NPCs say. No names of players are in it, it can be given to others. *(lib/collect.lua, 2026-12-30)*
 - `data` The epics against the public data (30 Dec 2026): of 2,333 steps with an NPC 1,788 name one who is really there; 449 names are not in the data (many appear only during a quest), 96 stand in another zone there. For 104 of 134 farm steps it is known who drops the piece. *(tests/audit_epics.lua, 2026-12-30)*
 - `guide` The third spire of the Nightveil is not described anywhere we looked. The first one is Kaesora. *(server page, search, 2026-12-30)*
 - `game` In the public zone lines 0|0|0 means that the place is not known, 999999 that this number does not matter. The numbers of the old zones fit the game (commons, freportw: walked and compared). *(zoneline.txt against walked lines, 2026-12-30)*

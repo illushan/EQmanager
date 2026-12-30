@@ -40,6 +40,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 - `guide` Druid 1.0: never give the Warmly Glowing Stone to Telin Darkforest. He makes the ranger's sword of it, whatever the class. *(TAKP AllaClone, 2026-12-30)*
 - `guide` Enchanter 1.0: never give Jeb's Seal back to Jeb. *(EverQuest Legends wiki, 2026-12-30)*
 - `game` Kargek Redblade tells his story and sends to Drevlon, although Korbuk had no need for the plans and the shank. *(epic log, 2026-12-30)*
+- `game` Warrior Pre-1.5: Drevlon Knacknabber stood in East Karana at about -1423, -2701 and had the Redblade Family Sword. *(done by a player by hand, 2026-12-30)*
 
 ## Items and augments
 
@@ -64,7 +65,8 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 - `game` Kaesora Library, one enters at about 34, -21. Cryptic Soothsayer stands at 290, -2046, Hateful Revenant at -1327, -1265, Master Librarian at -2425, -1447 (X, Y). All three are up from the beginning. *(run log, 2026-12-30)*
 - `game` Project Lazarus has the OLD Commonlands: commons (west) and ecommons (east), not the one new zone of the public data. From commons one gets into ecommons at about X -1609, Y -251. *(walked by a player, 2026-12-30)*
 - `game` On foot to Kargek Redblade: commons > ecommons at X -1609, Y -251; ecommons > freportw at -1545, 376; freportw > freporte at -622, -395. Kargek stands at about -567, -236 in freporte. The server has the OLD Freeport (freportw, freporte), laznewb calls it freeportwest and freeporteast. *(walked by a player, 2026-12-30)*
-- `guide` East Karana lies straight east of North Karana, over the bridge. The exact spot of the zone line: not known yet. *(Almar's Guides, Project 1999 wiki, 2026-12-30)*
+- `game` From North Karana into East Karana: straight east over the bridge, the zone line is at about X -3081, Y 17. *(walked by a player, 2026-12-30)*
+- `game` The lockout of the Kaesora Library begins when it is opened and lasts two hours, also when one quits it. *(Kaedric Morryn, 30 Dec: opened 16:08, at 16:42 still 1 hour 26, 2026-12-30)*
 - `game` Valium ports to commons and to nro (North Ro). To East Freeport the shortest way is North Ro and one zone line. *(his list; the zone line itself is from public data, not walked yet, 2026-12-30)*
 - `game` Say "return" to Klonopin or Valium: they bring a toon into his active expedition. *(what Valium whispers, a player's hotkey, 2026-12-30)*
 - `game` /throne uses Marr's Calling: to the Temple of Marr. /dzquit leaves the expedition. *(hotkeys, 2026-12-30)*
@@ -103,6 +105,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 
 ## E3Next
 
+- `game` TurboLoot is started by the Tloot events of the inis. All of them ask the E3 switch Turbo: /e3varset Turbo false stops it on that toon. *(inis, 2026-12-30)*
 - `game` E3 eats and drinks what stands under Food= and Drink= with AutoFood=On. The best food stays untouched that way. *(inis, 2026-12-30)*
 - `game` /e3bct <name> <command> reaches one toon on the same computer. A toon on another computer is not reached by it. *(logs of two computers, 2026-12-30)*
 - `game` An ini name on this server ends in _Lazarus.ini. A part of a program that left out ".ini" found no toon at all. *(an empty job, 2026-12-28)*
@@ -116,6 +119,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 
 ## Where to look things up
 
+- `game` In the public zone lines 0|0|0 means that the place is not known, 999999 that this number does not matter. The numbers of the old zones fit the game (commons, freportw: walked and compared). *(zoneline.txt against walked lines, 2026-12-30)*
 - `server` lazaruseq.com/alla has the server's own items, NPCs and recipes. Items: /alla/items/<number>, recipes: /alla/recipes/<number>. The site does not allow programs: a person opens it, a search engine shows parts. *(the site, 2026-12-30)*
 - `data` The public EQEmulator database (github.com/peqarchive/peqdatabase) has NPCs, drops, zone lines, doors, quests. EQmanager fetches it once (Home > NPCs and factions). What this server changed is not in it. *(win/world.ps1, 2026-12-30)*
 - `game` In the fetched files item.txt has only things that drop, are sold or lie about. Quest pieces are in quest.txt and recipe.txt: "not found" there does not mean that a name is wrong. *(a name check with 310 false alarms, 2026-12-30)*

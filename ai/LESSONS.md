@@ -24,6 +24,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: Dozens of automatic jobs were built before anybody read the rules of the server: no killing while away, six toons at most.
 - **Before giving up on a place, look at every column of the table. A way that somebody has really walked beats every way from data: X.proven.**
   Because: For many old zones the public data says that two zones are neighbours, but not where: the number is 999999. The place where one lands was in the same table all the time and had been left out.
+- **Compare names without capitals. A line without a place is the last choice: first what was walked, then what has both numbers, never a ship.**
+  Because: The planner took ways whose place nobody knows (0|0|0 in the data), and missed the stones of the Plane of Knowledge because they are written PoKnowledge.
 - **Do not build a program that reads those pages by itself. What is free to download: the database of EQEmulator (github.com/peqarchive/peqdatabase), which the server is built on; it does not have the server’s own changes. For the characters: he opens and copies the page. Fully automatic only when the staff allows it.**
   Because: The website of the server asks programs to stay away from all its pages (characters and the item and NPC lists).
 - **Keep what he has to upload under 30 MB. Leave out what both halves have, and the code of other tools.**
@@ -178,6 +180,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: He wants the things that he does again and again done by EQmanager, and made better from dump to dump.
 - **Whenever it is his turn on a way: the others follow, line by line, and the way is remembered.**
   Because: The group followed him only at a danger stop. At every other "your turn" on a way he walked alone, and nothing was learned.
+- **A mob that has a piece for somebody: TurboLoot off on EVERY toon before the fight (E3 switch Turbo, lootpause.lua), only the toon who needs it opens the corpse, then each switch back to its old value. Also when he plays by hand.**
+  Because: Drevlon died, TurboLoot opened the corpse and left the sword there, and he had to loot it by hand. With a KEEP rule the wrong class would have taken it.
+- **A button does something whole: the next PART = the way, the fight and the looting. One little step is for testing.**
+  Because: Do ONE step stopped after waiting for the mob. He walked, fought and looted himself, because he did not know that it was over.
 - **Follow the whole chain from the finger to the toon: was it pressed, sent, received, read, done? The first link without a trace is the place. One cause found does not mean it is the only one.**
   Because: They stood still after a button. One cause was found and fixed, and called THE cause. The log did not even have the press in it: the button had never reached the other computer.
 - **A fact goes into lib/facts.lua with a status and a source, in the same delivery in which it was learned. A wrong one is corrected there. His standing rules stand in his notes as well, not only in the memory of an AI.**

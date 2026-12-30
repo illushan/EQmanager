@@ -19,22 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.89** (2026-12-30)
+Newest version: **3.90** (2026-12-30)
 
-**3.89, the library run goes on where it was**
+**3.90, the right toon loots his epic piece**
 
-- Start it again after a STOP, a death or an update: an open library is not quit any more. It goes on with the next named that is alive.
-- Everybody died: all go to the Temple of Marr by themselves, buff, go in again and go on, with fewer mobs along each time. After the fourth time he asks.
-- When all three are dead: tick "Kill everything that is still up", "Quit the DZ and go to Marr", or both.
-- "Leave it and open a NEW one" is a button of its own.
+- A mob that has a piece for the epic: TurboLoot is switched off on the whole group before the fight. Only the toon who needs the piece opens the corpse and takes it, up to three times. Then TurboLoot is as before. This works when you fight by hand, too.
+- New button Do the next PART: the way there, the fight and the looting in one go, until he has the piece or has handed something in.
+- Ways: the planner takes what was walked first, then lines whose place is known. The stones in the Plane of Knowledge are used. North Karana to East Karana is built in.
+- Runs: a lockout is read and shown, with the time when it is over.
 
 Before that:
 
+- **3.89:** the library run goes on where it was
 - **3.88:** more ways from zone to zone
 - **3.87:** runs and epics are safer
 - **3.86:** runs: the Kaesora Library by itself
 - **3.85:** you did a step by hand, and EQmanager learns from it
-- **3.84:** every toon loots his own epic pieces
 <!-- end of NEW -->
 
 ## Install
@@ -67,6 +67,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Every class, from Pre-1.5 to 2.75:** the steps one by one, with what each needs. For most classes the 1.0 as well.
 - **It does the steps for you:** goes there with your group, talks, hands in, buys, combines and fights. One step at a time, or on by itself.
 - **Every toon loots his own epic pieces:** with TurboLoot, a piece stays in the corpse for the toon who needs it, and is never sold while he still needs it.
+- **No wrong looter:** TurboLoot stops on the whole group while you fight a mob that has your piece. Only the toon who needs it opens the corpse.
 - **It learns from you:** do a step by hand, and it notices what you got, goes on with the right step, and remembers how you did it.
 - **It asks when it matters:** before a dangerous zone, a boss or a big payment. Then you say go, or do that step yourself.
 
@@ -439,11 +440,12 @@ The toon goes, talks, hands in and comes back by himself, his group comes along 
 3. Look at "Goes along and fights": everybody who shall come has a tick.
 4. Open the line that begins with **DO IT:**. The blue step is the next one.
 5. Press **Do ONE step** and watch. Do that for the first few steps.
-6. It works: press **Go on by itself**. A small window opens and tells each step.
+6. It works: press **Do the next PART**. It goes there, fights and loots until he has the next piece. Or **Go on by itself** for everything.
 
 *It worked when:* The window says WORKING and the step, with everything about it. Finished steps turn grey.
 
 If not:
+- THE PIECE: before a mob that has one dies, TurboLoot is off on all toons, and only this toon loots. You need not do anything, also when you fight by hand. It is on again when he has it.
 - HE DOES NOT FIND THE WAY into the next zone: just walk there. The others follow you, and it is remembered for ever. On top of the page there may be a yellow line **Fetch the new travel data**: press it once, then he knows many more.
 - THE GROUP GOT SEPARATED: press **BRING US TOGETHER**. Everybody meets again in the nearest zone that has a port, and he goes on from there. In a run: Temple of Marr, and in again.
 - You did a step by hand and have the piece: you need not press anything. After a few seconds it says FOUND BY ITSELF and stands at the right step. Press **Go on by itself** or **Do ONE step**.

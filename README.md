@@ -19,19 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.79** (2026-12-30)
+Newest version: **3.81** (2026-12-30)
 
-**3.79, the front page and the directions are always up to date**
+**3.81, what we know, as a database**
 
-- The page on GitHub and this README have the list of all pages, all directions, and what is new. They are made out of EQmanager itself with every version.
+- Help > What we know: the facts about Project Lazarus and its tools, each with how sure it is and where it comes from. Add your own. All of it is in every dump, right behind the rules.
+- `AGENTS.md` and `CLAUDE.md` tell any AI that works on EQmanager where the rules, the facts and the directions are.
+- Buttons for an epic that runs on the other computer (Go anyway, I did it, Stop) go over at once.
+- The dump of both computers: the one before is kept in Dump archives.
 
 Before that:
 
+- **3.80:** walking from zone to zone without MQ2EasyFind
+- **3.79:** the front page and the directions are always up to date
 - **3.78:** the group comes along, from whichever computer you start it
 - **3.77:** one Ossuary of Blighted Fates for each toon who needs it
 - **3.76:** TurboLoot keeps the parts of the soul augments
-- **3.75:** soul augments, shopping with a total, and dangerous ways
-- **3.74:** food and water
 <!-- end of NEW -->
 
 ## Install
@@ -175,6 +178,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **One dump for the AI**: One file with everything, to upload to the AI.
 - **Report**: A plain text description of your setup, for the AI.
 - **Report a problem**: Tell the author about a fault, or keep it for your own AI.
+- **What we know**: What was found out about Project Lazarus and its tools, and how sure each fact is.
 - **What we learned**: The mistakes that were made, and the rules from them.
 
 <!-- end of PAGES -->
@@ -433,7 +437,7 @@ The toon goes, talks, hands in and comes back by himself, his group comes along 
 *It worked when:* The window says WORKING and the step, with everything about it. Finished steps turn grey.
 
 If not:
-- DANGER: everybody stands as near as it is safe. Press **GO ANYWAY** and all walk in, or walk there yourself and press **I AM HERE, go on**.
+- DANGER: everybody stands as near as it is safe. Press **GO ANYWAY**: he looks for the way and all walk in. Or just walk there yourself: the others follow you, and EQmanager remembers the way for the next time.
 - A toon does not come: the text says who, and what he is doing. Nobody leaves before all have started.
 - YOUR TURN: do what stands under "By hand", then press **I did it, go on**. Often it sees by itself that he has the item.
 - You want to do some steps by hand: press **STOP**. Do them, open the step where it shall go on, and press **Everything before this is done: begin here**.
@@ -712,6 +716,18 @@ Compares your settings with the Optimization guide.
 
 If not:
 - You want it back: **Revert this change**.
+
+#### Look up what we know, and add to it
+A small database of facts about Project Lazarus and its tools, each with how sure it is. The AI reads it in every dump.
+
+1. Open **Help > What we know**.
+2. Type a word into the search, or open a topic.
+3. You know something new: open the line **Add a fact yourself**, write it, and press **Save the fact**.
+
+*It worked when:* Your fact is in the list and in your next dump.
+
+If not:
+- A fact is wrong: add the right one, and say in it what is wrong. The AI corrects it.
 
 #### Write down a rule, so that a mistake never comes back
 Every AI that works on this reads these rules first.
@@ -1180,6 +1196,12 @@ Get the newest EQmanager in two clicks.
 - Restart EQmanager here, or on every toon.
 - Something wrong after an update? Roll back from Backups.
 
+#### What we know
+What was found out about Project Lazarus and its tools, and how sure each fact is.
+
+- Search for a word, or press how sure it has to be.
+- You know something that is missing or wrong? Add a fact yourself. It is in your next dump, and the AI builds it in.
+
 #### What we learned
 The mistakes that were made, and the rules from them.
 
@@ -1216,6 +1238,16 @@ Don't use a folder that OneDrive or another cloud service syncs.
 ## Updates
 
 In EQmanager, open **Updates** and press **Check for updates**. It downloads the release, checks that it is the right file, backs up your EQmanager folder first, and can roll back. Your `personal.lua` is left alone.
+
+## Using an AI with EQmanager
+
+EQmanager is made so that any AI can help you with it, without starting from zero:
+
+- **The rules and our mistakes** are in it, so that yours doesn't repeat them.
+- **What we know** is a small database of facts about Project Lazarus and its tools. Each fact says how sure it is, from "seen in the game" to "only guessed".
+- **Your own notes and facts** are added to it in the game (**Help > What we learned** and **Help > What we know**).
+
+**How:** press **One dump for the AI**, and give that one file to your AI. The rules and the facts are at the top. If your AI works on the code itself, `AGENTS.md` and `CLAUDE.md` in the EQmanager folder tell it where to begin.
 
 ## Your privacy
 

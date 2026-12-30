@@ -72,6 +72,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: The first library run was a wipe. The driver counted only the mobs within 80 or 200: 3 instead of 13. He had set out while E3 of the others was still paused, was 308 ahead, and in the fight he ran after a mob, away from the healers.
 - **"Not there any more" is only true in the same zone and alive. After a death: say WIPE, let the player get everybody up, then the same step again.**
   Because: After the wipe the driver woke up in another zone, the named was not there, and so he counted as dead.
+- **START means: look first what is there already, and go on from it. What was reached (the open expedition, who is dead, how many buffs) is kept in a file, not only in the memory of a script. Something is thrown away only when he says so, with a button of its own.**
+  Because: After a wipe, a STOP and an update he started the library run again, and it began by quitting the library that was open.
+- **What the player does every time in the same way after a mishap, the program does itself. It asks only when it did not help several times.**
+  Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **What the leader does with his body (jump, door, lift), the group does after him. Look for it in every new step.**
   Because: Seven epic steps go forward over an edge. Only the one who does the epic would have jumped.
 - **Zones are compared by lib/zonealias.lua, never letter by letter. A new list: run every zone name against those that Valium and laznewb use.**

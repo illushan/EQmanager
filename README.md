@@ -19,21 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.88** (2026-12-30)
+Newest version: **3.89** (2026-12-30)
 
-**3.88, more ways from zone to zone**
+**3.89, the library run goes on where it was**
 
-- The way to Freeport that a player has walked is built in: West Commonlands, East Commonlands, West Freeport, East Freeport. When a short way does not work, the toons take one that was really walked.
-- New travel data: where one lands in a zone, right beside the line that leads back. Home > Epics has a button for it, press it once.
-- Your turn on a way: walk, and the others follow you over every zone line. The way is remembered.
+- Start it again after a STOP, a death or an update: an open library is not quit any more. It goes on with the next named that is alive.
+- Everybody died: all go to the Temple of Marr by themselves, buff, go in again and go on, with fewer mobs along each time. After the fourth time he asks.
+- When all three are dead: tick "Kill everything that is still up", "Quit the DZ and go to Marr", or both.
+- "Leave it and open a NEW one" is a button of its own.
 
 Before that:
 
+- **3.88:** more ways from zone to zone
 - **3.87:** runs and epics are safer
 - **3.86:** runs: the Kaesora Library by itself
 - **3.85:** you did a step by hand, and EQmanager learns from it
 - **3.84:** every toon loots his own epic pieces
-- **3.83:** are you still there?
 <!-- end of NEW -->
 
 ## Install
@@ -460,17 +461,17 @@ The Nightveil run of the second spire: open it, bring everybody in, and kill the
 
 1. Play the toon who drives. He has the AA "Port - Nightveil Dream Catcher", and TurboLoot is set up as always.
 2. Open **Home > Runs** and tick who goes along: five toons.
-3. Press **Begin with step 1**. It does one step and stops. Look whether it was right.
-4. Press **Do ONE step** for each next step.
-5. It works from beginning to end: next time press **The whole run by itself**, and stay at the computer.
+3. Tick what comes when all three are dead: **Kill everything that is still up**, **Quit the DZ and go to Marr**, both, or nothing.
+4. Press **Start, only one step**. Look whether it was right, and press **Do ONE step** for each next one.
+5. It works: next time press **START**, and stay at the computer.
 
-*It worked when:* It says WORKING and what it does. Up to six mobs are taken along on the way, with more he stops and the group fights.
+*It worked when:* On top it says OPEN, who is dead and who is still to do. Up to six mobs are taken along on the way, with more he stops and the group fights.
 
 If not:
-- YOUR TURN: do the step by hand. It goes on by itself when it sees that it is done, or press **I did it, go on**.
-- You know a better way: press **STOP** and do it your way. Everything is written down. Make a dump afterwards and give it to the AI.
-- WIPE: get everybody up and buffed, then press **I did it, go on**. All go back in, and he tries the same named again.
-- Kaedric Morryn does not open it: is the lockout of two hours over? What he said is in the dump.
+- YOU PRESSED STOP, or there was an update: press **GO ON with this library**. Nobody quits it, and the dead named are skipped.
+- EVERYBODY DIED: you need not press anything. All go to the Temple of Marr, buff, go in again and go on. After each death fewer mobs are taken along. After the fourth one he asks you.
+- You really want a new one: press **Leave it and open a NEW one**. That only works when the two hours are over.
+- You know a better way: press **STOP** and do it your way. A named that you kill yourself counts, too. Make a dump afterwards and give it to the AI.
 
 ### Items, bags and faction
 
@@ -1163,9 +1164,9 @@ Tell the author about a fault, or keep it for your own AI.
 #### Runs
 Runs that you do again and again: EQmanager does them while you look on.
 
-- Tick who goes along.
-- Press "Begin with step 1", and do the first run step by step.
-- It works: press "The whole run by itself".
+- Tick who goes along, and what comes after the last named.
+- Press START. The first time better "only one step", again and again.
+- You stopped, everybody died, or there was an update: press GO ON. It knows what is open and who is dead.
 - Something goes wrong: do that step by hand, and make a dump. What you did is written down for the AI.
 
 #### Search

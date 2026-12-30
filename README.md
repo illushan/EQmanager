@@ -16,6 +16,24 @@ For MacroQuest with E3Next. Made and tested on Project Lazarus; most of it works
 
 Instead of juggling a dozen Lua tools, you get one place for your crew: a control panel, burns and toggles, gear and bags, DPS and bot watching, E3 ini help, maps, hotkeys and troubleshooting.
 
+## What's new
+
+<!-- NEW: made by tests/make_readme.lua, do not write here -->
+Newest version: **3.79** (2026-12-30)
+
+**3.79, the front page and the directions are always up to date**
+
+- The page on GitHub and this README have the list of all pages, all directions, and what is new. They are made out of EQmanager itself with every version.
+
+Before that:
+
+- **3.78:** the group comes along, from whichever computer you start it
+- **3.77:** one Ossuary of Blighted Fates for each toon who needs it
+- **3.76:** TurboLoot keeps the parts of the soul augments
+- **3.75:** soul augments, shopping with a total, and dangerous ways
+- **3.74:** food and water
+<!-- end of NEW -->
+
 ## Install
 
 1. **[Download the latest version](https://github.com/illushan/EQmanager/releases/latest)**: under **Assets**, click `EQmanager-<version>.zip`.
@@ -34,7 +52,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 | `/eqmanager reset` | bring lost windows back onto the screen |
 | `/lua stop EQmanager` | stop |
 
-**How do I use it?** In the game, open **Help > Instructions**: every feature step by step, with a search. The same text is in `INSTRUCTIONS.md` inside the EQmanager folder.
+**How do I use it?** All directions are [further down on this page](#directions). In the game, open **Help > Instructions**: the same text, with a search.
 
 ## What it does
 
@@ -42,11 +60,20 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Control panel:** move, follow, assist, port, groups, burns, a ready check, and your own buttons.
 - **Fail-safes:** STOP stops every toon. Fix clears stuck windows and cursors, then goes on where everyone stands.
 
+**Epics**
+- **Every class, from Pre-1.5 to 2.75:** the steps one by one, with what each needs. For most classes the 1.0 as well.
+- **It does the steps for you:** goes there with your group, talks, hands in, buys, combines and fights. One step at a time, or on by itself.
+- **It asks when it matters:** before a dangerous zone, a boss or a big payment. Then you say go, or do that step yourself.
+
 **Gear, bags and items**
 - **Where is it:** find any item on any toon, bags and bank, even when the toon is logged off. Pick it up, or give it to another toon.
 - **Organize inventory:** sorts bags and bank by kind, and inside that by armor type, tradeskill or augment type.
 - **Inventory, BiS and loot** for the whole crew.
+- **Food and water:** every toon keeps 1,000 of each and fills up in a safe zone. The best food of the class for toons that never use it up.
+- **Soul augments:** who has The Sated Soul or The Tranquil Soul, who has the parts, and one button to make it.
+- **Bazaar shopping:** search, see the total, then buy. Never more than that total.
 - **Factions:** remembers how NPCs feel about each toon, read from the game as you play.
+- **NPCs and factions:** look up where an NPC stands and what raises a faction, from the public EQEmulator data.
 
 **Fights**
 - A small DPS overlay, fight history, and a bot watcher that shows who is not doing his job and why.
@@ -58,8 +85,1121 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **What we learned:** the mistakes made while building this, and the rules that came out of them.
 
 **New, and still being tested in the game**
+- **The epic steps, food and water, soul augments and Bazaar shopping.** Do one step first and watch.
 - **Session tasks:** a list that you approve and EQmanager carries out, like handing out items, putting on new gear, and the Anguish armor turn-ins with travel.
 - **Two computers as one:** run it on one toon of each computer, and both teams show up on one panel.
+
+## All pages
+
+<!-- PAGES: made by tests/make_readme.lua, do not write here -->
+**Home**
+
+- **Control panel**: Drive every toon from the one you play, on this computer and the other one.
+- **Epics**: Who of the team has which epic, and the way to the next one.
+- **Factions**: How NPCs feel about each toon.
+- **Home**: Everything EQmanager found, at a glance: your folders, your toons and what each one has.
+- **NPCs and factions**: Where an NPC stands, whose side he is on, and what you have to kill for a faction.
+- **Next session**: The task list, the armor trip, and sorting the bags.
+- **Search**: Search through everything EQmanager knows at once.
+- **Setup Check**: Is the game set up the way the Optimization guide says?
+- **Start here**: A checklist for getting going - it ticks itself as you go.
+- **Today**: What is next for each toon: flags, lockouts, things that wait.
+- **Troubleshoot**: Every problem EQmanager can find, worst first, with a fix button where it can.
+- **Where is it**: Find any item on any toon, pick it up or give it away.
+
+**Play**
+
+- **Burns**: Fire E3's burns, and edit what is in each one.
+- **ButtonMaster**: Your ButtonMaster bars and buttons, and what each runs.
+- **Commands**: Your E3 commands as buttons, a box for any command, and what you ran lately.
+- **Hotbars**: What is on each toon's EverQuest hotbars.
+- **Lookup**: Search your own data: items on your toons, and mobs you have fought.
+- **Raid**: Choose who the raid assists (E3's RaidAssist).
+- **Socials**: Make and edit EverQuest socials (hotkeys) for any toon.
+- **Toggles**: E3 on and off, and the E3 switches your inis check.
+- **Triggers**: A line in the log shows a text on the screen or starts a timer.
+
+**Toons**
+
+- **Bots**: Is every toon's bot watcher reporting?
+- **Corruption**: Corruption resistance of each toon, and where it comes from.
+- **Fight details**: One fight at a time, in full - pick it from the dropdown or step through them.
+- **Fights & DPS**: Every fight from every dump file (earlier sessions too), with trends - and each fight broken down to the last ability.
+- **Group setup**: Buffs, gems, augments, reagents, bags and hotkeys of the group at a glance.
+- **Live DPS**: The fight now (or the last one): everyone's damage, live.
+- **Progress & raids**: Are the toons ready for a raid? AAs, health, armor class, and how far each one is.
+- **Toons**: Everything about each toon from its scan: stats, gear, AAs, spells, focus.
+
+**Gear & loot**
+
+- **BiS**: Best-in-slot checklists for every toon at once.
+- **Food and water**: Food and water of the team: what everyone has, and where it goes.
+- **Inventory**: Every toon's gear, bags and bank, laid out like EZInventory - and trading between toons (never No Drop items).
+- **Loot**: What your toons have looted and sold.
+- **Loot sync**: Copy TurboLoot's item rules into E3's loot file.
+- **Soul augments**: The Sated Soul for tanks, The Tranquil Soul for everybody else: who has one, and how to make one.
+- **Turn-ins**: Hand items to an NPC from any toon.
+
+**Tools**
+
+- **Captures**: What EQmanager gathered about the Lua tools you run.
+- **Database**: Everything your crew can use - clickies, discs, spells, AAs - and who has each.
+- **Discord**: Posts to your own Discord channel.
+- **Favorites**: The Lua tools players use most, with their commands as buttons.
+- **Lua tools**: Every Lua tool in your lua folder: start, stop and tune it.
+- **Macros**: Your MacroQuest macros, with Run and End.
+- **Plugins**: MacroQuest plugins: which are loaded, and load or unload them.
+- **Windows**: Fewer windows: how to put each tool's window away.
+
+**Game & UI**
+
+- **EQ settings**: EverQuest's own settings (eqclient.ini), each explained.
+- **Game files**: Every EverQuest file that holds your UI and settings, in plain words.
+- **Layouts**: Each toon's window layout (where every window sits).
+- **Skins**: EverQuest's UI skins: which toons use which, load or check one.
+
+**Setup**
+
+- **Folders**: Your folders and files, from inside the game.
+- **Locations**: The folders EQmanager works with, found by itself where it can.
+- **Look & feel**: How EQmanager looks: its style, colours, text size, icons and what starts closed.
+- **Setup**: The first-run steps: where your E3 inis are, which toons are your crew, your server.
+- **Updates**: Get the newest EQmanager in two clicks.
+
+**Help**
+
+- **Guides**: Guides and links for Project Lazarus.
+- **Help**: Every command, variable and E3 setting, searchable.
+- **Instructions**: How to use every part of EQmanager, step by step.
+- **Maps**: EverQuest's maps and World Atlas, you and your group on them, and Nav to.
+- **One dump for the AI**: One file with everything, to upload to the AI.
+- **Report**: A plain text description of your setup, for the AI.
+- **Report a problem**: Tell the author about a fault, or keep it for your own AI.
+- **What we learned**: The mistakes that were made, and the rules from them.
+
+<!-- end of PAGES -->
+
+## Directions
+
+<details>
+<summary><b>Click here: every feature, step by step</b></summary>
+
+<!-- DIRECTIONS: made by tests/make_readme.lua, do not write here -->
+The same text is in the game: **Help > Instructions**, with a button that opens the right page. Buttons are written in **bold**.
+
+### Getting started
+
+#### Start EQmanager for the first time
+EQmanager has to know where your files are and who your toons are. You do this once.
+
+1. Log in the toon you play yourself, and the others.
+2. In the chat line of that toon type  /lua run EQmanager  and press Enter.
+3. Open **Home > Start here**. It is a checklist, each step has its own button.
+4. Go down the list until everything is ticked.
+
+*It worked when:* Every line of the list has a tick, and **Home > Home** shows your toons.
+
+If not:
+- A folder is red: open **Setup > Locations** and press **Look for it**.
+
+#### Hide, show or find the window again
+The window can be hidden while you play. Hidden is not stopped: it goes on working.
+
+1. /eqmanager  hides it or shows it.
+2. /eqmanager mini  makes one small button out of it. Click that to open it again.
+3. A window or icon is gone from the screen:  /eqmanager reset  puts them all back.
+4. /lua stop EQmanager  really stops it.
+
+*It worked when:* The window is on the screen again.
+
+If not:
+- Nothing happens: it is not running. Type  /lua run EQmanager .
+
+#### Send a command to all toons
+At the top of the window stands "Send to". It decides who gets what you send.
+
+1. Choose at the top: Whole crew, My group or one toon.
+2. Open **Play > Commands**.
+3. Type the command into the box, for example  /sit .
+4. Press the button beside it that begins with **Send to**.
+
+*It worked when:* The toons do it. Your last commands stay under **Recent commands**.
+
+If not:
+- Nobody reacts: look at the chip "E3" at the top. E3 has to be running on every toon.
+
+### Driving all toons from one
+
+#### Drive everybody from the toon you play
+You never have to go to another window. You choose who, then press what they do.
+
+1. Open **Home > Control panel**.
+2. Tick **Show the control panel**. A small window opens that stays on the screen.
+3. At the top of it choose who: everyone, a team, or single toons.
+4. Press what they shall do: **Follow me**, **Come here**, **Stop**, **Assist me**, **Back off** ...
+5. The rows Move, Fight, Portal, Travel, Groups, Boss and More hold the other buttons.
+
+*It worked when:* A line under the buttons says who has done it and who has not.
+
+If not:
+- A toon is missing: press **Find my toons**.
+- Everything has to stop at once: press **STOP**.
+
+#### Bring everyone to you, from any zone
+All toons of both computers come to where you stand. Each one finds his own best way.
+
+1. Stand where they shall come to.
+2. In the control panel choose who: everyone.
+3. Open the row Move and press **Come to me, any zone**.
+
+*It worked when:* Below the buttons stands how each one does it: he walks, ports, or ports close to you and walks the rest. Then it says that he is with you.
+
+If not:
+- It says that he waits in another zone: the way from there is dangerous. Go and fetch him.
+- It says that you are in an instance: nobody can port in there. Let them come to the entrance.
+- The world data is missing: fetch it once in **Home > NPCs and factions**.
+
+#### Let everyone speak to an NPC
+For flags and quests, where every toon has to say something himself.
+
+1. Target the NPC.
+2. In **Home > Control panel** choose who, and open the row More.
+3. Only hail him: press **Hail my target**.
+4. Say words: type them into the box and press **Everyone says this to my target**.
+
+*It worked when:* Each toon walks to him, targets him and says it.
+
+If not:
+- A question comes up on their screens: **Click Yes**.
+
+#### Port everyone somewhere
+All chosen toons go to the port NPC, target him and say the word. EQmanager checks that he is really targeted first.
+
+1. Bring everyone to the Plane of Knowledge.
+2. In the control panel open the row Portal.
+3. Type a part of the zone name. Every zone that fits shows as a button.
+4. Click the zone, then press the button to port.
+5. Back to your active zone: **Return**.   HC portal: **HC portal: enter 1**.
+
+*It worked when:* The toons stand in the new zone.
+
+If not:
+- "does not go there": the port NPC has no spell for that zone. Port next to it and walk.
+- For the HC portal save the spot once: stand in it and press **Save this spot as the HC portal**.
+
+#### Bring everyone home
+For the end of the evening, or when they are spread out.
+
+1. In the control panel choose who.
+2. Press **Everyone to Marr**.
+
+*It worked when:* They stand in the Temple of Marr. When every one of them has Origin ready, they go straight to the Plane of Knowledge.
+
+If not:
+- A toon stays behind: he is in a fight, or his Marr's Calling is not ready yet.
+
+#### Move toons between groups
+You set who belongs into which group, EQmanager invites them.
+
+1. In the control panel open the row Groups.
+2. Press **As it is now** to begin with the groups you have.
+3. Click a toon to put him into another group. The letter L marks the leader.
+4. Press **Make these groups**.
+
+*It worked when:* Only the toons that changed leave and are invited anew. It says who did not join.
+
+If not:
+- Somebody did not join: press **Make these groups** again.
+
+#### Remember a place and send everyone there
+For a camp or a safe corner.
+
+1. Stand where they shall stand.
+2. In the control panel press **Save where I stand** and give it a name.
+3. Later, in the same zone: choose who, and click the name.
+
+*It worked when:* They walk there.
+
+If not:
+- They do not walk: MacroQuest has no Nav map of this zone.
+
+#### A toon crashed or was logged off
+You only log him on again. EQmanager does the rest.
+
+1. The control panel says in red who is gone and since when.
+2. Log that toon on, as always.
+3. Wait up to a minute.
+
+*It worked when:* The red line goes away and it says that he is back. He is in his group again.
+
+If not:
+- He does not come: look whether E3 runs on him, then press **Find my toons**.
+- He shall stay away tonight: **Forget him**.
+
+#### Your own buttons
+Any command as a button of the control panel.
+
+1. Open **Home > Control panel**.
+2. Go down to your own buttons.
+3. Write a name and the command, choose who does it, and press **Add**.
+
+*It worked when:* It stands on the page **Mine** of the small window.
+
+If not:
+- Take it away again with **Remove**.
+
+### Two computers
+
+#### Connect two computers
+Both teams on one panel, wherever they are logged on.
+
+1. Start EQmanager on ONE toon of each computer.
+2. On both, open **Home > Control panel** and wait a minute.
+3. Look for the green word LINKED and the green line SHARED FOLDER.
+4. The folder line is not green: press **Look for it**.
+
+*It worked when:* Both lines are green on both computers. The toons of the other computer stand on your panel.
+
+If not:
+- LINKED stays red: press **Fix the link** on both computers and do what it says.
+- The shared folder lies on one of the computers: that one has to be switched on.
+
+#### Change the driver in the middle
+EQmanager may run on several toons. One of them has the wheel, the others look on.
+
+1. Click into the window of the toon you want to drive from, or press any button on his panel.
+2. Something is running already: press **Take over**. It goes on from here and does not start again.
+
+*It worked when:* The other one shows who has the wheel now and what is running.
+
+If not:
+- You are not sure who drives: the control panel says it at the top.
+
+### Tasks and armor turn-ins
+
+#### Let EQmanager do the task list
+Things to hand out, buy, put on or turn in. You decide what may be done.
+
+1. Open **Home > Next session**.
+2. Look through the groups. The box in front of a task: ticked = it gets done, not ticked = it is left alone.
+3. **More** shows the details, and has a box for a note to the AI.
+4. Press **START**.
+5. Want to watch it while you play? Tick **Small task window on the screen** under **Tools**.
+
+*It worked when:* The top line says WORKING and what. Finished tasks move down to **Finished**.
+
+If not:
+- A task stands under "Needs you": the reason is written below it. Fix that, then **Try again**.
+- It stopped: see "When a task or a trip stops".
+
+#### Turn in armor pieces, with the whole trip
+The group ports, walks, fights on the way, hands in, and comes back. Nobody is left behind.
+
+1. Check that the pieces are there: **Home > Next session**, the group "Turn-ins".
+2. Everyone who hands in is logged on and in the Plane of Knowledge.
+3. Press **Go hand in the armor**.
+4. Leave **I lead it, my group comes along** off: then the leader of the group that hands in goes in front.
+
+*It worked when:* It says where they are. The new pieces are put on afterwards, with the augments of the old ones.
+
+If not:
+- The NPC refuses: the toon is not an Ally yet, see "Check the faction for the Anguish armor".
+- Somebody died: they wait at the corpse, resurrect him, and go on. You do not have to do anything.
+
+#### When a task or a trip stops
+Do not start all over. Fix goes on where everybody stands.
+
+1. Read the reason: it stands at the top of **Home > Next session**.
+2. Somebody is dead or in a fight: help him first.
+3. Press **Fix it**.
+4. It closes windows that hang, clears cursors, turns E3 on again, and goes on.
+
+*It worked when:* It says WORKING again.
+
+If not:
+- It stops at the same place twice: make a dump (see "Make one file for the AI") and send it.
+- Everybody shall go home instead: **Everyone to Marr** in the control panel.
+
+#### Do the steps of an epic
+The toon goes, talks, hands in and comes back by himself, his group comes along and fights. What cannot be done by itself is your turn.
+
+1. The toon and his whole group are logged on. You can start it from either computer.
+2. Open **Home > Epics** and open the toon.
+3. Look at "Goes along and fights": everybody who shall come has a tick.
+4. Open the line that begins with **DO IT:**. The blue step is the next one.
+5. Press **Do ONE step** and watch. Do that for the first few steps.
+6. It works: press **Go on by itself**. A small window opens and tells each step.
+
+*It worked when:* The window says WORKING and the step, with everything about it. Finished steps turn grey.
+
+If not:
+- DANGER: everybody stands as near as it is safe. Press **GO ANYWAY** and all walk in, or walk there yourself and press **I AM HERE, go on**.
+- A toon does not come: the text says who, and what he is doing. Nobody leaves before all have started.
+- YOUR TURN: do what stands under "By hand", then press **I did it, go on**. Often it sees by itself that he has the item.
+- You want to do some steps by hand: press **STOP**. Do them, open the step where it shall go on, and press **Everything before this is done: begin here**.
+- IT STOPPED WITHOUT A WORD: the game crashed. Log him on, and press **Go on by itself**.
+- WAITING for a mob that is not up: leave it, or press **Do not wait**.
+- It did something wrong: make a dump. What the NPC said and what was tried is in it, also after a crash.
+
+### Items, bags and faction
+
+#### Find an item on any toon
+Bags and banks of all toons, logged on or not, on both computers.
+
+1. Open **Home > Where is it**.
+2. Type a part of the name. A group works too, like  blacksmithing  or  leather .
+
+*It worked when:* A list: the item, who has it, in which bag or bank place.
+
+If not:
+- It is not up to date: it shows the last scan. Make a dump, that scans everybody.
+- A toon is missing: he was never scanned. Log him on once and make a dump.
+
+#### Pick an item up, or give it to another toon
+Without going to the other window. The toons meet and trade by themselves.
+
+1. Find the item (see above).
+2. **Pick up** puts it on the cursor of the toon who has it.
+3. **Give to...** asks how many, then to whom. Click the name.
+
+*It worked when:* The line at the top says DONE and what was given.
+
+If not:
+- Red "No Drop": it cannot be given.
+- It is in the bank, or they are in different zones: both walk to the bank in the Plane of Knowledge first. That takes a moment.
+- To break it off press **Stop**.
+
+#### Sort the bags and the bank
+Same things together: turn-ins by armor type, tradeskill items by tradeskill, augments by type.
+
+1. Bring the toons to the Plane of Knowledge.
+2. Open **Home > Next session** and go down to **Organize inventory by itself**.
+3. Tick the toons.
+4. Choose **Sort bags and bank**.
+5. For the first time press **Try 5 moves first**, and look whether you like it.
+6. Press **START** in this part of the page.
+
+*It worked when:* Each toon says done and how many moves. A full bank takes less than a minute.
+
+If not:
+- Want to see it before anything moves: **Preview (moves nothing)**.
+- Things that a hand-in NPC must not take: write them under **Keep these away from Wimbie Litto**.
+
+#### See how NPCs feel about each toon
+EQmanager remembers it while you play. A toon also looks by himself when he targets a new NPC.
+
+1. Open **Home > Factions**.
+2. Type a part of the faction or of the NPC.
+3. Click the name to open it.
+
+*It worked when:* Every toon with his level: green is enough, red is not.
+
+If not:
+- Nothing is there yet: target the NPC once with that toon, outside a fight.
+
+#### Get every faction with exact numbers
+From your toons' pages on the Lazarus website. About a minute for all of them, on ONE computer.
+
+1. Log both teams on.
+2. Open **Home > Factions** and click the line that begins with **Exact numbers from the website**.
+3. Press **ALL toons at once**. A tab opens in the browser for every toon.
+4. Click once into the page in the browser. Then on each tab:  Ctrl+A , then  Ctrl+C , and wait for the beep in the game.
+5. Ctrl+W  closes the tab and the next one comes. Do the same until no tab is left.
+
+*It worked when:* EQmanager says who is done and who is missing.
+
+If not:
+- No beep: press **Read what I copied**. If that does not work either, paste the page into the box that opens.
+- The page of EQmanager has to stay open meanwhile.
+
+#### Look up an NPC, or what raises a faction
+Where he stands, whose side he is on, and what you have to kill.
+
+1. Open **Home > NPCs and factions**.
+2. Only the first time: press **Get the world data**. A window opens and does everything by itself. Go on playing.
+3. Type at least three letters of the NPC or of the faction.
+4. Open a faction: what raises it is green, what lowers it is red.
+
+*It worked when:* A list with the zone, the level and the faction. The other computer gets the data by itself.
+
+If not:
+- It did not work: the window says why. Press **Fetch it anew** later.
+- It is not as in the game: the server has changed it. The data is the public one of the EQEmulator project.
+
+#### Where do I get this item?
+Who drops it, who sells it, which quest gives it, and what it is made from.
+
+1. Open **Home > NPCs and factions**.
+2. Was the data fetched before version 3.63? Press **Fetch it anew** once.
+3. Type a part of the name of the item.
+4. Open it: the best place stands first, with the chance in percent.
+
+*It worked when:* A list of mobs and merchants with their zones. Quests and recipes stand below.
+
+If not:
+- It is not there: the server has made this item itself. The data is the public one.
+
+#### Make a Sated Soul or a Tranquil Soul
+Feeds The Ravenous Shadow in the Ossuary of Blighted Fates: 25 Radiant Morsels for a tank, 5 Placid Voids for everybody else.
+
+1. Open **Gear & loot > Soul augments** and open the toon who shall have it.
+2. Others have parts in their bags: press the button that brings him the parts. All stand in one zone.
+3. He has one of each: press **Make it, as far as it goes**.
+4. Parts are missing: press **Search the Bazaar**, look at the total, then press the Buy button.
+
+*It worked when:* He says how many were fed, or that he has the soul.
+
+If not:
+- "all ten are full": the ossuary has to be a bag of its own. Make one of the ten big places free.
+- "Take it out first": the shadow is inside a piece of armor. Take it out, then press the button again.
+
+#### Keep food and water on everyone
+Every toon keeps 1,000 Iron Rations and 1,000 Water Flasks in his last bag. With a soul on, the best food of his class lies first.
+
+1. Open **Gear & loot > Food and water**.
+2. **Fill up by himself** has a tick: below 100 of either he goes and buys, when he stands still in a safe zone.
+3. At once: press **Fill up everyone now**.
+4. The best food of the class: press **Search the Bazaar**, look at the total, then press the Buy button. After that press **Put food and water in their places**.
+5. Too much of it: press **Sell everything over 1,000** twice.
+
+*It worked when:* The table shows how much everyone has, and what each toon says.
+
+If not:
+- "none of the merchants can be reached": stand in the open in the Plane of Knowledge, then press the button again.
+- "the last bag has no room": make two places free in it, then press **Put food and water in their places**.
+
+#### What does a toon need for his epic?
+The way to each epic, traced backwards from the finished weapon.
+
+1. Fetch the world data once, see "Look up an NPC, or what raises a faction".
+2. Open **Home > Epics** and wait until it stops tracing.
+3. Open a toon, then the epic.
+
+*It worked when:* A numbered list. What is needed first stands first.
+
+If not:
+- "NOT FOUND": the public data does not know it, look at the wiki of the server.
+
+#### Make Planar and Taelosian Symbols
+Turns Shattered Ornate Insignias into symbols in the Chamber of Celestial Creation. Five at a time.
+
+1. The toon with the chamber: it lies empty in one of his ten big bag places.
+2. Into his bags: Radiant Transmutation Essence (from a merchant), Shattered Ornate Insignias, and Temporal Solvent (Planar) or Muramite Solvent (Taelosian).
+3. Open **Gear & loot > Turn-ins** and open the line **Symbols**.
+4. Choose Planar or Taelosian and how many, then press **Make them**.
+
+*It worked when:* It counts up beside his name. At the end the symbols are in his bags.
+
+If not:
+- Red numbers: something is missing. Below stands which toon has more of it.
+- The chamber is not empty: take the things out first.
+
+#### Check the faction for the Anguish armor
+The four armor NPCs only deal with an Ally of the Dranik Loyalists.
+
+1. In the control panel choose the toons.
+2. Open the row More and press **Check faction**.
+3. They port to Dranik's Scar and look at Tibor.
+4. Afterwards press **Everyone to Marr**.
+
+*It worked when:* **Home > Factions** shows for each toon whether he is an Ally.
+
+If not:
+- Not an Ally yet: kill nocs, ukuns and kyvs in Dranik's Scar, and have that toon hit every mob himself.
+
+#### Look at the gear of a toon
+What he wears, with augments, his bags and his bank, with pictures.
+
+1. Open **Gear & loot > Inventory**.
+2. Choose the toon at the top.
+3. Hold the mouse over an item: it says what it does and what it is for.
+4. A right-click on an item offers a trade.
+
+*It worked when:* The gear as in the game.
+
+If not:
+- The bank is empty: tick **Go to the bank first** and scan him again.
+
+### Fights
+
+#### What does this boss do?
+Adds at a certain health, spells, who comes after him, and whether the adds or the boss die first.
+
+1. Was the world data fetched before version 3.67? Open **Home > NPCs and factions** and press **Fetch it anew** once.
+2. Type the name of the boss and open him.
+3. For a boss of an epic: open the step in **Home > Epics**. The same stands there, with what the guides say.
+
+*It worked when:* "By the script" says what happens at which health. "My plan" says whom the group hits in an epic fight.
+
+If not:
+- Nothing special stands there: then adds die first, then the boss again. That is the rule when nothing is known.
+- It was different here: write it down in **Help > What we learned**, **Add one yourself**. It is in your next dump.
+
+#### Burn
+All the big abilities at once, for the whole group.
+
+1. Everyone hits the mob already.
+2. Press **Quick**, **Long** or **Full** on **Play > Burns**, or **Quick burn**, **Long burn**, **Full burn** in the control panel.
+
+*It worked when:* The toons use their discs and clickies.
+
+If not:
+- Nothing happens: they were not fighting yet. Press it again when everyone is hitting.
+
+#### See the damage while you fight
+A small window with one bar for each toon.
+
+1. Open **Toons > Live DPS**. Is that page hidden, use the chip "DPS on" at the top.
+2. Press **DPS overlay**.
+3. Drag the small window where you want it.
+
+*It worked when:* A bar for each toon, and it moves in a fight.
+
+If not:
+- It stays empty: open **Toons > Bots** and press **Start all that are not reporting**.
+
+#### A warning on the screen for a line in the log
+For boss calls and timers.
+
+1. Open **Play > Triggers**.
+2. Press **New trigger** and fill in what the line says and what you want to read.
+3. Try it with **Test this line**.
+
+*It worked when:* The text stands on the screen when the line comes.
+
+If not:
+- Nothing comes: **Trigger actions ON (untick to stop every actio** may be off, or the text of the line is not exactly the same.
+
+### When something is wrong
+
+#### Make one file for the AI
+Everything about your setup in ONE file. You never need to upload anything else.
+
+1. Log on the toons it is about.
+2. Open **Help > One dump for the AI**.
+3. Two computers: press **BOTH computers in one**.   One computer: press **Make the one dump**.
+4. Wait until it says DONE. It can take a few minutes.
+5. Press **Show me the file**. The folder opens and the file is marked already.
+6. Drag that file into the chat with the AI.
+
+*It worked when:* A green line with the name and the time of the file.
+
+If not:
+- The other computer stops answering: you get the file with your half all the same. It says so in the first line.
+- The button for both is not there: both computers have to be LINKED and have the SHARED FOLDER, see "Connect two computers".
+- The file is full of your own setup. Do not post it in public.
+
+#### Something does not work
+EQmanager looks for faults by itself and can mend many of them.
+
+1. Open **Home > Troubleshoot**.
+2. Begin at the top: red is broken, amber is worth a look, grey is only information.
+3. Press the button beside it. It says what it will do, and makes a backup first.
+
+*It worked when:* The line is gone when you look again.
+
+If not:
+- It is not in the list: make a dump and describe what you did and what happened.
+
+#### Make the game itself run better
+Compares your settings with the Optimization guide.
+
+1. Open **Home > Setup Check**.
+2. Read what is marked. Each line says what it does.
+3. Press **Set** or **On** beside a line. Nothing is written before you confirm it.
+
+*It worked when:* The marks turn green.
+
+If not:
+- You want it back: **Revert this change**.
+
+#### Write down a rule, so that a mistake never comes back
+Every AI that works on this reads these rules first.
+
+1. Open **Help > What we learned**.
+2. Click **Add one yourself**.
+3. Write what went wrong and what the rule is from now on.
+4. Press **Save it**.
+
+*It worked when:* It stands at the top of the list and in your next dump.
+
+If not:
+- Only the rule is needed, the first box may stay empty.
+
+### Keeping it up to date
+
+#### Get the newest version
+For everybody who has EQmanager from GitHub. A backup is made before anything is changed.
+
+1. Open **Setup > Updates**.
+2. Press the button to check for updates.
+3. Something new is there: press the button with the new version on it.
+4. Press **Restart it on every toon**.
+
+*It worked when:* The new version number stands at the top of the window.
+
+If not:
+- Something is worse than before: **Roll back** brings the old one back.
+
+#### Put in a version that you got from the chat with the AI
+One download and one double-click, for both computers.
+
+1. On the computer that has the shared folder: click the file  EQmanager-  with the number in the chat. It lands in your Downloads folder. Do NOT unpack it.
+2. Go to the Windows desktop and double-click the icon  Update EQmanager .
+3. Type  Y  and press Enter.
+4. Wait for  ALL DONE , and press a key.
+
+*It worked when:* The game does not have to run. The other computer gets it by itself about a minute after you log in there.
+
+If not:
+- You want it on the other computer before you log in: double-click the icon  Update EQmanager  there, too. It takes the new version from the first computer, which has to be switched on. Nothing to download.
+- There is no icon yet: the first time you unpack the zip and double-click  1 - INSTALL on this computer , on both computers.
+- EQmanager does not start again by itself: something is still running. It waits for that. Or type  /lua stop EQmanager  and then  /lua run EQmanager .
+- The other computer does not follow: EQmanager has to run there, and the line SHARED FOLDER has to be green.
+
+#### Bigger text, other colours
+Only how EQmanager looks. Nothing in the game changes.
+
+1. Open **Setup > Look & feel**.
+2. Text size: the **100%** row with - and + .
+3. Choose a look, or change single colours.
+
+*It worked when:* It changes at once.
+
+If not:
+- Too much changed: **Back to the shipped colours**.
+
+### Every page in short
+
+#### BiS
+Best-in-slot checklists for every toon at once.
+
+- Checklist: pick a list (a zone or tier) - green has it, teal has a later upgrade, red missing.
+- from <toon> gives a spare from another toon (tradable ones only).
+- Who needs it: type an item to see who needs it and who has it.
+- Spells: a column per toon like lazbis - a green check for each spell it has, a red cross for each missing, where to get it; Missing only hides the rest.
+- Epics and Lockouts have their own views.
+- Flags & quests: flag steps and quests (Planes of Power, Gates of Discord, the Imbued Rune, the food and drink recipes and more), a tick per toon - steps that end with an item tick themselves when the toon has it; "all" ticks a step for the whole crew; "Bazaar" searches the Bazaar for a step's item.
+
+#### Bots
+Is every toon's bot watcher reporting?
+
+- Green: reporting. Red: not - press Start for that toon (or Start all).
+- The banner's Bots chip shows the same at a glance.
+
+#### Burns
+Fire E3's burns, and edit what is in each one.
+
+- Quick, Long and Full fire those burns on the group.
+- "Stop after N seconds" ends the burn on time.
+- Which burns are on cooldown? asks E3.
+- Edit a burn to change what it fires.
+
+#### ButtonMaster
+Your ButtonMaster bars and buttons, and what each runs.
+
+- Pick a set to see its buttons and commands.
+- Run one here, copy it to Commands, or make it a social.
+
+#### Captures
+What EQmanager gathered about the Lua tools you run.
+
+- Every running tool is captured once a session by itself.
+- Capture it again redoes one; the summaries go in the one dump.
+
+#### Commands
+Your E3 commands as buttons, a box for any command, and what you ran lately.
+
+- Click a button to run it (E3 passes it to the group the way your hotkeys do).
+- Type any command in the box and send it to whoever "Send to" says.
+- Add your own buttons.
+
+#### Control panel
+Drive every toon from the one you play, on this computer and the other one.
+
+- Tick Show the control panel: a small window stays on the screen.
+- Choose who, then press what they do. STOP stops everyone.
+- Two computers: LINKED and SHARED FOLDER have to be green here.
+
+#### Corruption
+Corruption resistance of each toon, and where it comes from.
+
+- Open a toon to see each piece that gives it.
+
+#### DPS & bots
+DPS and Bot watcher: start it, see its files, and its own windows.
+
+- Start it with EQmanager (on by default) - the bot watcher starts on every other toon too.
+- The Progressive file is the one to upload when you want help with fights.
+- Its own windows stay closed - Live DPS and Bots show the same here.
+
+#### Database
+Everything your crew can use - clickies, discs, spells, AAs - and who has each.
+
+- Scan "Send to" makes the toons look through their gear, bags, discs and spells.
+- Search for an effect (haste, a buff, a cure) to see who has it.
+- Use fires it on that toon; Use bars puts favourites on a bar.
+
+#### Debuffs
+What is on this toon right now - the harmful effects first.
+
+- Read the list: name, who cast it, its resist, how long is left.
+- Tick helpful ones to see buffs too. The icon turns red when something harmful lands.
+
+#### Discord
+Posts to your own Discord channel.
+
+- Paste the link of your own webhook and press Save the link.
+- Send a test message, then tick what shall be posted.
+
+#### E3 inis
+Edit every toon's E3 ini by picking, not typing - with each ability's numbers, and suggestions underneath.
+
+- Pick a toon's ini; sections on the left, lines on the right. Click a line's name for its helper.
+- The helper shows what it fires: cast time, cooldown, how long it lasts, cost, target, and what it does not stack with.
+- Add a tag: pick it, then its value from buttons and lists - Gem from the gems, Ifs from your [Ifs], CheckFor from the buffs, percents in one click.
+- Add from <toon> (under a spell section): pick the key, find the spell, AA, disc or clicky, press Add (a clicky gets /CastType|Item).
+- Save writes it (a backup first); Save and reload E3 makes that toon use it now. The suggestions under it explain what to change.
+
+#### EQ settings
+EverQuest's own settings (eqclient.ini), each explained.
+
+- Sections on the left, settings on the right with buttons for their values.
+- Save writes it (a backup first); EverQuest reads it at start.
+
+#### Epics
+Who of the team has which epic, and the way to the next one.
+
+- It fills itself after the world data was fetched (Home > NPCs and factions).
+- Open a toon, then an epic: what is needed first stands first.
+- DO IT: laznewb's steps, done by themselves. Begin with Do ONE step, and watch.
+- YOUR TURN says what you have to do. Then I did it, go on.
+
+#### Example
+An example tab, for making your own.
+
+- Copy its file to make a new tab.
+
+#### Factions
+How NPCs feel about each toon.
+
+- Type a part of a faction or an NPC, click it open.
+- It fills itself while you play: every /consider, every kill that changes a faction.
+- The exact numbers come from the website: open that heading, the steps are inside.
+
+#### Favorites
+The Lua tools players use most, with their commands as buttons.
+
+- Pick a tool: start it, and press its commands.
+
+#### Fight details
+One fight at a time, in full - pick it from the dropdown or step through them.
+
+- Pick a fight in the dropdown (newest first; type part of a mob's name in its filter), or use Older / Newer.
+- All fights, This session or Today keeps the list short.
+- Underneath: Summary, Toons (click one for every ability), Mobs (click one for who hit it and how), Taken, Heals, Casting, Timeline.
+- In Fight stats, Show in Fight details opens a fight here.
+
+#### Fights & DPS
+Every fight from every dump file (earlier sessions too), with trends - and each fight broken down to the last ability.
+
+- Overview: trends over time (is the group getting better?).
+- Fights: every fight - click one for its details (Toons, Mobs, Taken, Heals, Casting, Timeline).
+- Break it down: by zone, mob, hour...; Toons: each toon over all fights.
+- Filters at the top: session, today, 7 days, bosses, burns, a mob.
+
+#### Folders
+Your folders and files, from inside the game.
+
+- Set the dump folder; browse and open folders.
+
+#### Food and water
+Food and water of the team: what everyone has, and where it goes.
+
+- It works by itself: below 100 rations or flasks a toon fills up to 1,000 when he stands still in a safe zone.
+- Fill up everyone now: the same at once.
+- The best food of the class: Search the Bazaar, look at the total, then Buy.
+- Too much of it: Sell everything over 1,000.
+
+#### Game files
+Every EverQuest file that holds your UI and settings, in plain words.
+
+- Read what each file is and where EQmanager changes it.
+- Back up every toon's files now before big changes.
+
+#### Group setup
+Buffs, gems, augments, reagents, bags and hotkeys of the group at a glance.
+
+- Choose a view at the top.
+- Red marks what is missing.
+
+#### Guides
+Guides and links for Project Lazarus.
+
+- Copy the link puts it onto the clipboard: paste it into your browser.
+
+#### Help
+Every command, variable and E3 setting, searchable.
+
+- Type in the search box; each command has what it does and an example.
+
+#### Home
+Everything EQmanager found, at a glance: your folders, your toons and what each one has.
+
+- Look down the list of toons: each says whether it has an E3 ini, a scan and an EQ log.
+- A missing folder shows red: fix it in Setup > Locations.
+- Click a toon to open it in Toons.
+
+#### Hotbars
+What is on each toon's EverQuest hotbars.
+
+- Pick a toon: each bar and its buttons, socials by name.
+- To change a hotbar, use the Actions window in game (Ctrl+A).
+
+#### Instructions
+How to use every part of EQmanager, step by step.
+
+- Type what you want to do, or open a heading.
+- Take me there opens the page it is about.
+
+#### Inventory
+Every toon's gear, bags and bank, laid out like EZInventory - and trading between toons (never No Drop items).
+
+- Scan "Send to" scans every toon; with Go to the bank first, each walks to the nearest banker, opens the bank and walks back (EverQuest shows a bank only after it is opened). Last scans says how old each toon's scan is - hover one for what is missing.
+- Pick a toon in the dropdown at the top; Search narrows its Bags and Bank to matching items.
+- Equipped: the paper doll. Bags and Bank: Table View (each bag a section, a Trade button per item) or Visual View (the icons).
+- All Characters: search every toon at once; Hide No Drop, where it is (worn, bags, bank) and which toon narrow it.
+- Right-click any item: Trade To a toon, Ask them to send it to you, Who else has it, Copy name, Add a note. No Drop shows greyed.
+- Hover an item for what it is for: quest turn-ins (Tier 2 armor so far), which of your toons it helps, and your own note. Rows marked [T2 armor] or [note] have more in the tooltip.
+
+#### Layouts
+Each toon's window layout (where every window sits).
+
+- Pick a toon and a window: position, size, open, locked.
+- Save writes it (a backup first) - log the toon out first so EverQuest does not overwrite it.
+
+#### Live DPS
+The fight now (or the last one): everyone's damage, live.
+
+- Watch it during a pull - bars are each toon's damage per second.
+- Click a header to sort; Live is the last few seconds, Avg the whole fight.
+
+#### Locations
+The folders EQmanager works with, found by itself where it can.
+
+- A red one is not found: paste the right folder and press Use.
+
+#### Look & feel
+How EQmanager looks: its style, colours, text size, icons and what starts closed.
+
+- Pick a look (Clean, Bold, Compact) and change any colour or size by hand.
+- Switches here: dropdown sections start closed, minimized windows become icons, these how-to boxes.
+
+#### Lookup
+Search your own data: items on your toons, and mobs you have fought.
+
+- Type a name.
+- For a mob: how often, how fast, who died.
+
+#### Loot
+What your toons have looted and sold.
+
+- Choose a session.
+- Income shows what it was worth, by zone and by toon.
+
+#### Loot sync
+Copy TurboLoot's item rules into E3's loot file.
+
+- Look at the plan: new items, changed ones, the same.
+- Untick any you do not want, then Save (a backup first).
+
+#### Lua tools
+Every Lua tool in your lua folder: start, stop and tune it.
+
+- Pick a tool: Start, Stop, Restart, its commands as buttons, its settings files.
+- Groups by kind (gathering, movement, loot...).
+
+#### Macros
+Your MacroQuest macros, with Run and End.
+
+- Run one here; send /mac <name> from Commands to start it on other toons.
+
+#### Maps
+EverQuest's maps and World Atlas, you and your group on them, and Nav to.
+
+- Zone map: +/- (buttons or keys) and the slider to zoom, drag to move, click a spot then Nav me / Nav everyone.
+- The zone dropdown lists every zone by part of the world - pick one to look at it (type in its filter to narrow it); the search box and the Atlas open zones too.
+- Nav to lists places (banks, merchants, quests) and named mobs; Spawn watch tells you when a named pops.
+
+#### NPCs and factions
+Where an NPC stands, whose side he is on, and what you have to kill for a faction.
+
+- The first time: press Get the world data, and wait until its window says ALL DONE.
+- Type a part of the name of an NPC or of a faction.
+- Open a faction: green raises it, red lowers it.
+- Walk there goes to an NPC in the zone you are in.
+
+#### Next session
+The task list, the armor trip, and sorting the bags.
+
+- Ticked tasks get done, the others are left alone.
+- START does the ready ones, Go hand in the armor makes the trip.
+- Something stopped: read why at the top, then Fix it.
+- Further down: Organize inventory by itself.
+
+#### One dump for the AI
+One file with everything, to upload to the AI.
+
+- Tick what goes in (each shows its size).
+- Make it, then upload "EQmanager - everything for the AI.txt".
+
+#### Plugins
+MacroQuest plugins: which are loaded, and load or unload them.
+
+- Load or Unload on this toon, or on every toon.
+- Tick to keep the change after a restart.
+
+#### Progress & raids
+Are the toons ready for a raid? AAs, health, armor class, and how far each one is.
+
+- Compare the toons in the table.
+- Click a header to sort.
+
+#### Raid
+Choose who the raid assists (E3's RaidAssist).
+
+- Pick the raid member to assist; Nobody clears it.
+- Tell the raid if you like (/rs).
+
+#### Report
+A plain text description of your setup, for the AI.
+
+- Write it, then upload it.
+
+#### Report a problem
+Tell the author about a fault, or keep it for your own AI.
+
+- Write what happened.
+- Look over the report: names and folders are taken out.
+- Send it, or keep it for yourself.
+
+#### Search
+Search through everything EQmanager knows at once.
+
+- Type a word: pages, items, spells, commands and settings that fit are listed.
+- Click a hit to go there.
+
+#### Setup
+The first-run steps: where your E3 inis are, which toons are your crew, your server.
+
+- Find the folder with the E3 inis (it usually finds it).
+- Tick the toons in your crew.
+- Save.
+
+#### Setup Check
+Is the game set up the way the Optimization guide says?
+
+- Read what is marked: each line says what it does.
+- Set or On changes it, after you confirm.
+- Revert this change brings the old value back.
+
+#### Skills
+Which abilities did the damage, and which lines of the ini did none.
+
+- Choose a toon.
+- Lines without damage stand apart.
+
+#### Skins
+EverQuest's UI skins: which toons use which, load or check one.
+
+- Load one now, or put the default back.
+- Check one finds the usual reasons a skin fails to load.
+
+#### Socials
+Make and edit EverQuest socials (hotkeys) for any toon.
+
+- Pick a toon and a page; click a social to edit it.
+- Helpers add /pause, %T (target), %M (pet) and commands.
+- Save writes it to that toon's file (a backup first).
+
+#### Soul augments
+The Sated Soul for tanks, The Tranquil Soul for everybody else: who has one, and how to make one.
+
+- Open a toon: what he has of the parts, and who else has some.
+- Bring him the parts, then press Make it. It works with what is there, more can be fed later.
+- What is missing: Search the Bazaar, look at the total, then Buy.
+
+#### Start here
+A checklist for getting going - it ticks itself as you go.
+
+- Work down the list: each step has its own button.
+- New here: do every step once. Starting over: the second list resets just what you pick.
+
+#### Today
+What is next for each toon: flags, lockouts, things that wait.
+
+- Open a panel to see its list.
+
+#### Toggles
+E3 on and off, and the E3 switches your inis check.
+
+- Pause or resume E3, reload the inis.
+- Flip a switch (on/off) for whoever it is for - the crew, the group or one toon.
+
+#### Toons
+Everything about each toon from its scan: stats, gear, AAs, spells, focus.
+
+- Pick a toon at the top; Scan this toon refreshes it.
+- Each view (Stats, AAs, Spells, Clickies, Focus effects, Upgrades...) explains its own numbers - hover a name.
+- Stats explained says what every number means for that toon's class.
+
+#### Triggers
+A line in the log shows a text on the screen or starts a timer.
+
+- New trigger makes one. Test this line tries it.
+- Triggers of EQLogParser can be brought in.
+
+#### Troubleshoot
+Every problem EQmanager can find, worst first, with a fix button where it can.
+
+- Read from the top: red is broken, amber is worth a look, grey is information.
+- Press a fix button to fix it (it says what it will do, and backs up first).
+- Check everything again after you change something in game.
+
+#### Turn-ins
+Hand items to an NPC from any toon.
+
+- Pick a preset (an NPC and its items) or make one.
+- Turn them in on <toon> does it on that toon.
+
+#### Updates
+Get the newest EQmanager in two clicks.
+
+- Check for updates shows what is new.
+- Update to <version> downloads it, checks it, backs up your folder and puts it in.
+- Restart EQmanager here, or on every toon.
+- Something wrong after an update? Roll back from Backups.
+
+#### What we learned
+The mistakes that were made, and the rules from them.
+
+- Search, or open a heading.
+- Add one yourself: it is in your next dump.
+
+#### Where is it
+Find any item on any toon, pick it up or give it away.
+
+- Type a part of the name, or a group like blacksmithing.
+- Pick up puts it on that toon's cursor. Give to... hands it to another toon.
+- Click a toon below to look into his bags.
+
+#### Windows
+Fewer windows: how to put each tool's window away.
+
+- Show / hide for tools that have it; Stop it here for the rest.
+<!-- end of DIRECTIONS -->
+
+</details>
 
 ## Two computers
 

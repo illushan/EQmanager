@@ -19,24 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.91** (2026-12-30)
+Newest version: **3.92** (2026-12-30)
 
-**3.91, every lesson for every epic**
+**3.92, ask your own toons first, Anguish, and who gets it**
 
-- Fights in all epics and armor trips are like in the library now: the driver stands, the group closes up, nobody runs after a mob, and everybody who is after us counts.
-- A wipe in an epic: all go to the Temple of Marr by themselves, buff, go back to the zone of the step and do the step again. After the third time it is your turn.
-- Farming goes for the mob that really has the piece, and has it most often (from the public data). Before, the nearest one was killed.
-- A name that stands for a whole kind ("goblin", "dragorn"): the one of them who has the piece.
-- A second run: Nightveil, Kaesora (first spire). Not tried by anybody yet: one step at a time.
-- After a crash an epic goes on at the right step, also where the list jumps. Zones that are written in words are found. Armor turn-ins hear at once what an NPC answers.
+- Before a piece is farmed: his own bank, then every other toon that has one to give (never No Drop, never what he needs himself): they meet, and he hands it over. Nobody has one: may I look in the Bazaar? It says the subtotal, and buys only when you say so. Else it is farmed.
+- Home > Runs: the Citadel of Anguish, in the order of a real clear. Before each boss it says what matters and waits for you. The way in and the two last bosses are yours for now. Not tried by anybody yet.
+- Gear & loot > Who gets it: what was left in the corpses, who needs it (BiS lists and epics), and one click sends him to loot it.
 
 Before that:
 
+- **3.91:** every lesson for every epic
 - **3.90:** the right toon loots his epic piece
 - **3.89:** the library run goes on where it was
 - **3.88:** more ways from zone to zone
 - **3.87:** runs and epics are safer
-- **3.86:** runs: the Kaesora Library by itself
 <!-- end of NEW -->
 
 ## Install
@@ -69,12 +66,14 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Every class, from Pre-1.5 to 2.75:** the steps one by one, with what each needs. For most classes the 1.0 as well.
 - **It does the steps for you:** goes there with your group, talks, hands in, buys, combines and fights. One step at a time, or on by itself.
 - **Every toon loots his own epic pieces:** with TurboLoot, a piece stays in the corpse for the toon who needs it, and is never sold while he still needs it.
+- **Your own toons first, then the Bazaar:** before anything is farmed, it looks whether another toon can give it, or whether it is for sale. It shows the subtotal and buys only when you say so.
 - **It hunts the right mob:** it knows who drops a piece and how often, and goes for the best one.
 - **No wrong looter:** TurboLoot stops on the whole group while you fight a mob that has your piece. Only the toon who needs it opens the corpse.
 - **It learns from you:** do a step by hand, and it notices what you got, goes on with the right step, and remembers how you did it.
 - **It asks when it matters:** before a dangerous zone, a boss or a big payment. Then you say go, or do that step yourself.
 
 **Runs**
+- **The Citadel of Anguish:** boss by boss, with the plan for each. New and not tried yet. The way in and the last two bosses are still yours.
 - **The Nightveil spires:** the Kaesora Library and Kaesora. EQmanager opens it, brings everybody in, and fights its way to the three named while you look on. Everybody died? They buff, go back in and go on. Brand new: do it step by step first.
 
 **Gear, bags and items**
@@ -82,6 +81,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Organize inventory:** sorts bags and bank by kind, and inside that by armor type, tradeskill or augment type.
 - **Inventory, BiS and loot** for the whole crew.
 - **Food and water:** every toon keeps 1,000 of each and fills up in a safe zone. The best food of the class for toons that never use it up.
+- **Who gets it:** what is left in the corpses, which toon needs it, and one click to send him.
 - **Soul augments:** who has The Sated Soul or The Tranquil Soul, who has the parts, and one button to make it.
 - **Bazaar shopping:** search, see the total, then buy. Never more than that total.
 - **Factions:** remembers how NPCs feel about each toon, read from the game as you play.
@@ -153,6 +153,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Loot sync**: Copy TurboLoot's item rules into E3's loot file.
 - **Soul augments**: The Sated Soul for tanks, The Tranquil Soul for everybody else: who has one, and how to make one.
 - **Turn-ins**: Hand items to an NPC from any toon.
+- **Who gets it**: What was left in the corpses, who needs it, and one click to send him.
 
 **Tools**
 
@@ -448,6 +449,7 @@ The toon goes, talks, hands in and comes back by himself, his group comes along 
 *It worked when:* The window says WORKING and the step, with everything about it. Finished steps turn grey.
 
 If not:
+- BAZAAR? he needs a thing that is farmed next, and none of your toons has one to give. **LOOK in the Bazaar** looks for it. Then it says the SUBTOTAL, and only **BUY it for that** buys. **No, farm it**: he farms, and does not ask again today.
 - THEY DIED: you need not press anything. All go to the Temple of Marr, buff, go back and do the same step again. After the third time it is your turn.
 - THE PIECE: before a mob that has one dies, TurboLoot is off on all toons, and only this toon loots. You need not do anything, also when you fight by hand. It is on again when he has it.
 - HE DOES NOT FIND THE WAY into the next zone: just walk there. The others follow you, and it is remembered for ever. On top of the page there may be a yellow line **Fetch the new travel data**: press it once, then he knows many more.
@@ -462,8 +464,8 @@ If not:
 - WAITING for a mob that is not up: leave it, or press **Do not wait**.
 - It did something wrong: make a dump. What the NPC said and what was tried is in it, also after a crash.
 
-#### Let EQmanager do a run: the Nightveil spires
-The Kaesora Library (second spire) and Kaesora (first spire): open it, bring everybody in, and kill the three named. The first spire is new and not tried yet.
+#### Let EQmanager do a run: the Nightveil spires and Anguish
+The Kaesora Library (second spire), Kaesora (first spire) and the Citadel of Anguish. Kaesora and Anguish are new and not tried yet.
 
 1. Play the toon who drives. He has the AA "Port - Nightveil Dream Catcher", and TurboLoot is set up as always.
 2. Open **Home > Runs** and tick who goes along: five toons.
@@ -474,6 +476,7 @@ The Kaesora Library (second spire) and Kaesora (first spire): open it, bring eve
 *It worked when:* On top it says OPEN, who is dead and who is still to do. Up to six mobs are taken along on the way, with more he stops and the group fights.
 
 If not:
+- ANGUISH: before each boss it stops and says what matters. Buff, then press **READY, go**. The way in, Arch Magus Vangl and Overlord Mata Muram you do yourself for now: it looks on and writes down how.
 - YOU PRESSED STOP, or there was an update: press **GO ON with this one**. Nobody quits it, and the dead named are skipped.
 - EVERYBODY DIED: you need not press anything. All go to the Temple of Marr, buff, go in again and go on. After each death fewer mobs are taken along. After the fourth one he asks you.
 - You really want a new one: press **Leave it and open a NEW one**. That only works when the two hours are over.
@@ -576,6 +579,19 @@ Who drops it, who sells it, which quest gives it, and what it is made from.
 
 If not:
 - It is not there: the server has made this item itself. The data is the public one.
+
+#### Decide who gets a thing from a corpse
+Shows what was left in the corpses and which of your toons needs it. One click sends him.
+
+1. Open **Gear & loot > Who gets it**.
+2. Hold the mouse over a name: it says for which list or epic he needs it.
+3. Click the name. He goes and loots it.
+
+*It worked when:* It says what he has looted, and the thing is gone from the list.
+
+If not:
+- Nobody is named: it is in no BiS list and in no epic. Tick **Show also what nobody needs**, then **Somebody else**.
+- It is not in the list at all: TurboLoot took it already, or has a rule for it.
 
 #### Let every toon loot his own epic pieces
 TurboLoot leaves a piece in the corpse while somebody who is on still needs it, and EQmanager sends that toon to loot it.
@@ -1290,6 +1306,14 @@ Find any item on any toon, pick it up or give it away.
 - Type a part of the name, or a group like blacksmithing.
 - Pick up puts it on that toon's cursor. Give to... hands it to another toon.
 - Click a toon below to look into his bags.
+
+#### Who gets it
+What was left in the corpses, who needs it, and one click to send him.
+
+- Look who needs a thing: a green name is in the zone.
+- Click a name: this toon goes to the corpse and loots it.
+- Somebody else: every toon who is in the zone.
+- Tell the group: says in the group chat who needs it and for what.
 
 #### Windows
 Fewer windows: how to put each tool's window away.

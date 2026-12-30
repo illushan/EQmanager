@@ -190,6 +190,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: Drevlon died, TurboLoot opened the corpse and left the sword there, and he had to loot it by hand. With a KEEP rule the wrong class would have taken it.
 - **A button does something whole: the next PART = the way, the fight and the looting. One little step is for testing.**
   Because: Do ONE step stopped after waiting for the mob. He walked, fought and looted himself, because he did not know that it was over.
+- **HIS RULE: before a piece is farmed: his own bank, then every other toon on both computers (never No Drop, never what that toon needs himself), then the Bazaar with a SUBTOTAL and his permission, and only then farming.**
+  Because: Things were farmed for hours that another toon had in his bank, or that were for sale.
+- **HIS RULE: second.lua is only in his own package, never in the public one. The page looks whether the file is there.**
+  Because: He plays two groups on two computers. Other players get a version for one group.
 - **Follow the whole chain from the finger to the toon: was it pressed, sent, received, read, done? The first link without a trace is the place. One cause found does not mean it is the only one.**
   Because: They stood still after a button. One cause was found and fixed, and called THE cause. The log did not even have the press in it: the button had never reached the other computer.
 - **A fact goes into lib/facts.lua with a status and a source, in the same delivery in which it was learned. A wrong one is corrected there. His standing rules stand in his notes as well, not only in the memory of an AI.**

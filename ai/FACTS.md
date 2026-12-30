@@ -88,6 +88,9 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 
 ## Fights and spells
 
+- `game` Anguish, a whole clear with two groups on 28 Dec 2026: Keldovan 17:50, Vilria 18:55, the three Tormentors 19:28, Ture 20:04, Minas 20:18, Charial 20:28, Hanvar 20:50, Vangl 21:05, Overlord Mata Muram 21:21 to 21:30. Bosses hit for 4,400 to 6,500 and rampage. *(fight records, 2026-12-30)*
+- `server` Anguish: each hound of Keldovan that dies makes him weaker (resists, slow, accuracy). Keldovan and Ture rampage: a second sturdy toon is needed. Mind the distance to Ture. Hanvar comes with five adds, heals himself very fast, and his health locks for each dead add. Every toon needs a Mirrored Mask (from trash) for Overlord Mata Muram. *(lazaruseq.com/pages/citadel-of-anguish, seen through a search engine, 2026-12-30)*
+- `guide` Arch Magus Vangl is reached by clicking the rune on the door at the top of the stairs, when Keldovan, the ring event, Ture and Hanvar are dead. Overlord Mata Muram ports all into the room of Ture at about 30 percent. *(Allakhazam, runen.co.uk, Rasper's Realm, 2026-12-30)*
 - `game` After any spell no gem is ready for 1.5 seconds. *(measured, 2026-12-26)*
 - `guess` AAs and clickies do not share these 1.5 seconds. *(believed, 2026-12-26)*
 - `game` Many discs share one timer: a small one in the burn can lock out the big one for minutes. The timer group is in the client's spell file, MacroQuest does not give it on this build. *(spell file, burns, 2026-12-23)*

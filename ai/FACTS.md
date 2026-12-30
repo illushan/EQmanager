@@ -1,0 +1,105 @@
+# What we know about Project Lazarus and its tools
+
+Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this server: say so when you use them.
+
+- `game` Seen in the game: a dump, a log or a scan shows it
+- `server` The server says so: a page of the Project Lazarus site, copied by a player or seen through a search engine
+- `player` A player says so: told, not seen in a file
+- `data` Public data: the EQEmulator database or another tool. Project Lazarus may have changed it
+- `guide` Guide for live EverQuest: NOT confirmed for Project Lazarus
+- `guess` Only guessed: do not build on it before somebody has looked
+
+## The rules of the server
+
+- `server` No AFK killing: toons may not kill by themselves while you are not actively watching or playing them. Going away for longer: bring them to a zone without fights. *(lazaruseq.com/pages/server-rules, seen through a search engine: parts of the page may be missing, 2026-12-30)*
+- `server` At most SIX toons may be out questing or killing at the same time. More may be logged on, in the guild hall, the Plane of Knowledge, the Nexus, the Temple of Marr or the Plane of Tranquility. One trader in the Bazaar comes on top. *(lazaruseq.com/pages/server-rules, seen through a search engine: parts of the page may be missing, 2026-12-30)*
+- `server` No warping, no changed run speed, no fly mode, nothing that skips the running. *(lazaruseq.com/pages/server-rules, seen through a search engine: parts of the page may be missing, 2026-12-30)*
+- `server` No ghost killing: no attacking from a place where the mob cannot attack back. *(lazaruseq.com/pages/server-rules, seen through a search engine: parts of the page may be missing, 2026-12-30)*
+- `server` Exploits are to be reported. Who uses one is banned for good, the first time. *(lazaruseq.com/pages/server-rules, seen through a search engine: parts of the page may be missing, 2026-12-30)*
+- `guide` MacroQuest and E3 are allowed for boxing. *(RedGuides forum; the site of the server has guides for E3Next, 2026-12-30)*
+
+## Epics
+
+- `server` 2.5: put the 2.0, alone, into the container Shadowy Scale of the Fallen and combine ("An Ancient Upgrade: <class>"). Nothing else goes in. The same scale for all 16 classes. *(recipe page and item page 41144, 2026-12-30)*
+- `server` 2.75: put the 2.5, alone, into the container Scales of the Lava Dragon and combine ("Ancient Draconic Synthesis: <class>"). The same for all 16 classes. *(recipe page and item page 66904, 2026-12-30)*
+- `server` Shadowy Scale of the Fallen is Lore and No Trade. Scales of the Lava Dragon is No Trade. Each toon has to loot his own. *(item pages 41144 and 66904, 2026-12-30)*
+- `server` There is a recipe "Draconic Crush - Scales of the Lava Dragon". The scales go into it: do not use it when you want a 2.75. *(item page 66904, 2026-12-30)*
+- `game` Two Shadowy Scales of the Fallen lay in one corpse in Old Sebilis, together with Ruined Shadowy armor (25 Oct 2026). Which boss: not known. *(loot log, 2026-12-30)*
+- `player` Scales of the Lava Dragon come from the raids of Dragons of Norrath. Which one: not known. *(player, 2026-12-30)*
+- `server` 1.0, 1.5 and 2.0 are similar to live EverQuest, with better stats. Some rare 1.0 pieces are sold for Diamond Coins by Quaser in the Plane of Knowledge (smithing building). *(lazaruseq.com/pages/quests, 2025-10-18)*
+- `server` The Pre-1.5 opens the 1.5 for a toon without the 1.0. The server's page lists one for every class but the Berserker. *(lazaruseq.com/pages/quests, 2025-10-18)*
+- `server` Paladins and Shadow Knights change their two-handed epic into a one-handed one, and back, for 1,000 platinum at Victorin in the Plane of Knowledge. *(lazaruseq.com/pages/quests, 2025-10-18)*
+- `data` Every 2.0 needs one Globe of Discordant Energy, from Anguish. *(laznewb, guides, 2026-12-30)*
+- `server` A Globe of Discordant Energy can also be made with a recipe. Its parts: not known. *(item page 47100, 2026-12-30)*
+- `game` laznewb (epic_tracker.db) has exact steps for 11 classes. Its Cleric 1.0 and Shaman Pre-1.5 are nearly empty. *(counted in the file, 2026-12-30)*
+- `game` Warrior Pre-1.5: Korbuk gives Korbuk's Weapon Plans back. Keep them, the list wants them again at step 70. *(epic log, laznewb, 2026-12-30)*
+- `data` Warrior Pre-1.5: The Elegant Shank is farmed in Hate's Fury, down a hole near the entrance (z -603). *(laznewb steps 17 to 22, 2026-12-30)*
+- `guide` Druid 1.0: never give the Warmly Glowing Stone to Telin Darkforest. He makes the ranger's sword of it, whatever the class. *(TAKP AllaClone, 2026-12-30)*
+- `guide` Enchanter 1.0: never give Jeb's Seal back to Jeb. *(EverQuest Legends wiki, 2026-12-30)*
+
+## Items and augments
+
+- `server` The Sated Soul and The Tranquil Soul: only ONE of them can be on a toon, and EITHER stops him from using up food and drink. *(lazaruseq.com, The Tranquil and Sated Souls, 2026-12-30)*
+- `server` Making a soul: The Ravenous Shadow and one Radiant Morsel (or one Placid Void) into the Ossuary of Blighted Fates, combine, again and again. 25 morsels = The Sated Soul (tanks), 5 voids = The Tranquil Soul (the others). The ossuary goes only with the last combine. *(lazaruseq.com, The Tranquil and Sated Souls, 2026-12-30)*
+- `server` The Ravenous Shadow drops from named in Hardcore tier 1 to 3; the ossuary, the morsels and the voids in tier 3 to 5. *(lazaruseq.com, The Tranquil and Sated Souls, 2026-12-30)*
+- `game` Ossuary of Blighted Fates, A Radiant Morsel and A Placid Void are not No Drop: toons can hand them to each other. *(scans, 2026-12-29)*
+- `data` Best food and drink: tanks Armored Starfish Skewers and Bamboo Defender Margarita; melee Hunter's Meat and Taters and Stalker's Spirit Slush; healers and enchanters Sleek Spring Roll Sampler and Darting Dragonroot Daiquiri; other casters Sorcerer's Spice Chicken and Arcane Ambrosia Daiquiri. EQmanager has it class by class. *(LazBiS list, 2026-12-30)*
+- `data` Iron Rations and Water Flasks, both at one merchant: Klen Ironstove, Culkin Ironstove, Chef Denrun, Amile Pitt, Anara, Angler Winifred, Ferin Lightfoot in the Plane of Knowledge; Anara and Klen Ironstove in the Temple of Marr. *(LazCraft merchants.ini, 2026-12-30)*
+- `game` Iron Rations and Water Flasks stack to 1,000. Buying 1,000 at once works. *(food log, 2026-12-30)*
+- `server` The Master Lazarus Charm ports the whole group to the Plane of Knowledge at once. It can be traded. *(lazaruseq.com/pages/quests, 2025-10-18)*
+- `data` Planar and Taelosian Symbols: Radiant Transmutation Essence, Shattered Ornate Insignia and Temporal Solvent (Planar) or Muramite Solvent (Taelosian) in the Chamber of Celestial Creation, five at a time. *(a player's symbols.lua, recipes 127890 and 127891, 2026-12-30)*
+- `game` Anguish armor is turned in at: Trelak in Wall of Slaughter (plate), Tibor in Dranik's Scar (chain), Lenarsk in The Bloodfields (leather), Nerask in Nobles' Causeway (cloth). *(turn-ins done in the game for leather and cloth; plate and chain from guides, 2026-12-29)*
+
+## Travel and zones
+
+- `game` Port NPC: say the short name of the zone to Valium in the Plane of Knowledge. He has 107 zones. Klonopin in the Temple of Marr brings you to the Plane of Knowledge. *(logs, 2026-12-30)*
+- `player` Valium does not port to The Bloodfields or Nobles' Causeway. *(player, 2026-12-29)*
+- `game` One zone can have two short names: oot and oceanoftears, nro and northro, sro and southro, steamfont and steamfontmts, commons and commonlands. Compare them as one. *(Valium's list against laznewb, 2026-12-30)*
+- `game` From Dranik's Scar on foot into Nobles' Causeway: the zone line is at about -707, 2038. *(zone lines.txt, crossed by a whole team, 2026-12-29)*
+- `data` Hate's Fury has no port. It is reached from the Crypt of Nadox, which Valium has. *(public zone lines, port seen in the log, 2026-12-30)*
+- `guide` In the Crypt of Nadox the way to Hate's Fury is in the southwest by the docks, and leads through lava: fire resistance and invisibility help. *(Allakhazam, Almar's Guides, 2026-12-30)*
+- `game` A toon counts as fighting for minutes while something far away still hates him, and does not port. Fighting = COMBAT and something on the extended target within 200. *(logs, 2026-12-29)*
+
+## Factions
+
+- `guide` The numbers: Ally 1100, Warmly 750, Kindly 500, Amiable 100, Indifferent 0, Apprehensive -100, Dubious -500, Threatening -750. *(live EverQuest, 2026-12-28)*
+- `game` The Anguish armor NPCs give everything back without a word when the standing with the Dranik Loyalists is too low. *(refused hand-ins, 2026-12-28)*
+- `guide` They deal with allies of the Dranik Loyalists. It rises by killing noc, ukun and kyv in Dranik's Scar. *(live EverQuest, EQEmulator data, 2026-12-28)*
+- `game` The game shows no list of factions. The Magelo page of the server shows exact numbers. A person has to open it: the site does not allow programs. *(tried, 2026-12-29)*
+
+## Fights and spells
+
+- `game` After any spell no gem is ready for 1.5 seconds. *(measured, 2026-12-26)*
+- `guess` AAs and clickies do not share these 1.5 seconds. *(believed, 2026-12-26)*
+- `game` Many discs share one timer: a small one in the burn can lock out the big one for minutes. The timer group is in the client's spell file, MacroQuest does not give it on this build. *(spell file, burns, 2026-12-23)*
+- `data` Orbs of Shadows do not carry over to the next day. *(settled with the player, 2026-12-27)*
+- `guide` Boss plans in EQmanager (adds, health at which they come) are from guides and the public EQEmulator scripts. The server may do it differently. *(lib/epicfights.lua, 2026-12-30)*
+
+## MacroQuest
+
+- `game` /lua run does not start a script with an argument that begins with a minus. Write m709 for -709. *(four trips that never started, 2026-12-29)*
+- `game` /travelto belongs to MQ2EasyFind. When that plugin is not loaded nothing happens and nothing is said. *(a dump with MQ2EasyFind=0, 2026-12-30)*
+- `game` Taking a whole stack: /nomodkey /shift /itemnotify in pack1 4 leftmouseup. A part of it: a plain click, then the quantity window. A /ctrl click takes nothing out of the bank. *(EZInventory, TurboGive, logs, 2026-12-28)*
+- `game` A script that crashes with the game leaves no log unless it writes line by line. *(a crash without a trace, 2026-12-30)*
+- `game` LuaJIT: a script may have 200 local names in one function at most, and no Lua 5.3 operators. *(load errors, 2026-12-14)*
+- `game` alert(), Windows commands and long loops on a tick freeze the game. Work in slices, start programs only on a button. *(freezes, 2026-12-10)*
+
+## E3Next
+
+- `game` E3 eats and drinks what stands under Food= and Drink= with AutoFood=On. The best food stays untouched that way. *(inis, 2026-12-30)*
+- `game` /e3bct <name> <command> reaches one toon on the same computer. A toon on another computer is not reached by it. *(logs of two computers, 2026-12-30)*
+- `game` An ini name on this server ends in _Lazarus.ini. A part of a program that left out ".ini" found no toon at all. *(an empty job, 2026-12-28)*
+
+## Other Lua tools and macros
+
+- `game` TurboLoot has one rule list (turboloot.ini, [ItemLimits]) for the whole computer, and one toon loots. KEEP is never sold. IGNORE stays in the corpse and is not logged. ANNOUNCE stays in the corpse and is logged. *(its code, 2026-12-30)*
+- `game` TurboLoot writes what it left behind into Turbo/settings/TurboLoot_skips_log.txt: time, zone, reason, corpse, item number, name, looter. *(the file, 2026-12-30)*
+- `guess` The number after "corpse=" in that log is the number of the corpse in the game. *(not checked, 2026-12-30)*
+- `game` LazCraft knows what merchants sell (merchants.ini), recipes (tradeskills.ini) and how to buy in the Bazaar and pick up parcels. *(its files, 2026-12-28)*
+
+## Where to look things up
+
+- `server` lazaruseq.com/alla has the server's own items, NPCs and recipes. Items: /alla/items/<number>, recipes: /alla/recipes/<number>. The site does not allow programs: a person opens it, a search engine shows parts. *(the site, 2026-12-30)*
+- `data` The public EQEmulator database (github.com/peqarchive/peqdatabase) has NPCs, drops, zone lines, doors, quests. EQmanager fetches it once (Home > NPCs and factions). What this server changed is not in it. *(win/world.ps1, 2026-12-30)*
+- `game` In the fetched files item.txt has only things that drop, are sold or lie about. Quest pieces are in quest.txt and recipe.txt: "not found" there does not mean that a name is wrong. *(a name check with 310 false alarms, 2026-12-30)*
+- `guide` Epic guides: EQProgression, Almar's Guides, Allakhazam, EQTitan. The EverQuest Legends wiki describes a changed game: only to compare. *(read for the epic lists, 2026-12-30)*

@@ -1,0 +1,209 @@
+# Rules, and the mistakes they came from
+
+Read this before you build, change or advise anything. Every line is something that really went wrong.
+
+## Before anything is built or changed
+
+- **Look what the tools he has already know (their databases too) before fetching it from somewhere.**
+  Because: Before a program for the epics was made it turned out that laznewb, which he has, holds exact steps for eleven classes.
+- **Read how the tools he has do the job (EZInventory, TurboGive, AdventureTime, LazCraft...) and copy the steps that work. Write down where they come from.**
+  Because: Bank and trade code was written from scratch and failed in the game, although three of the player’s tools did it already.
+- **Look into EQmanager’s own files and the lessons first: grep for the item, the NPC, the zone. Then the web.**
+  Because: Three hand-ins were refused over two evenings for want of faction. EQmanager’s own lib/itemuses.lua had said “Dranik Loyalists: Ally” for weeks.
+- **Search before saying that something does not exist. For Project Lazarus: lazaruseq.com/alla (NPCs, items, factions), lazaruseq.com/magelo (characters; a person has to open it, the site forbids programs).**
+  Because: The player was told that nothing lists the factions of NPCs. The server has its own database, and he had to point to it.
+- **An address from the web is checked on a page of today, and never stands alone: have a second and a third. The message names what really happened.**
+  Because: The download of the world data used an address from an old page. It did not exist any more, and the message blamed the player’s internet.
+- **His rule, 30 Dec 2026: when a problem is found and fixed, look right away where else the same kind of problem can be (all classes, all toons, all lists) and fix it there too. For the epics: one engine for all, and every list of every class is played through in the test.**
+  Because: A fault was found with one class. The same fault lay in the lists of the others: three of them would have sent a toon in circles for ever.
+- **Two failures at the same place: stop and find the cause. A repeat without a change is not a fix.**
+  Because: A hand-in, a trip and a swap were each tried again and again with the same result.
+- **Say “seen in the dump” or “I think”. Check the number that proves it before giving the reason.**
+  Because: A cause was called certain (“his bags are full”) and was wrong: 60 slots were free. It was in the dump.
+- **Look at the rules of the server before a new automatic job (lib/facts.lua, topic rules). Where a feature can be used against a rule, it says so, on the page and in the public README. Nothing is hidden from the people who download it: it is their toon that gets banned.**
+  Because: Dozens of automatic jobs were built before anybody read the rules of the server: no killing while away, six toons at most.
+- **Do not build a program that reads those pages by itself. What is free to download: the database of EQEmulator (github.com/peqarchive/peqdatabase), which the server is built on; it does not have the server’s own changes. For the characters: he opens and copies the page. Fully automatic only when the staff allows it.**
+  Because: The website of the server asks programs to stay away from all its pages (characters and the item and NPC lists).
+- **Keep what he has to upload under 30 MB. Leave out what both halves have, and the code of other tools.**
+  Because: Two dumps glued together would have been 58 MB: too big to upload.
+
+## How the game really behaves
+
+- **No argument may begin with a minus sign. Write m709 and turn it back.**
+  Because: /lua run with an argument like -709 never started the script. Four trips stopped there, no error was shown.
+- **In a fight = COMBAT and an NPC on the extended target within 200.**
+  Because: Me.CombatState stays COMBAT for minutes while a mob far away still hates the toon. Toons refused to travel and were left behind.
+- **Take the nearest one with Navigation.PathExists.**
+  Because: The nearest banker stood on another floor, with no way to him.
+- **Put the new piece straight onto the slot, the old one comes onto the cursor, then into a bag.**
+  Because: Taking worn armor off first left it stuck on the cursor.
+- **Pick up with a /shift click; part of a stack by the quantity window (EZInventory, TurboGive).**
+  Because: A /ctrl click takes nothing out of the bank.
+- **Try three times with a wait, then count the item. The count decides, not the cursor.**
+  Because: One /autoinventory was not always enough, and “are the bags full?” was a false alarm.
+- **A MacroQuest command is proven only when it was seen to work here. Have a second way, and write down what the game answers.**
+  Because: /removeaug did nothing in the player’s MacroQuest. It has been broken and mended in several versions.
+- **A place from the web is a guess until a toon has been there. Keep what worked (Session/zone lines.txt); let the player teach it by walking.**
+  Because: The label of a zone line on a map site led nowhere, tried in five directions on five trips.
+- **After every gear change: list what the new pieces do when clicked, see how others use exactly these, and put it in.**
+  Because: New armor with clicks was worn, and no ini used them.
+- **Look each special fight up (guides, quest scripts) and give it a plan of its own: lib/epicfights.lua, with the source. Nothing known: adds first, then back to the boss, and when they never end, the boss alone. What the player sees in the game corrects it.**
+  Because: One rule for all bosses was in the program. The guides say very different things: with one the adds vanish when he dies, with another the room has to be cleared first, a third begins with a hand-in.
+- **Consider him before every hand-in. The standing counts the race too: some start 500 lower.**
+  Because: An NPC gives everything back when the standing is too low, without a word.
+- **The game has little memory to spare. Big files are written, checked and copied in pieces; let go of what is not needed and call collectgarbage().**
+  Because: A dump of 29 MB was built in one piece, read back twice and loaded once more to copy it. The game on the other computer went down at that moment (likely, not proven: memory).
+- **Never load a big file to learn its size or its end. Ask for the size, read in pieces, and only when the file has changed.**
+  Because: The page of the dump loaded the whole old dump, 29 MB, each time it was drawn, only to know a size.
+
+## Automatic jobs
+
+- **A warning stands where the button is, before it does something. The words and the sums are in lib/serverrules.lua: every new button that sends toons out or lets them fight uses it, and a job that can run long asks whether somebody is there.**
+  Because: The rule about being away stood only in a help text that nobody opens.
+- **What the leader does with his body (jump, door, lift), the group does after him. Look for it in every new step.**
+  Because: Seven epic steps go forward over an edge. Only the one who does the epic would have jumped.
+- **Zones are compared by lib/zonealias.lua, never letter by letter. A new list: run every zone name against those that Valium and laznewb use.**
+  Because: Valium says oot and nro, another tool says oceanoftears and northro. A toon in the right zone would have waited for ever to arrive.
+- **A stop is a stop for everything. Every automatic starter asks PL.halt and st.stopped.**
+  Because: After “STOPPED” the next pieces were handed in all the same: another part of the program did it.
+- **Fix goes on where the toons stand. Bringing them home is a button of its own.**
+  Because: Fix brought everybody back to the city and started from the beginning.
+- **Never more than 250 ahead, wait until all are within 50. Somebody died: all to the corpse, resurrect, wait until he is buffed, go on.**
+  Because: The leader ran ahead and lost the others.
+- **Never leave a toon or an item out in silence. Say who and why, also when the list is empty.**
+  Because: A missing “.ini” in a file name left every toon out of a job, and nothing said so.
+- **One driver at a time (lib/wheel.lua), one list. Before giving, look whether he has it.**
+  Because: The same thing was given twice, because two programs worked on one list.
+- **Every script that a toon runs stands in JOBS (modules/nextsession.lua) and works with STOP, Fix and Take over.**
+  Because: A new job script that STOP does not know goes on running.
+- **Whoever was there and comes back is taken in by himself (lib/rollcall.lua). Say who is gone and since when.**
+  Because: A toon crashed, was logged on again and stood there unknown: the roll was called only every ten minutes, and nobody started his watcher.
+- **Whoever comes along stands on the page with ticks. Nobody is there: do not start. A thing that is missing stops the start, it does not go into small print.**
+  Because: A toon went to a boss alone: his group was not found, and that stood only in small grey words.
+- **Every script that runs renews its sign of life each second. No sign for 25 seconds: say that it stopped without a word, and offer to go on.**
+  Because: The game crashed, and the page said “your turn” for twenty minutes, because the last note of the dead script still lay there.
+- **Whatever costs money in a loop has a limit. After five times it stops and asks.**
+  Because: A toon whose skill is too low would have bought and combined again and again.
+- **It hands over instead: say in plain words what he has to do, go on by itself when it can see that it is done, and offer “I did it” and “Skip”. The first time each step is done one at a time.**
+  Because: An automatic job that meets something it cannot do used to stop with an error.
+- **Zero results are an answer only after a real wait. Test it with something that surely is for sale.**
+  Because: The Bazaar search gave up after two seconds and reported “no sellers”.
+- **Whatever starts by itself writes down that it was tried, and tries once.**
+  Because: A program that starts itself again when it sees a newer version would do that for ever, if the new version did not come in whole.
+
+## Two computers
+
+- **While waiting look whether the other one still lives. In every case hand over what there is, and say what is missing.**
+  Because: One computer waited five minutes for an answer from a game that had crashed, and then had nothing.
+- **Every order has a number, is confirmed, and is sent again. What is lost is said on the screen.**
+  Because: Orders to the other computer got lost and nobody noticed.
+- **Whatever is known here and needed there goes every way there is. Show how old it is.**
+  Because: Orders went two ways, the news about the toons only one. That one was dead: the screen showed the state of five hours ago.
+- **Test a message from both sides, with the real names, not only the side that sends.**
+  Because: The dump of both computers never worked: the one who was asked checked the name the wrong way round.
+- **Long work is done in small steps, so the sign of life goes on. Silence has more than one reason: say “gives no sign”, wait longer, and take in what comes late.**
+  Because: The other computer was given up as crashed after 40 seconds without a sign. It was only busy: building its half held everything up.
+- **Never compare a time of one with a time of the other. Count, or stamp it anew when it arrives.**
+  Because: Two computers have two clocks.
+- **One file with a fixed name for each computer, opened by its name. Not a folder synced by OneDrive: that is slow and makes copies.**
+  Because: Windows remembers the list of a network folder for about ten seconds, so new files were seen late.
+- **Only the one with the wheel writes settings and lists.**
+  Because: Two EQmanagers on one computer wrote over each other’s settings.
+- **Look at what really arrived in the last seconds, never at what should be connected.**
+  Because: E3 and MacroQuest’s own network were taken to be connected. They were not, or not any more after a restart.
+
+## Gear, bags and hand-ins
+
+- **Judge the whole piece: health, mana, AC, focus, the augments in the old one, and what the class needs.**
+  Because: A hat was refused for 2 AC although it had 130 health, 210 mana and a focus more.
+- **Before a task is proposed: does he have the result already, worn, in the bags or in the bank?**
+  Because: A piece was planned that the toon had made already.
+- **What must be kept lies in a bag of its own and is on the protected list, before any hand-in.**
+  Because: An NPC took keepsakes and turn-ins of other zones along with his own.
+- **Categories, then groups inside (armor type, tradeskill, type of augment), then by name. Boss pieces stand with their trash pieces.**
+  Because: “Organized” meant only the category; the player expected order inside it too.
+- **Do not sell or destroy an old piece until its augments are out.**
+  Because: Augments can stay behind in the old piece.
+
+## Reading a dump
+
+- **Before a line is added to an ini: read the notes about it, and compare mana, length and side effects with what it replaces. Counting others is the start, not the end.**
+  Because: Numbers of other players said: put this line into the ini. The notes said why it had been taken out. And a spell that 16 of 16 others use costs more than twice the mana, for the only healer of the team.
+- **Before you say that somebody has a thing or does not have it: go through bags, bank and worn, item by item. Never judge from the first hit of a search.**
+  Because: The Globe of Discordant Energy was searched for. The first hit was the name of a lockout, so he was told that nobody owns one. All seven had one in their bags: the third hit.
+- **Name the toon by the DUMP heading above the line. The section TASK CHECK of the dump says who really has each piece.**
+  Because: An item was read from the bags of the wrong toon, and the plan was built on it.
+- **Read every note = line of the task list first. A strange way of writing is a hint at a fault.**
+  Because: Three notes of the player were overlooked: he had typed dashes because the spacebar did not work.
+- **A name is only a hint. Look at a real value before building on it.**
+  Because: A field called data_group looked like the members of a group. It was the damage of each toon.
+- **When a list says “nobody has it” and that is surprising, look at the real gear before believing it.**
+  Because: The page said that the main team has no epics. They have the later stages (2.5 and 2.75), under other names.
+- **Look at the result itself: the bags, the worn gear, the faction. A log only says what was tried.**
+  Because: “It worked” was said from a log that said done.
+- **Check a success as hard as a failure: the first line, the sizes, what is missing. Then say plainly what worked and what did not.**
+  Because: “Everything worked” was the impression, but the first line of the file said that one computer was missing in it.
+- **Say what the dump does not hold, before drawing a conclusion from it.**
+  Because: The banks of the second team were not in the dump, and it was not noticed at first.
+- **Read the first line of each dump: when, by whom, which version.**
+  Because: Two dumps of one evening can come from different versions and times.
+
+## Working with the player
+
+- **Before he is asked to look something up: can EQmanager check it with what it has already fetched? Then it does so by itself, and puts right what is sure.**
+  Because: He offered to copy many pages, to confirm what was written from guides. The names were on his computer already, in the public database.
+- **Follow the whole chain from the finger to the toon: was it pressed, sent, received, read, done? The first link without a trace is the place. One cause found does not mean it is the only one.**
+  Because: They stood still after a button. One cause was found and fixed, and called THE cause. The log did not even have the press in it: the button had never reached the other computer.
+- **A fact goes into lib/facts.lua with a status and a source, in the same delivery in which it was learned. A wrong one is corrected there. His standing rules stand in his notes as well, not only in the memory of an AI.**
+  Because: Facts were spread over a dozen files and the memory of one AI. Another AI had to find everything out again, and could not see what was sure.
+- **Before a command of a plugin is used: is the plugin loaded, on every toon who runs it? If not: another way, or say it. Use what has worked in his game first (A.cross, zone lines.txt), and let him teach a way by walking it.**
+  Because: GO ANYWAY sent /travelto to everybody. That belongs to MQ2EasyFind, which is switched off on both of his computers: the game said nothing and all stood there. The dump had it (MQ2EasyFind=0), and the armor trips had crossed a zone line without it.
+- **HIS RULE: with every version the front page on GitHub (publish/README.md) and README.md in this folder are brought up to date, directions included. After the code: write the manual (lib/manual.lua) and lib/tabhelp.lua, "What changed" in README.md, then texlua tests/make_instructions.lua and texlua tests/make_readme.lua. test_readme_379.lua fails otherwise, and publish.ps1 refuses. A new kind of feature also gets a line under "What it does" on the front page.**
+  Because: EQmanager got epics, food and souls, and neither the page on GitHub nor the pages list in the README said a word about them.
+- **A command that ANOTHER toon will run is written from HIS computer (core.toonText with the third value). A call that cannot be delivered is never silent. Before anybody leaves, everybody has to have answered.**
+  Because: An epic was started from the desktop for a toon on the laptop. The calls to his group were written as seen from the desktop, went nowhere, and nothing said so: he stood alone for minutes.
+- **When something stops: first come as near as it is safe, then say why, and give three ways on: do it anyway, I am here, stop.**
+  Because: The epic runner stopped in front of a dangerous zone and left him where he was, far away, with nothing to press.
+- **Before a rule is built on two items: look up whether both can be worn, and what each does alone. Then say how it was understood.**
+  Because: He said that toons with a Sated Soul and a Tranquil Soul need no food. Read as "both at once" the rule would never have been true: only one can be worn, and each of them does it.
+- **The steps stay visible, always. Each is explained so that a person can do it: what, where, how by hand, when it is done, what comes next. He can go on from any step.**
+  Because: While the automation ran, the list of steps was gone. When it hung he could not take over, because he did not know what to do.
+- **One dump is enough: “BOTH computers in one”. If something is missing, add it to the dump and say exactly what to press.**
+  Because: He uploaded about a hundred files one by one that were all inside the dump.
+- **Few steps, one after the other. Say on which computer, where to click, and what he sees when it worked.**
+  Because: He did not know where files were, what to double-click, or whether it had worked.
+- **First see whether a program can do it: download, extract, double-click. Publishing to GitHub was done that way and worked at the first try. Steps by hand only when there is no other way, and then few.**
+  Because: A job on a website was explained in fifteen clicks. For him that was hard and confusing.
+- **A new feature is not finished before its steps stand in lib/manual.lua and its page has a line in lib/tabhelp.lua. tests/test_manual_359.lua checks it.**
+  Because: Twenty pages had no instructions at all, every new one among them. He asked where they are.
+- **The steps stand on the page where they are needed.**
+  Because: How something is used stood in the chat, not in the program.
+- **Do not replace his task list when he may have used it. Give it apart: “only if you skipped...”.**
+  Because: A new task list would have wiped out what was done since.
+- **Say at once what was wrong and what is right instead.**
+  Because: Wrong statements were built on for a while.
+
+## Before a new version is handed over
+
+- **The installer carries the fingerprint of the ini the changes were made from. Is his another one: it stays, and he is told.**
+  Because: An ini that comes with an update could overwrite what he has changed himself since the last dump.
+- **A test that finds nothing to do has not tested anything. Empty input is counted and named.**
+  Because: Two of the epic lists were nearly empty: the steps had no kind. The test ran over them and said that all is well, and he was told that they are there.
+- **Logs are written line by line.**
+  Because: The log was written at the end. The crash took it along.
+- **Say “tested, not yet run in the game”. After each evening make the made-up game behave as the logs show.**
+  Because: Everything passed in the made-up game and then failed in the real one.
+- **Compare with the last package before going on. When in doubt start again from it.**
+  Because: A message of the player broke off a step in the middle: some files were changed, some not.
+- **Whatever can fail writes down what it did and what came back, into the folder Session: that is in every dump.**
+  Because: A fault could not be explained because its log was not in the dump.
+- **After a release look at the page as a stranger does. The readme there is short and sends people to Releases; the long list of changes stays inside the program folder.**
+  Because: The front page of the public version told people to copy the folder that lies there. That folder had not changed for months, only the releases had.
+- **Every version comes with an installer to double-click: it finds MacroQuest, saves the old version, copies, checks, and never touches his task list.**
+  Because: The player had to stop, delete and copy folders on two computers for every new version, and choose which task list to take.
+- **PowerShell and Windows do not tell capital letters apart. Look through all names before it goes out.**
+  Because: In a PowerShell program $Mq and $mq are the same name: one would have wiped the other.
+- **Names belong into personal.lua. tests/static_checks.py looks for them.**
+  Because: Names of toons were in files of the public version.
+- **Use goto in .bat files. Say that it could not be tried on Windows.**
+  Because: A Windows .bat with ( ) blocks breaks when its folder has a bracket in the name, like “file (1)”.

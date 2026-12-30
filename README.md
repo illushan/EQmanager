@@ -19,22 +19,20 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.81** (2026-12-30)
+Newest version: **3.83** (2026-12-30)
 
-**3.81, what we know, as a database**
+**3.83, are you still there?**
 
-- Help > What we know: the facts about Project Lazarus and its tools, each with how sure it is and where it comes from. Add your own. All of it is in every dump, right behind the rules.
-- `AGENTS.md` and `CLAUDE.md` tell any AI that works on EQmanager where the rules, the facts and the directions are.
-- Buttons for an epic that runs on the other computer (Go anyway, I did it, Stop) go over at once.
-- The dump of both computers: the one before is kept in Dump archives.
+- Epics: after 20 minutes without a sign of you he asks. No answer in five minutes: everybody goes to the Plane of Knowledge, and he stops.
+- Warnings about the rules of the server stand at the buttons: epics, the armor trip, Port everyone, Come to me.
 
 Before that:
 
+- **3.82:** everything we know, for your AI
+- **3.81:** what we know, as a database
 - **3.80:** walking from zone to zone without MQ2EasyFind
 - **3.79:** the front page and the directions are always up to date
 - **3.78:** the group comes along, from whichever computer you start it
-- **3.77:** one Ossuary of Blighted Fates for each toon who needs it
-- **3.76:** TurboLoot keeps the parts of the soul augments
 <!-- end of NEW -->
 
 ## Install
@@ -437,6 +435,7 @@ The toon goes, talks, hands in and comes back by himself, his group comes along 
 *It worked when:* The window says WORKING and the step, with everything about it. Finished steps turn grey.
 
 If not:
+- ARE YOU STILL THERE: after 20 minutes without a sign of you he asks. Press **I AM HERE**. Without an answer in five minutes he brings everybody to the Plane of Knowledge and stops. Moving the mouse over the game counts as a sign.
 - DANGER: everybody stands as near as it is safe. Press **GO ANYWAY**: he looks for the way and all walk in. Or just walk there yourself: the others follow you, and EQmanager remembers the way for the next time.
 - A toon does not come: the text says who, and what he is doing. Nobody leaves before all have started.
 - YOUR TURN: do what stands under "By hand", then press **I did it, go on**. Often it sees by itself that he has the item.
@@ -716,6 +715,20 @@ Compares your settings with the Optimization guide.
 
 If not:
 - You want it back: **Revert this change**.
+
+#### Give your AI the big database
+NPCs, drops, quests and zone lines, with everything we know, in one zip. For an AI that can open files.
+
+1. Only once: fetch the database, see "Look up an NPC, or what raises a faction".
+2. Open **Help > One dump for the AI**.
+3. Press **Database for my AI** and wait until it says Ready.
+4. Give the zip to your AI, together with your dump.
+
+*It worked when:* It says where the zip is and how big it is. Nothing of your toons is in it.
+
+If not:
+- "The public database is not on this computer yet": open **Home > NPCs and factions** and press **Get the world data**.
+- Your AI can only open web pages: give it the folder "ai" on the GitHub page of EQmanager.
 
 #### Look up what we know, and add to it
 A small database of facts about Project Lazarus and its tools, each with how sure it is. The AI reads it in every dump.
@@ -1247,7 +1260,23 @@ EQmanager is made so that any AI can help you with it, without starting from zer
 - **What we know** is a small database of facts about Project Lazarus and its tools. Each fact says how sure it is, from "seen in the game" to "only guessed".
 - **Your own notes and facts** are added to it in the game (**Help > What we learned** and **Help > What we know**).
 
-**How:** press **One dump for the AI**, and give that one file to your AI. The rules and the facts are at the top. If your AI works on the code itself, `AGENTS.md` and `CLAUDE.md` in the EQmanager folder tell it where to begin.
+**Three ways to give it to your AI:**
+
+1. **Your setup:** in EQmanager, press **One dump for the AI** and give it that one file. The rules and the facts are at the top.
+2. **Everything we know:** give it this link, if it can open web pages: `https://github.com/illushan/EQmanager/tree/HEAD/ai`. The [facts](ai/FACTS.md), [rules and mistakes](ai/LESSONS.md), [epics step by step](ai/EPICS.md) and [boss plans](ai/BOSSES.md) are there.
+3. **The big database:** NPCs, drops, quests and zone lines. Fetch it once in EQmanager (**Home > NPCs and factions**), then press **Database for my AI** on the page **One dump for the AI**. You get one zip for an AI that can open files. It is your own copy and is sent nowhere.
+
+If your AI works on the code itself, `AGENTS.md` and `CLAUDE.md` in the EQmanager folder tell it where to begin.
+
+## Play by the rules of your server
+
+EQmanager does a lot by itself, so know the rules where you play. On Project Lazarus ([server rules](https://www.lazaruseq.com/pages/server-rules)):
+
+- **No AFK killing.** Stay at the computer and watch while your toons fight, also when an epic goes "on by itself". After 20 minutes without a sign of you it asks, and without an answer it brings everybody to safety and stops.
+- **Six toons at most** may be out questing or fighting. The others stay in a zone without fights.
+- **No warping, no speed hacks, no ghost killing.** EQmanager has none of that: your toons walk, or use the server's own port NPCs.
+
+Where a button could break one of these, EQmanager says so before it does it. It can't see everything: you are responsible for your toons.
 
 ## Your privacy
 

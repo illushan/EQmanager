@@ -160,6 +160,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: He did an epic step by hand, had the piece, and EQmanager still stood at the old step. What he had done was nowhere written down.
 - **Read what the NPC says, not only what lies on the cursor. A refusal is no success.**
   Because: An NPC gave an item back and the list expected it back, so it counted as done. But he had said "I have no need for this".
+- **A run is a list in lib/runlist.lua, on the engine of the epics. Read "Session/<driver> run log.txt" in every dump: compare what he did by hand with what the runner did (where he stopped to fight, how many, how low, how long), and change the list or lib/runhands.lua. What is only believed stands in "sure" of the run.**
+  Because: He wants the things that he does again and again done by EQmanager, and made better from dump to dump.
 - **Follow the whole chain from the finger to the toon: was it pressed, sent, received, read, done? The first link without a trace is the place. One cause found does not mean it is the only one.**
   Because: They stood still after a button. One cause was found and fixed, and called THE cause. The log did not even have the press in it: the button had never reached the other computer.
 - **A fact goes into lib/facts.lua with a status and a source, in the same delivery in which it was learned. A wrong one is corrected there. His standing rules stand in his notes as well, not only in the memory of an AI.**

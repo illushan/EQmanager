@@ -52,9 +52,15 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 - `server` The Master Lazarus Charm ports the whole group to the Plane of Knowledge at once. It can be traded. *(lazaruseq.com/pages/quests, 2025-10-18)*
 - `data` Planar and Taelosian Symbols: Radiant Transmutation Essence, Shattered Ornate Insignia and Temporal Solvent (Planar) or Muramite Solvent (Taelosian) in the Chamber of Celestial Creation, five at a time. *(a player's symbols.lua, recipes 127890 and 127891, 2026-12-30)*
 - `game` Anguish armor is turned in at: Trelak in Wall of Slaughter (plate), Tibor in Dranik's Scar (chain), Lenarsk in The Bloodfields (leather), Nerask in Nobles' Causeway (cloth). *(turn-ins done in the game for leather and cloth; plate and chain from guides, 2026-12-29)*
+- `server` Nightveil Scrip (NVS): Wimbie Litto gives 10 for each relic, one at a time. A Scarlet Dream Essence from trash is worth 1 at the dream harvesters. *(lazaruseq.com/pages/citadel-of-the-worldslayernightveil, 2026-12-30)*
+- `server` Nightveil, spire 1 is Kaesora: Xalgoz, Frenzied Strathbone, Gorged Ravener. Spire 2 is the Kaesora Library: Cryptic Soothsayer, Hateful Revenant, Master Librarian. The spires are opened by Kaedric Morryn (from 600 NVS), lockout two hours. *(lazaruseq.com/pages/citadel-of-the-worldslayernightveil, 2026-12-30)*
 
 ## Travel and zones
 
+- `game` The Citadel of the Worldslayer (Nightveil) is the zone discordtower. The Nightveil Dream Catcher, or its AA "Port - Nightveil Dream Catcher", takes there everybody of the group who stands near. It takes 20 seconds. *(scan, logs of 24 and 26 December, 2026-12-30)*
+- `game` The Kaesora Library is the zone oldkaesoraa. *(logs, 2026-12-30)*
+- `game` Say "return" to Klonopin or Valium: they bring a toon into his active expedition. *(what Valium whispers, a player's hotkey, 2026-12-30)*
+- `game` /throne uses Marr's Calling: to the Temple of Marr. /dzquit leaves the expedition. *(hotkeys, 2026-12-30)*
 - `game` Port NPC: say the short name of the zone to Valium in the Plane of Knowledge. He has 107 zones. Klonopin in the Temple of Marr brings you to the Plane of Knowledge. *(logs, 2026-12-30)*
 - `player` Valium does not port to The Bloodfields or Nobles' Causeway. *(player, 2026-12-29)*
 - `game` One zone can have two short names: oot and oceanoftears, nro and northro, sro and southro, steamfont and steamfontmts, commons and commonlands. Compare them as one. *(Valium's list against laznewb, 2026-12-30)*

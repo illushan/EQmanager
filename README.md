@@ -19,23 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.85** (2026-12-30)
+Newest version: **3.86** (2026-12-30)
 
-**3.85, you did a step by hand, and EQmanager learns from it**
+**3.86, runs: the Kaesora Library by itself**
 
-- He has a piece that you got by hand: EQmanager notices it by itself, writes it into the log, and goes on with the right step. In every epic.
-- What you do by hand is written down (where you went, what you killed, what you got) and is in the dump. Who had the piece is remembered, and the runner goes for him first the next time.
-- Elegant Shank: Shoqui the Forgotten is known now. The toon goes to his room, clears it again and again, and takes him as soon as he comes.
-- An NPC says "I have no need for this": that no longer counts as done. The toon tells him everything once more and tries again, then he asks you.
-- A port is no longer remembered as a way on foot.
+- Home > Runs: the Nightveil run of the second spire. Leave the old expedition, open the new one at Kaedric Morryn, meet in the Temple of Marr, go in, and kill the three named with the group.
+- On the way up to six mobs are taken along. With more, or when somebody gets low, the driver stops and the group fights, loots and rests.
+- How a run goes is written down, by hand or by EQmanager, and is in the dump, so that it gets better from run to run.
 
 Before that:
 
+- **3.85:** you did a step by hand, and EQmanager learns from it
 - **3.84:** every toon loots his own epic pieces
 - **3.83:** are you still there?
 - **3.82:** everything we know, for your AI
 - **3.81:** what we know, as a database
-- **3.80:** walking from zone to zone without MQ2EasyFind
 <!-- end of NEW -->
 
 ## Install
@@ -70,6 +68,9 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Every toon loots his own epic pieces:** with TurboLoot, a piece stays in the corpse for the toon who needs it, and is never sold while he still needs it.
 - **It learns from you:** do a step by hand, and it notices what you got, goes on with the right step, and remembers how you did it.
 - **It asks when it matters:** before a dangerous zone, a boss or a big payment. Then you say go, or do that step yourself.
+
+**Runs**
+- **The Nightveil run through the Kaesora Library:** EQmanager opens it, brings everybody in, and fights its way to the three named while you look on. Brand new: do it step by step first.
 
 **Gear, bags and items**
 - **Where is it:** find any item on any toon, bags and bank, even when the toon is logged off. Pick it up, or give it to another toon.
@@ -106,6 +107,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Home**: Everything EQmanager found, at a glance: your folders, your toons and what each one has.
 - **NPCs and factions**: Where an NPC stands, whose side he is on, and what you have to kill for a faction.
 - **Next session**: The task list, the armor trip, and sorting the bags.
+- **Runs**: Runs that you do again and again: EQmanager does them while you look on.
 - **Search**: Search through everything EQmanager knows at once.
 - **Setup Check**: Is the game set up the way the Optimization guide says?
 - **Start here**: A checklist for getting going - it ticks itself as you go.
@@ -450,6 +452,22 @@ If not:
 - IT STOPPED WITHOUT A WORD: the game crashed. Log him on, and press **Go on by itself**.
 - WAITING for a mob that is not up: leave it, or press **Do not wait**.
 - It did something wrong: make a dump. What the NPC said and what was tried is in it, also after a crash.
+
+#### Let EQmanager do a run: the Kaesora Library
+The Nightveil run of the second spire: open it, bring everybody in, and kill the three named.
+
+1. Play the toon who drives. He has the AA "Port - Nightveil Dream Catcher", and TurboLoot is set up as always.
+2. Open **Home > Runs** and tick who goes along: five toons.
+3. Press **Begin with step 1**. It does one step and stops. Look whether it was right.
+4. Press **Do ONE step** for each next step.
+5. It works from beginning to end: next time press **The whole run by itself**, and stay at the computer.
+
+*It worked when:* It says WORKING and what it does. Up to six mobs are taken along on the way, with more he stops and the group fights.
+
+If not:
+- YOUR TURN: do the step by hand. It goes on by itself when it sees that it is done, or press **I did it, go on**.
+- You know a better way: press **STOP** and do it your way. Everything is written down. Make a dump afterwards and give it to the AI.
+- Kaedric Morryn does not open it: is the lockout of two hours over? What he said is in the dump.
 
 ### Items, bags and faction
 
@@ -1138,6 +1156,14 @@ Tell the author about a fault, or keep it for your own AI.
 - Write what happened.
 - Look over the report: names and folders are taken out.
 - Send it, or keep it for yourself.
+
+#### Runs
+Runs that you do again and again: EQmanager does them while you look on.
+
+- Tick who goes along.
+- Press "Begin with step 1", and do the first run step by step.
+- It works: press "The whole run by itself".
+- Something goes wrong: do that step by hand, and make a dump. What you did is written down for the AI.
 
 #### Search
 Search through everything EQmanager knows at once.

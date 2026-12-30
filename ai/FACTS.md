@@ -119,6 +119,8 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 
 ## Where to look things up
 
+- `data` The epics against the public data (30 Dec 2026): of 2,333 steps with an NPC 1,788 name one who is really there; 449 names are not in the data (many appear only during a quest), 96 stand in another zone there. For 104 of 134 farm steps it is known who drops the piece. *(tests/audit_epics.lua, 2026-12-30)*
+- `guide` The third spire of the Nightveil is not described anywhere we looked. The first one is Kaesora. *(server page, search, 2026-12-30)*
 - `game` In the public zone lines 0|0|0 means that the place is not known, 999999 that this number does not matter. The numbers of the old zones fit the game (commons, freportw: walked and compared). *(zoneline.txt against walked lines, 2026-12-30)*
 - `server` lazaruseq.com/alla has the server's own items, NPCs and recipes. Items: /alla/items/<number>, recipes: /alla/recipes/<number>. The site does not allow programs: a person opens it, a search engine shows parts. *(the site, 2026-12-30)*
 - `data` The public EQEmulator database (github.com/peqarchive/peqdatabase) has NPCs, drops, zone lines, doors, quests. EQmanager fetches it once (Home > NPCs and factions). What this server changed is not in it. *(win/world.ps1, 2026-12-30)*

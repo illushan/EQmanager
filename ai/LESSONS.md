@@ -26,6 +26,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: For many old zones the public data says that two zones are neighbours, but not where: the number is 999999. The place where one lands was in the same table all the time and had been left out.
 - **Compare names without capitals. A line without a place is the last choice: first what was walked, then what has both numbers, never a ship.**
   Because: The planner took ways whose place nobody knows (0|0|0 in the data), and missed the stones of the Plane of Knowledge because they are written PoKnowledge.
+- **A lesson is only learned when the whole program was searched for the same mistake. After each new lesson: grep for it everywhere, epics, runs, armor trips and the scripts of the toons, and put the cure into ONE file that all of them use (A.stand, lib/comeback.lua, lib/lootpause.lua).**
+  Because: The safe way of fighting and the coming back after a death had been built for the library run only. The epics and the armor trips went on with the old mistakes: running after mobs, and "not there any more" = dead.
+- **Before a list is run: ask the data who really drops it, and go for him first (W.drops, I.best). tests/audit_epics.lua checks all lists against the data.**
+  Because: At 104 of 134 farm steps the toons killed whatever was nearest, although the public data says who has the piece, sometimes one kind five times as often as the others.
 - **Do not build a program that reads those pages by itself. What is free to download: the database of EQEmulator (github.com/peqarchive/peqdatabase), which the server is built on; it does not have the server’s own changes. For the characters: he opens and copies the page. Fully automatic only when the staff allows it.**
   Because: The website of the server asks programs to stay away from all its pages (characters and the item and NPC lists).
 - **Keep what he has to upload under 30 MB. Leave out what both halves have, and the code of other tools.**
@@ -78,6 +82,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a wipe, a STOP and an update he started the library run again, and it began by quitting the library that was open.
 - **What the player does every time in the same way after a mishap, the program does itself. It asks only when it did not help several times.**
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
+- **Save where it REALLY goes on.**
+  Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
 - **What the leader does with his body (jump, door, lift), the group does after him. Look for it in every new step.**
   Because: Seven epic steps go forward over an edge. Only the one who does the epic would have jumped.
 - **Zones are compared by lib/zonealias.lua, never letter by letter. A new list: run every zone name against those that Valium and laznewb use.**

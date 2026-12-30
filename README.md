@@ -19,22 +19,24 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.90** (2026-12-30)
+Newest version: **3.91** (2026-12-30)
 
-**3.90, the right toon loots his epic piece**
+**3.91, every lesson for every epic**
 
-- A mob that has a piece for the epic: TurboLoot is switched off on the whole group before the fight. Only the toon who needs the piece opens the corpse and takes it, up to three times. Then TurboLoot is as before. This works when you fight by hand, too.
-- New button Do the next PART: the way there, the fight and the looting in one go, until he has the piece or has handed something in.
-- Ways: the planner takes what was walked first, then lines whose place is known. The stones in the Plane of Knowledge are used. North Karana to East Karana is built in.
-- Runs: a lockout is read and shown, with the time when it is over.
+- Fights in all epics and armor trips are like in the library now: the driver stands, the group closes up, nobody runs after a mob, and everybody who is after us counts.
+- A wipe in an epic: all go to the Temple of Marr by themselves, buff, go back to the zone of the step and do the step again. After the third time it is your turn.
+- Farming goes for the mob that really has the piece, and has it most often (from the public data). Before, the nearest one was killed.
+- A name that stands for a whole kind ("goblin", "dragorn"): the one of them who has the piece.
+- A second run: Nightveil, Kaesora (first spire). Not tried by anybody yet: one step at a time.
+- After a crash an epic goes on at the right step, also where the list jumps. Zones that are written in words are found. Armor turn-ins hear at once what an NPC answers.
 
 Before that:
 
+- **3.90:** the right toon loots his epic piece
 - **3.89:** the library run goes on where it was
 - **3.88:** more ways from zone to zone
 - **3.87:** runs and epics are safer
 - **3.86:** runs: the Kaesora Library by itself
-- **3.85:** you did a step by hand, and EQmanager learns from it
 <!-- end of NEW -->
 
 ## Install
@@ -67,12 +69,13 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Every class, from Pre-1.5 to 2.75:** the steps one by one, with what each needs. For most classes the 1.0 as well.
 - **It does the steps for you:** goes there with your group, talks, hands in, buys, combines and fights. One step at a time, or on by itself.
 - **Every toon loots his own epic pieces:** with TurboLoot, a piece stays in the corpse for the toon who needs it, and is never sold while he still needs it.
+- **It hunts the right mob:** it knows who drops a piece and how often, and goes for the best one.
 - **No wrong looter:** TurboLoot stops on the whole group while you fight a mob that has your piece. Only the toon who needs it opens the corpse.
 - **It learns from you:** do a step by hand, and it notices what you got, goes on with the right step, and remembers how you did it.
 - **It asks when it matters:** before a dangerous zone, a boss or a big payment. Then you say go, or do that step yourself.
 
 **Runs**
-- **The Nightveil run through the Kaesora Library:** EQmanager opens it, brings everybody in, and fights its way to the three named while you look on. Brand new: do it step by step first.
+- **The Nightveil spires:** the Kaesora Library and Kaesora. EQmanager opens it, brings everybody in, and fights its way to the three named while you look on. Everybody died? They buff, go back in and go on. Brand new: do it step by step first.
 
 **Gear, bags and items**
 - **Where is it:** find any item on any toon, bags and bank, even when the toon is logged off. Pick it up, or give it to another toon.
@@ -445,6 +448,7 @@ The toon goes, talks, hands in and comes back by himself, his group comes along 
 *It worked when:* The window says WORKING and the step, with everything about it. Finished steps turn grey.
 
 If not:
+- THEY DIED: you need not press anything. All go to the Temple of Marr, buff, go back and do the same step again. After the third time it is your turn.
 - THE PIECE: before a mob that has one dies, TurboLoot is off on all toons, and only this toon loots. You need not do anything, also when you fight by hand. It is on again when he has it.
 - HE DOES NOT FIND THE WAY into the next zone: just walk there. The others follow you, and it is remembered for ever. On top of the page there may be a yellow line **Fetch the new travel data**: press it once, then he knows many more.
 - THE GROUP GOT SEPARATED: press **BRING US TOGETHER**. Everybody meets again in the nearest zone that has a port, and he goes on from there. In a run: Temple of Marr, and in again.
@@ -458,8 +462,8 @@ If not:
 - WAITING for a mob that is not up: leave it, or press **Do not wait**.
 - It did something wrong: make a dump. What the NPC said and what was tried is in it, also after a crash.
 
-#### Let EQmanager do a run: the Kaesora Library
-The Nightveil run of the second spire: open it, bring everybody in, and kill the three named.
+#### Let EQmanager do a run: the Nightveil spires
+The Kaesora Library (second spire) and Kaesora (first spire): open it, bring everybody in, and kill the three named. The first spire is new and not tried yet.
 
 1. Play the toon who drives. He has the AA "Port - Nightveil Dream Catcher", and TurboLoot is set up as always.
 2. Open **Home > Runs** and tick who goes along: five toons.
@@ -470,7 +474,7 @@ The Nightveil run of the second spire: open it, bring everybody in, and kill the
 *It worked when:* On top it says OPEN, who is dead and who is still to do. Up to six mobs are taken along on the way, with more he stops and the group fights.
 
 If not:
-- YOU PRESSED STOP, or there was an update: press **GO ON with this library**. Nobody quits it, and the dead named are skipped.
+- YOU PRESSED STOP, or there was an update: press **GO ON with this one**. Nobody quits it, and the dead named are skipped.
 - EVERYBODY DIED: you need not press anything. All go to the Temple of Marr, buff, go in again and go on. After each death fewer mobs are taken along. After the fourth one he asks you.
 - You really want a new one: press **Leave it and open a NEW one**. That only works when the two hours are over.
 - You know a better way: press **STOP** and do it your way. A named that you kill yourself counts, too. Make a dump afterwards and give it to the AI.

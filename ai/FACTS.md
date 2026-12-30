@@ -33,7 +33,10 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 - `server` A Globe of Discordant Energy can also be made with a recipe. Its parts: not known. *(item page 47100, 2026-12-30)*
 - `game` laznewb (epic_tracker.db) has exact steps for 11 classes. Its Cleric 1.0 and Shaman Pre-1.5 are nearly empty. *(counted in the file, 2026-12-30)*
 - `game` Warrior Pre-1.5: Korbuk gives Korbuk's Weapon Plans back. Keep them, the list wants them again at step 70. *(epic log, laznewb, 2026-12-30)*
-- `data` Warrior Pre-1.5: The Elegant Shank is farmed in Hate's Fury, down a hole near the entrance (z -603). *(laznewb steps 17 to 22, 2026-12-30)*
+- `game` Warrior Pre-1.5: the Elegant Shank drops from Shoqui the Forgotten in Hate's Fury. He is rare and comes in the room of Ralo the Black (about X 1196, Y 933, Z -602). The other mobs of that room can be his placeholder. *(done by a player by hand on 30 Dec 2026: the last kill before he had it; Allakhazam, EQProgression, 2026-12-30)*
+- `data` The mobs of that room come back after 15 to 30 minutes, and Shoqui has the shank in about one of six kills. *(public EQEmulator data and Allakhazam; other numbers are possible here, 2026-12-30)*
+- `game` Warrior Pre-1.5: Korbuk can answer to his own Weapon Plans with "I have no need for this". In the guides he says "Ahh, da plans!" and gives them back. Why he does not here: not known. *(epic log against Allakhazam, 2026-12-30)*
+- `game` In laznewb whereX is the X of the game and whereY the Y. *(its place for the Elegant Shank is the room of Shoqui, 2026-12-30)*
 - `guide` Druid 1.0: never give the Warmly Glowing Stone to Telin Darkforest. He makes the ranger's sword of it, whatever the class. *(TAKP AllaClone, 2026-12-30)*
 - `guide` Enchanter 1.0: never give Jeb's Seal back to Jeb. *(EverQuest Legends wiki, 2026-12-30)*
 
@@ -57,6 +60,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 - `game` One zone can have two short names: oot and oceanoftears, nro and northro, sro and southro, steamfont and steamfontmts, commons and commonlands. Compare them as one. *(Valium's list against laznewb, 2026-12-30)*
 - `game` From Dranik's Scar on foot into Nobles' Causeway: the zone line is at about -707, 2038. *(zone lines.txt, crossed by a whole team, 2026-12-29)*
 - `data` Hate's Fury has no port. It is reached from the Crypt of Nadox, which Valium has. *(public zone lines, port seen in the log, 2026-12-30)*
+- `game` From the Crypt of Nadox into Hate's Fury: the zone line is at about X 1526, Y -1714. *(crossed by a player, 2026-12-30)*
 - `guide` In the Crypt of Nadox the way to Hate's Fury is in the southwest by the docks, and leads through lava: fire resistance and invisibility help. *(Allakhazam, Almar's Guides, 2026-12-30)*
 - `game` A toon counts as fighting for minutes while something far away still hates him, and does not port. Fighting = COMBAT and something on the extended target within 200. *(logs, 2026-12-29)*
 

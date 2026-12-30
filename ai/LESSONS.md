@@ -47,6 +47,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: The label of a zone line on a map site led nowhere, tried in five directions on five trips.
 - **After every gear change: list what the new pieces do when clicked, see how others use exactly these, and put it in.**
   Because: New armor with clicks was worn, and no ini used them.
+- **A way is only learned where one can walk. From the zones with the port NPCs nobody walks out.**
+  Because: A port from the Plane of Knowledge was remembered as a way on foot, because the toon was moving when it began.
 - **Look each special fight up (guides, quest scripts) and give it a plan of its own: lib/epicfights.lua, with the source. Nothing known: adds first, then back to the boss, and when they never end, the boss alone. What the player sees in the game corrects it.**
   Because: One rule for all bosses was in the program. The guides say very different things: with one the adds vanish when he dies, with another the room has to be cleared first, a third begins with a hand-in.
 - **Consider him before every hand-in. The standing counts the race too: some start 500 lower.**
@@ -154,6 +156,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: He offered to copy many pages, to confirm what was written from guides. The names were on his computer already, in the public database.
 - **A rule for a No Drop thing needs a WHO, not only a WHAT. A rule of his that is changed for a while is written down first and put back afterwards.**
   Because: Over a hundred epic pieces stood on KEEP: the looter took them, whatever class he was, and most of them are No Drop.
+- **HIS RULE: when the player takes over a step, look what he did (Session/<toon> by hand.txt in the dump: where he went, what he killed, what he got), learn from it, and build it in: for this step, and for the same kind of step in every epic. A step is done when its result is there, whoever did it: EQmanager notices that by itself.**
+  Because: He did an epic step by hand, had the piece, and EQmanager still stood at the old step. What he had done was nowhere written down.
+- **Read what the NPC says, not only what lies on the cursor. A refusal is no success.**
+  Because: An NPC gave an item back and the list expected it back, so it counted as done. But he had said "I have no need for this".
 - **Follow the whole chain from the finger to the toon: was it pressed, sent, received, read, done? The first link without a trace is the place. One cause found does not mean it is the only one.**
   Because: They stood still after a button. One cause was found and fixed, and called THE cause. The log did not even have the press in it: the button had never reached the other computer.
 - **A fact goes into lib/facts.lua with a status and a source, in the same delivery in which it was learned. A wrong one is corrected there. His standing rules stand in his notes as well, not only in the memory of an AI.**

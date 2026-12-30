@@ -19,20 +19,23 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.84** (2026-12-30)
+Newest version: **3.85** (2026-12-30)
 
-**3.84, every toon loots his own epic pieces**
+**3.85, you did a step by hand, and EQmanager learns from it**
 
-- Gear & loot > Epic pieces: TurboLoot leaves a piece in the corpse while a toon that is on still needs it, and that toon goes and loots it. Only for the epics that are still ahead of him, and only the steps that are left.
-- A piece he carries for a later step is never sold. When it is used up, the old rule is back. One tick switches it all off.
+- He has a piece that you got by hand: EQmanager notices it by itself, writes it into the log, and goes on with the right step. In every epic.
+- What you do by hand is written down (where you went, what you killed, what you got) and is in the dump. Who had the piece is remembered, and the runner goes for him first the next time.
+- Elegant Shank: Shoqui the Forgotten is known now. The toon goes to his room, clears it again and again, and takes him as soon as he comes.
+- An NPC says "I have no need for this": that no longer counts as done. The toon tells him everything once more and tries again, then he asks you.
+- A port is no longer remembered as a way on foot.
 
 Before that:
 
+- **3.84:** every toon loots his own epic pieces
 - **3.83:** are you still there?
 - **3.82:** everything we know, for your AI
 - **3.81:** what we know, as a database
 - **3.80:** walking from zone to zone without MQ2EasyFind
-- **3.79:** the front page and the directions are always up to date
 <!-- end of NEW -->
 
 ## Install
@@ -65,6 +68,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Every class, from Pre-1.5 to 2.75:** the steps one by one, with what each needs. For most classes the 1.0 as well.
 - **It does the steps for you:** goes there with your group, talks, hands in, buys, combines and fights. One step at a time, or on by itself.
 - **Every toon loots his own epic pieces:** with TurboLoot, a piece stays in the corpse for the toon who needs it, and is never sold while he still needs it.
+- **It learns from you:** do a step by hand, and it notices what you got, goes on with the right step, and remembers how you did it.
 - **It asks when it matters:** before a dangerous zone, a boss or a big payment. Then you say go, or do that step yourself.
 
 **Gear, bags and items**
@@ -437,6 +441,7 @@ The toon goes, talks, hands in and comes back by himself, his group comes along 
 *It worked when:* The window says WORKING and the step, with everything about it. Finished steps turn grey.
 
 If not:
+- You did a step by hand and have the piece: you need not press anything. After a few seconds it says FOUND BY ITSELF and stands at the right step. Press **Go on by itself** or **Do ONE step**.
 - ARE YOU STILL THERE: after 20 minutes without a sign of you he asks. Press **I AM HERE**. Without an answer in five minutes he brings everybody to the Plane of Knowledge and stops. Moving the mouse over the game counts as a sign.
 - DANGER: everybody stands as near as it is safe. Press **GO ANYWAY**: he looks for the way and all walk in. Or just walk there yourself: the others follow you, and EQmanager remembers the way for the next time.
 - A toon does not come: the text says who, and what he is doing. Nobody leaves before all have started.

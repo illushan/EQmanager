@@ -34,6 +34,8 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 | `/eqmanager reset` | bring lost windows back onto the screen |
 | `/lua stop EQmanager` | stop |
 
+**How do I use it?** In the game, open **Help > Instructions**: every feature step by step, with a search. The same text is in `INSTRUCTIONS.md` inside the EQmanager folder.
+
 ## What it does
 
 **Drive everyone from one toon**

@@ -266,6 +266,12 @@ Read this before you build, change or advise anything. Every line is something t
   Because: Things are bought by itself, with a subtotal and one YES.
 - **Before something is called missing: is it part of something better? Names that are not in the list are looked at, not passed over.**
   Because: A toon was called short of an augment that he had: it was inside of a combined one, whose name no list knew.
+- **Before something is called unknown: search the code of all his tools for it.**
+  Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
+- **What is collected is shown, or it is not collected. Look at a page with his eyes: what would he look for there?**
+  Because: The scan had read the click, the focus and the augments of every item for weeks, and the tooltip showed three numbers.
+- **A verdict names its source: a list, his own tick, or what the toon really does.**
+  Because: A page said "not wanted" about augments, and he asked who had decided that.
 - **Follow the whole chain from the finger to the toon: was it pressed, sent, received, read, done? The first link without a trace is the place. One cause found does not mean it is the only one.**
   Because: They stood still after a button. One cause was found and fixed, and called THE cause. The log did not even have the press in it: the button had never reached the other computer.
 - **A fact goes into lib/facts.lua with a status and a source, in the same delivery in which it was learned. A wrong one is corrected there. His standing rules stand in his notes as well, not only in the memory of an AI.**

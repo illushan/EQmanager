@@ -19,24 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.15** (2026-12-31)
+Newest version: **4.17** (2026-12-31)
 
-**4.15, Type 12 augments: who needs what**
+**4.17, items and stats in full**
 
-- Gear & loot > Type 12 augments shows a table of all toons and all 20 augments: has the best one, has the hex, can make it now, or needs an item.
-- Click a toon: what is missing stands on top, with the Anguish item for it, and whether he has that item.
-- The first ticks come from the list of LazBiS for the class. Each can be changed for each toon.
-- The Coalesced augments, two in one, count for both.
-- For each Anguish piece: keep it, or free to crush. EQmanager crushes nothing by itself.
-- The Research Jars are on the same page, below.
+- Gear & loot > Inventory: hold the mouse over an item and see all of it: every number with its augments and alone, the click (how often, how long, what it does), the focus and worn effects in words, and each augment with its own numbers and effects. An empty place for an augment is orange.
+- New tab Stats: the page Stats of the game for each toon, with the caps. What is worn over a cap is orange, with how much is wasted. One toon, or all side by side.
+- Things in the bank and loose augments have the full tooltip, too. Each toon has to be scanned once after this update.
+- Type 12 augments: it says whose list leaves an augment out.
 
 Before that:
 
+- **4.16:** currencies: everybody reports, and they trade
+- **4.15:** Type 12 augments: who needs what
 - **4.14:** symbols from insignias, all by itself
 - **4.13:** Type 12 augments, step 1: Research Jars
 - **4.12:** attuned gear in the turn-in
-- **4.11:** gear for symbols, in the pull-down
-- **4.10:** a burn is not a press
 <!-- end of NEW -->
 
 ## Install
@@ -91,6 +89,8 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Who gets it:** what is left in the corpses, which toon needs it, and one click to send him. Works in raids too.
 - **Gear for symbols:** hands the gear of Tacvi, Txevu and the Plane of Time to Zenma and Klorg, for every toon. Attuned things and click items in use stay. A run through Tacvi does it at the end by itself.
 - **Symbols from insignias:** the other toons bring what is missing, the rest is bought, with a subtotal first, and one toon makes the symbols.
+- **Items and stats in full:** every item with its augments, click and focus, and the stats of each toon with the caps.
+- **Currencies:** what every toon has of each, and they hand them to each other by themselves.
 - **Type 12 augments:** which toon has which, who needs one, and which Anguish item makes it.
 - **Research Jars:** the toons that still need jars for their type 12 augments take turns by themselves, until each has 25.
 - **Go get orbs:** one button, and every toon gets his own stack of Orbs of Shadows from the player Orbs in the Temple of Marr.
@@ -660,6 +660,37 @@ If not:
 - What a toon wears is not in the list. Has he a second one in the bag, it needs your tick, too.
 - "I see no symbol for it": it has stopped after the first piece. Look into his bags and his currency. It is right? Press it again.
 - A run through Tacvi does all this by itself at the end.
+
+#### See everything about an item, and the numbers of a toon
+The tooltip shows an item with its augments, its click, its focus and what they do. The tab Stats shows the page Stats of the game for each toon.
+
+1. Open **Gear & loot > Inventory**. Tick away "Go to the bank first" when you do not need the bank, and press "Scan Send to".
+2. Choose a toon and hold the mouse over an item. The first number is with its augments, the one in brackets is the item alone.
+3. Orange "EMPTY": a place for an augment with nothing in it.
+4. Open the tab "Stats". Orange numbers are worn over the cap: that part does nothing.
+5. Tick "All toons side by side" to compare them.
+
+*It worked when:* The tooltip has the parts Effects and Augments.
+
+If not:
+- It says that numbers come with the next scan: that toon was not scanned since this update. Scan him.
+- The caps of the attributes are missing: he was in a fight during the scan. Scan him again.
+
+#### Currencies: who has how many, and trade them
+Diamond Coins, Radiant Crystals, symbols and all other currencies of the toons, and platinum. They hand them to each other by themselves.
+
+1. Open **Gear & loot > Inventory** and there "Coin & currency". Every toon who is on reports.
+2. Choose what, and how: one toon to another, everybody to one toon, one toon fills up the others, or share evenly.
+3. Choose who and how many. Below you see who gives what to whom.
+4. Press START. Each makes things out of his currency, walks to the other one and trades, and the other one turns them back into currency.
+
+*It worked when:* Each hand-over stands below, with its time. At the end they report again.
+
+If not:
+- They have to be in the same zone.
+- It is in the bags as things now and was not turned back: press "Everybody: things in the bags back into currency".
+- It says that it is not in the list: tick "Show currencies that you don't have" in the Alt. Currency tab of that toon.
+- It says No Drop: this one can not be traded.
 
 #### Type 12 augments: who needs which, and from which Anguish item
 Shows for each toon which type 12 augments he has, which he still needs, and which Anguish item he needs for it.

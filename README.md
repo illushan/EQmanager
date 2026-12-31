@@ -19,22 +19,24 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.17** (2026-12-31)
+Newest version: **4.18** (2026-12-31)
 
-**4.17, items and stats in full**
+**4.18, the hexes, made by themselves**
 
-- Gear & loot > Inventory: hold the mouse over an item and see all of it: every number with its augments and alone, the click (how often, how long, what it does), the focus and worn effects in words, and each augment with its own numbers and effects. An empty place for an augment is orange.
-- New tab Stats: the page Stats of the game for each toon, with the caps. What is worn over a cap is orange, with how much is wasted. One toon, or all side by side.
-- Things in the bank and loose augments have the full tooltip, too. Each toon has to be scanned once after this update.
-- Type 12 augments: it says whose list leaves an augment out.
+- Type 12 augments > MAKE THE HEXES: who can make what now, and what it costs. START: everybody fetches his Anguish items and platinum, the group goes to Cazic Thule, through the rift, fights its way to the Thulian Researcher, and each toon gets his essence, buys the vessel and combines. Research Jars are handed in on the way.
+- What works is remembered for the next trip: the rift, the right words, the way. When the rift does not work by itself, you go through it once and EQmanager looks on. The whole trip is in the AI dump.
+- Which Anguish item makes which augment: the whole list, with three mistakes corrected, and Companion's Mercy (healing of the pet).
+- The symbol maker makes room for the chamber when all ten big bag places are full, and puts the bags back afterwards.
+- Stats: the gear and its augments added up, next to what the toon has now. The game's own page is not opened any more.
+- Fixed: an error about "who needs it" that came again and again when nobody had opened BiS yet.
 
 Before that:
 
+- **4.17:** items and stats in full
 - **4.16:** currencies: everybody reports, and they trade
 - **4.15:** Type 12 augments: who needs what
 - **4.14:** symbols from insignias, all by itself
 - **4.13:** Type 12 augments, step 1: Research Jars
-- **4.12:** attuned gear in the turn-in
 <!-- end of NEW -->
 
 ## Install
@@ -89,6 +91,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Who gets it:** what is left in the corpses, which toon needs it, and one click to send him. Works in raids too.
 - **Gear for symbols:** hands the gear of Tacvi, Txevu and the Plane of Time to Zenma and Klorg, for every toon. Attuned things and click items in use stay. A run through Tacvi does it at the end by itself.
 - **Symbols from insignias:** the other toons bring what is missing, the rest is bought, with a subtotal first, and one toon makes the symbols.
+- **Hideous Hexes:** the group goes to Hardcore Cazic Thule and makes them, each toon his own, and EQmanager gets better at it with each trip.
 - **Items and stats in full:** every item with its augments, click and focus, and the stats of each toon with the caps.
 - **Currencies:** what every toon has of each, and they hand them to each other by themselves.
 - **Type 12 augments:** which toon has which, who needs one, and which Anguish item makes it.
@@ -661,20 +664,35 @@ If not:
 - "I see no symbol for it": it has stopped after the first piece. Look into his bags and his currency. It is right? Press it again.
 - A run through Tacvi does all this by itself at the end.
 
+#### Make the Hideous Hexes in Hardcore Cazic Thule
+The group goes there, each toon gets his essence, buys the vessel and combines. EQmanager writes down how it went and gets better with each trip.
+
+1. Open **Gear & loot > Type 12 augments** and go down to MAKE THE HEXES.
+2. Take away the tick of what you do not want. Each vessel costs 25,000 platinum.
+3. Tick who comes along, and press START.
+4. When it asks you to go through the rift: do it with everybody. It looks on and does it by itself the next time.
+5. Afterwards make an AI dump and upload it.
+
+*It worked when:* It says how many are made, in big letters. The table above shows DSK for them.
+
+If not:
+- It says "did not work": press "I did it" when you have done that step by hand, it goes on from there.
+- He has not enough platinum: Gear & loot > Inventory > Coin & currency hands it over.
+- The researcher sells him nothing: his 25 Research Jars are not done yet.
+
 #### See everything about an item, and the numbers of a toon
-The tooltip shows an item with its augments, its click, its focus and what they do. The tab Stats shows the page Stats of the game for each toon.
+The tooltip shows an item with its augments, its click, its focus and what they do. The tab Stats adds up all he wears, next to what he has with buffs.
 
 1. Open **Gear & loot > Inventory**. Tick away "Go to the bank first" when you do not need the bank, and press "Scan Send to".
 2. Choose a toon and hold the mouse over an item. The first number is with its augments, the one in brackets is the item alone.
 3. Orange "EMPTY": a place for an augment with nothing in it.
-4. Open the tab "Stats". Orange numbers are worn over the cap: that part does nothing.
+4. Open the tab "Stats". "gear" is what he wears and its augments, added up. Orange: more than the cap, that part does nothing.
 5. Tick "All toons side by side" to compare them.
 
 *It worked when:* The tooltip has the parts Effects and Augments.
 
 If not:
 - It says that numbers come with the next scan: that toon was not scanned since this update. Scan him.
-- The caps of the attributes are missing: he was in a fight during the scan. Scan him again.
 
 #### Currencies: who has how many, and trade them
 Diamond Coins, Radiant Crystals, symbols and all other currencies of the toons, and platinum. They hand them to each other by themselves.

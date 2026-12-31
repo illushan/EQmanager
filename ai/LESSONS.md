@@ -268,6 +268,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: A toon was called short of an augment that he had: it was inside of a combined one, whose name no list knew.
 - **Before something is called unknown: search the code of all his tools for it.**
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
+- **What can stop the last step is looked at before the first one costs anything; and it is solved, not only reported.**
+  Because: The symbol maker fetched, collected platinum and bought for 157,500, and only then found that the chamber had no place to be opened.
+- **Before the game is made to do something: can it be worked out from what is there?**
+  Because: The game's own page was opened on every toon for numbers that could be added up from what was scanned already. He saw that at once.
 - **What is collected is shown, or it is not collected. Look at a page with his eyes: what would he look for there?**
   Because: The scan had read the click, the focus and the augments of every item for weeks, and the tooltip showed three numbers.
 - **A verdict names its source: a list, his own tick, or what the toon really does.**

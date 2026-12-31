@@ -270,6 +270,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: A toon was called short of an augment that he had: it was inside of a combined one, whose name no list knew.
 - **Before something is called unknown: search the code of all his tools for it.**
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
+- **One thing to do has one button, with a name that says what it does. Beside it stands whether it is needed now.**
+  Because: There were fourteen scan buttons on eight pages, and one was called Scan "Send to". He did not know what it means, or whether he should press it.
+- **What is needed ONE time is a request (lib/aiask.lua, SCAN FOR THE AI). What is needed all the time is built in, and he never sees it. Both end up in the one AI dump, and nothing for an AI is put anywhere else.**
+  Because: For each question the AI had, a collector was built in for good.
 - **What cannot be undone is looked at twice: before the start, and on the toon himself right before the click. The click comes once and is written down first. A doubt has no tick.**
   Because: The hexes were ticked by themselves because a list names them for the class. The vessel costs 25,000 and cannot be sold back.
 - **Every thing in a list says who has it and in which bag.**

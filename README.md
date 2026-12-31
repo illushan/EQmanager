@@ -19,23 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.21** (2026-12-31)
+Newest version: **4.22** (2026-12-31)
 
-**4.21, Type 12 augments, put in order**
+**4.22, two scans, clearly marked, at the top of every page**
 
-- Five parts: What to do, Who has what, One toon, Crush, Research Jars.
-- Hexes: WORTH IT, YOU DECIDE or NO for each, with everything that was checked: has he it or the DoN one anywhere, has he the vessel, does his gear give as much already, does he cast such spells at all, is there a free place, and what could come out. Only WORTH IT is ticked by itself.
-- The toon looks through gear, bags and bank once more right before he pays, checks the essence and the price, and clicks Buy once. The purchase is written down, so that it can never happen twice.
-- Crush: every piece with who has it, bag or bank place, and why. What his ini still uses is not free. What another toon needs and can be handed over is said.
-- Free upgrades (Hex and Vacant Vessel), free type 12 places, and a Hex that is worn next to the DoN one of the same kind.
+- SCAN MY TOONS: every toon who is on, with a tick for their banks. Beside it stands how far it is, or how old the last scan is. The old scan buttons on eight pages are gone, and the page Home > Scans is now called Fill the database.
+- SCAN FOR THE AI: beside it stands whether the AI asks for something. A request is a short text that comes with an update or is pasted from the chat. It can only look, it can do nothing in the game. The answers go into the AI dump.
+- The AI dump has everything that is collected for an AI: also prices, bosses, places in full and alerts, which stood outside of it. It says itself what is not in it, and where that is.
 
 Before that:
 
+- **4.21:** Type 12 augments, put in order
 - **4.20:** stats without buffs, next to the ones now
 - **4.19:** the caps of the attributes and resists
 - **4.18:** the hexes, made by themselves
 - **4.17:** items and stats in full
-- **4.16:** currencies: everybody reports, and they trade
 <!-- end of NEW -->
 
 ## Install
@@ -90,6 +88,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Who gets it:** what is left in the corpses, which toon needs it, and one click to send him. Works in raids too.
 - **Gear for symbols:** hands the gear of Tacvi, Txevu and the Plane of Time to Zenma and Klorg, for every toon. Attuned things and click items in use stay. A run through Tacvi does it at the end by itself.
 - **Symbols from insignias:** the other toons bring what is missing, the rest is bought, with a subtotal first, and one toon makes the symbols.
+- **Two scans at the top:** one for you, one for your AI. It says when your AI wants to know something from the game.
 - **Hideous Hexes:** the group goes to Hardcore Cazic Thule and makes them, each toon his own, and EQmanager gets better at it with each trip.
 - **Items and stats in full:** every item with its augments, click and focus, and the stats of each toon with the caps.
 - **Currencies:** what every toon has of each, and they hand them to each other by themselves.
@@ -127,11 +126,11 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Control panel**: Drive every toon from the one you play, on this computer and the other one.
 - **Epics**: Who of the team has which epic, and the way to the next one.
 - **Factions**: How NPCs feel about each toon.
+- **Fill the database**: Programs that fill the database of this server: old logs, maps, other tools, and tours of one toon.
 - **Home**: Everything EQmanager found, at a glance: your folders, your toons and what each one has.
 - **NPCs and factions**: Where an NPC stands, whose side he is on, and what you have to kill for a faction.
 - **Next session**: The task list, the armor trip, and sorting the bags.
 - **Runs**: Runs that you do again and again: EQmanager does them while you look on.
-- **Scans**: Programs that fill the database of this server: old logs, maps, other tools, and tours of one toon.
 - **Search**: Search through everything EQmanager knows at once.
 - **Setup Check**: Is the game set up the way the Optimization guide says?
 - **Start here**: A checklist for getting going - it ticks itself as you go.
@@ -679,10 +678,25 @@ If not:
 - He has not enough platinum: Gear & loot > Inventory > Coin & currency hands it over.
 - The researcher sells him nothing: his 25 Research Jars are not done yet.
 
+#### The two scans at the top
+SCAN MY TOONS is for you: it brings the pages of EQmanager up to date. SCAN FOR THE AI is for what the AI wants to know one time.
+
+1. Press **SCAN MY TOONS** when somebody has new gear, or when a page says that it needs a scan. With the tick "their banks, too" each walks to a banker near by.
+2. Look at the words beside **SCAN FOR THE AI**. "the AI asks for nothing": leave it alone.
+3. Orange, "THE AI ASKS FOR SOMETHING": hold the mouse over it to see what for, and press it.
+4. Then press **Make the AI dump now**, and upload the dump.
+5. Did the AI give you a request in the chat? Copy it, and press **Paste a request**.
+
+*It worked when:* It says "DONE" or "answered" beside the button.
+
+If not:
+- A toon did not answer: he has to be on, with E3 running.
+- It says REFUSED: the request wanted to do something, not only look. Tell the AI.
+
 #### See everything about an item, and the numbers of a toon
 The tooltip shows an item with its augments, its click, its focus and what they do. The tab Stats shows the numbers without buffs next to the ones he has now.
 
-1. Open **Gear & loot > Inventory**. Tick away "Go to the bank first" when you do not need the bank, and press "Scan Send to".
+1. Press **SCAN MY TOONS** at the top, and open **Gear & loot > Inventory**.
 2. Choose a toon and hold the mouse over an item. The first number is with its augments, the one in brackets is the item alone.
 3. Orange "EMPTY": a place for an augment with nothing in it.
 4. Open the tab "Stats". BASE is without buffs: what he is born with, gear, augments and AAs. NOW is with everything. Orange: more than the cap, that part does nothing.
@@ -766,7 +780,7 @@ Which zone has the most pieces and upgrades that your toons still miss, and an a
 *It worked when:* A list of zones with numbers. In the zone big letters come on the screen when a named of the list is up, with buttons to target him, to walk to him, and to put it away.
 
 If not:
-- Nothing in the list: **Home > NPCs and factions** Get the world data, and **Home > Scans** Read all of it.
+- Nothing in the list: **Home > NPCs and factions** Get the world data, and **Home > Fill the database** Read all of it.
 - Too many alerts: take the tick from **Also for upgrades**.
 - Too small or in the way: choose **Very big**, and drag it to another place. **Show me how it looks** tries it.
 
@@ -990,10 +1004,10 @@ Compares your settings with the Optimization guide.
 If not:
 - You want it back: **Revert this change**.
 
-#### Fill the database with scans
+#### Fill the database
 Reads your old logs, the maps of the game and the data of TurboMobs, and sends one toon to look around.
 
-1. Open **Home > Scans** and press **Read all of it**. Do it once on each computer.
+1. Open **Home > Fill the database** and press **Read all of it**. Do it once on each computer.
 2. Merchants: press the name of a toon who stands in the Plane of Knowledge, then **Read all merchants here**.
 3. Words of NPCs: bring him into a peaceful city, then **Talk to the NPCs here**.
 4. New zones: **Scout tour through all zones**. He is ported from zone to zone, looks, and goes on.
@@ -1167,7 +1181,7 @@ DPS and Bot watcher: start it, see its files, and its own windows.
 #### Database
 Everything your crew can use - clickies, discs, spells, AAs - and who has each.
 
-- Scan "Send to" makes the toons look through their gear, bags, discs and spells.
+- SCAN MY TOONS (at the top) makes the toons look through their gear, bags, discs and spells.
 - Search for an effect (haste, a buff, a cure) to see who has it.
 - Use fires it on that toon; Use bars puts favourites on a bar.
 
@@ -1245,6 +1259,13 @@ Every fight from every dump file (earlier sessions too), with trends - and each 
 - Break it down: by zone, mob, hour...; Toons: each toon over all fights.
 - Filters at the top: session, today, 7 days, bosses, burns, a mob.
 
+#### Fill the database
+Programs that fill the database of this server: old logs, maps, other tools, and tours of one toon.
+
+- Press Read all of it, once on each computer. It takes a while, go on playing.
+- Tours: press the name of a toon first. Merchants and talking: bring him into a peaceful city.
+- Scout tour: he visits every zone that has a port, alone. Stay at the computer.
+
 #### Folders
 Your folders and files, from inside the game.
 
@@ -1302,7 +1323,7 @@ How to use every part of EQmanager, step by step.
 #### Inventory
 Every toon's gear, bags and bank, laid out like EZInventory - and trading between toons (never No Drop items).
 
-- Scan "Send to" scans every toon; with Go to the bank first, each walks to the nearest banker, opens the bank and walks back (EverQuest shows a bank only after it is opened). Last scans says how old each toon's scan is - hover one for what is missing.
+- SCAN MY TOONS (at the top) scans every toon; with the tick "their banks, too", each walks to the nearest banker, opens the bank and walks back (EverQuest shows a bank only after it is opened). Last scans says how old each toon's scan is - hover one for what is missing.
 - Pick a toon in the dropdown at the top; Search narrows its Bags and Bank to matching items.
 - Equipped: the paper doll. Bags and Bank: Table View (each bag a section, a Trade button per item) or Visual View (the icons).
 - All Characters: search every toon at once; Hide No Drop, where it is (worn, bags, bank) and which toon narrow it.
@@ -1428,13 +1449,6 @@ Runs that you do again and again: EQmanager does them while you look on.
 - You stopped, everybody died, or there was an update: press GO ON. It knows what is open and who is dead.
 - Something goes wrong: do that step by hand, and make a dump. What you did is written down for the AI.
 
-#### Scans
-Programs that fill the database of this server: old logs, maps, other tools, and tours of one toon.
-
-- Press Read all of it, once on each computer. It takes a while, go on playing.
-- Tours: press the name of a toon first. Merchants and talking: bring him into a peaceful city.
-- Scout tour: he visits every zone that has a port, alone. Stay at the computer.
-
 #### Search
 Search through everything EQmanager knows at once.
 
@@ -1501,7 +1515,7 @@ E3 on and off, and the E3 switches your inis check.
 #### Toons
 Everything about each toon from its scan: stats, gear, AAs, spells, focus.
 
-- Pick a toon at the top; Scan this toon refreshes it.
+- Pick a toon; SCAN MY TOONS (at the top) refreshes all of them.
 - Each view (Stats, AAs, Spells, Clickies, Focus effects, Upgrades...) explains its own numbers - hover a name.
 - Stats explained says what every number means for that toon's class.
 

@@ -54,6 +54,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: Everything of Tacvi was to be handed in, by a ready command. The toon who was to carry the second pieces heals the tank with just such a piece out of his bags: it would have been gone.
 - **What the program has made for him carries the number of the maker. A newer maker makes it anew from the recording, keeps his own words, and says so.**
   Because: His saved Tacvi run came from the first builder: kill the quest NPC, four helpers as bosses, four questions. I had said that saved runs get better by themselves, but only single fields were added.
+- **Before an ini is changed: which folder is it from ("e3 Bot Inis" is the one in use), and when was it changed last? Then compare it with the other copy.**
+  Because: The dump holds two inis of the same name: the one in use, and an old one in another folder. The old one was read first and would have been the base of a new ini.
 - **Do not build a program that reads those pages by itself. What is free to download: the database of EQEmulator (github.com/peqarchive/peqdatabase), which the server is built on; it does not have the server’s own changes. For the characters: he opens and copies the page. Fully automatic only when the staff allows it.**
   Because: The website of the server asks programs to stay away from all its pages (characters and the item and NPC lists).
 - **Keep what he has to upload under 30 MB. Leave out what both halves have, and the code of other tools.**
@@ -238,6 +240,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: Stop all left the bot watcher running on his own toon (his photo), and a friend went on getting distance warnings. The button had a list of three names, one toon was forgotten, and what it had stopped was started again after five seconds.
 - **A new automatic thing judges itself: it writes down what it did, compares it with what should have come out (a symbol for each piece), says it in big letters, and the dump puts it before the AI.**
   Because: "Make sure you watch for if it works the next time."
+- **What only one player may know stands in personal.lua (secrets, ownWatch) and in his Ini lessons. The package is searched for its words before anything is published.**
+  Because: "Keep it a secret just for me."
 - **Follow the whole chain from the finger to the toon: was it pressed, sent, received, read, done? The first link without a trace is the place. One cause found does not mean it is the only one.**
   Because: They stood still after a button. One cause was found and fixed, and called THE cause. The log did not even have the press in it: the button had never reached the other computer.
 - **A fact goes into lib/facts.lua with a status and a source, in the same delivery in which it was learned. A wrong one is corrected there. His standing rules stand in his notes as well, not only in the memory of an AI.**

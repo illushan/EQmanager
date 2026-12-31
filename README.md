@@ -19,22 +19,20 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.07** (2026-12-31)
+Newest version: **4.08** (2026-12-31)
 
-**4.07, gear for symbols, on the Turn-ins page**
+**4.08, your own notes stay yours**
 
-- Gear & loot > Turn-ins, right at the top: the gear of Tacvi and Txevu to Zenma, the gear of the Plane of Time to Klorg, for every toon. You see the pieces and take the tick away from what he shall keep. He walks there himself. The lists are from symbolhandin.lua by aquietone and from E3.
-- A run through Tacvi or the Plane of Time does it at the end by itself, and looks whether it worked: pieces looted, pieces handed in, symbols. Big letters say so, and it is in the dump.
-- A run that was built by an older EQmanager is built anew from its recording. Your own words at a boss stay.
-- Click items that are commonly kept are never handed in.
+- personal.lua can hold notes and a small watcher of your own. They are in your dump, marked as private, and never in anything that is published.
+- An ability that stands several times in a burn counts once when the burn calls are judged.
 
 Before that:
 
+- **4.07:** gear for symbols, on the Turn-ins page
 - **4.06:** the gear of Tacvi becomes symbols
 - **4.05:** Stop all turns off everything
 - **4.04:** bosses who make copies of themselves
 - **4.03:** bosses who call helpers and vanish
-- **4.02:** every toon gets his own orbs
 <!-- end of NEW -->
 
 ## Install

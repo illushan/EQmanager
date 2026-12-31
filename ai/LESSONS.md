@@ -270,6 +270,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: A toon was called short of an augment that he had: it was inside of a combined one, whose name no list knew.
 - **Before something is called unknown: search the code of all his tools for it.**
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
+- **What cannot be undone is looked at twice: before the start, and on the toon himself right before the click. The click comes once and is written down first. A doubt has no tick.**
+  Because: The hexes were ticked by themselves because a list names them for the class. The vessel costs 25,000 and cannot be sold back.
+- **Every thing in a list says who has it and in which bag.**
+  Because: The list of what can be crushed did not say who has it.
 - **Before something is called missing: look at every picture he sent once more.**
   Because: The caps of the attributes were said to be lost, and they stood in his picture. With it and the scans they could be worked out for everybody.
 - **What can stop the last step is looked at before the first one costs anything; and it is solved, not only reported.**

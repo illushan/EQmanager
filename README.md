@@ -19,20 +19,23 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.20** (2026-12-31)
+Newest version: **4.21** (2026-12-31)
 
-**4.20, stats without buffs, next to the ones now**
+**4.21, Type 12 augments, put in order**
 
-- Gear & loot > Inventory > Stats: BASE (born with, gear, augments, AAs, no buffs) next to NOW, each with its cap and the heroics. Orange: more than the cap. All toons side by side shows BASE, or NOW with a tick.
-- The scan writes down what every buff of a toon does. Each toon has to be scanned once after this update.
+- Five parts: What to do, Who has what, One toon, Crush, Research Jars.
+- Hexes: WORTH IT, YOU DECIDE or NO for each, with everything that was checked: has he it or the DoN one anywhere, has he the vessel, does his gear give as much already, does he cast such spells at all, is there a free place, and what could come out. Only WORTH IT is ticked by itself.
+- The toon looks through gear, bags and bank once more right before he pays, checks the essence and the price, and clicks Buy once. The purchase is written down, so that it can never happen twice.
+- Crush: every piece with who has it, bag or bank place, and why. What his ini still uses is not free. What another toon needs and can be handed over is said.
+- Free upgrades (Hex and Vacant Vessel), free type 12 places, and a Hex that is worn next to the DoN one of the same kind.
 
 Before that:
 
+- **4.20:** stats without buffs, next to the ones now
 - **4.19:** the caps of the attributes and resists
 - **4.18:** the hexes, made by themselves
 - **4.17:** items and stats in full
 - **4.16:** currencies: everybody reports, and they trade
-- **4.15:** Type 12 augments: who needs what
 <!-- end of NEW -->
 
 ## Install
@@ -663,8 +666,8 @@ If not:
 #### Make the Hideous Hexes in Hardcore Cazic Thule
 The group goes there, each toon gets his essence, buys the vessel and combines. EQmanager writes down how it went and gets better with each trip.
 
-1. Open **Gear & loot > Type 12 augments** and go down to MAKE THE HEXES.
-2. Take away the tick of what you do not want. Each vessel costs 25,000 platinum.
+1. Open **Gear & loot > Type 12 augments** and there "What to do", number 2.
+2. Look at "Is it worth it?" and tick what you want. Each vessel costs 25,000 platinum and cannot be sold back.
 3. Tick who comes along, and press START.
 4. When it asks you to go through the rift: do it with everybody. It looks on and does it by itself the next time.
 5. Afterwards make an AI dump and upload it.
@@ -706,21 +709,20 @@ If not:
 - It says that it is not in the list: tick "Show currencies that you don't have" in the Alt. Currency tab of that toon.
 - It says No Drop: this one can not be traded.
 
-#### Type 12 augments: who needs which, and from which Anguish item
-Shows for each toon which type 12 augments he has, which he still needs, and which Anguish item he needs for it.
+#### Type 12 augments: what is needed, who has what, what can be crushed
+The page has five parts. It says what to do now, and it never lets a toon buy a vessel for something he has.
 
-1. Open **Gear & loot > Type 12 augments**. The toons look through what they wear, their bags and their banks.
-2. Read the table: DoN and DSK = he has it. MAKE = he has the Anguish item in his bags. item = he wears it, or it is in the bank. NEEDS = he has no item for it.
-3. Click a name. What is missing stands on top, with the item for it.
-4. Take the tick away from an augment he shall not have, or set one.
-5. Open "Anguish pieces": what he has to keep, and what is free to crush.
+1. Open **Gear & loot > Type 12 augments**. "What to do" is the first part: free upgrades, hexes that can be made, free places, and what to get next.
+2. Under "Is it worth it?" stands WORTH IT, YOU DECIDE or NO, and beside it everything that was checked. A tick is there by itself only for WORTH IT.
+3. "Who has what": all toons side by side. Hold the mouse over a word to see where the thing is.
+4. "One toon": what he misses, what he has and where. A tick more or less changes what counts as wanted.
+5. "Crush": every Anguish piece, who has it, in which bag or bank place, and whether it is free.
 
-*It worked when:* An augment that was made turns from yellow to blue at the next look.
+*It worked when:* Each line has a word in green, orange or red.
 
 If not:
-- Not up to date: press **Look again**.
-- It says MAKE: the item has to be in his bags at the Thulian Researcher in Hardcore CT. He does not take it.
-- The first ticks come from the list of LazBiS for his class. They are only a start.
+- A toon is missing: he has to be on, with E3 running. Then press "Look again".
+- It says "looked too long ago": press "Look again".
 
 #### Research Jars for the type 12 augments
 Each toon needs 25 of them, once. The toons that still need some take turns, all by themselves.

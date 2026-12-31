@@ -19,22 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.06** (2026-12-31)
+Newest version: **4.07** (2026-12-31)
 
-**4.06, the gear of Tacvi becomes symbols**
+**4.07, gear for symbols, on the Turn-ins page**
 
-- A run through Tacvi or Txevu: the driver loots all gear behind each boss. What he has already goes to a second looter, whom you choose above START.
-- After the last boss all go home to the Plane of Knowledge with Origin, and the gear goes to Zenma for Taelosian Symbols. A run that is saved already gets this by itself.
-- Gear & loot > Turn-ins: a button for the gear that is in the bags now.
-- Attuned pieces and pieces that a toon uses in his E3 ini are never handed in. When the first piece brings no symbol, it stops.
+- Gear & loot > Turn-ins, right at the top: the gear of Tacvi and Txevu to Zenma, the gear of the Plane of Time to Klorg, for every toon. You see the pieces and take the tick away from what he shall keep. He walks there himself. The lists are from symbolhandin.lua by aquietone and from E3.
+- A run through Tacvi or the Plane of Time does it at the end by itself, and looks whether it worked: pieces looted, pieces handed in, symbols. Big letters say so, and it is in the dump.
+- A run that was built by an older EQmanager is built anew from its recording. Your own words at a boss stay.
+- Click items that are commonly kept are never handed in.
 
 Before that:
 
+- **4.06:** the gear of Tacvi becomes symbols
 - **4.05:** Stop all turns off everything
 - **4.04:** bosses who make copies of themselves
 - **4.03:** bosses who call helpers and vanish
 - **4.02:** every toon gets his own orbs
-- **4.01:** share your runs, and make them better
 <!-- end of NEW -->
 
 ## Install
@@ -87,6 +87,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Inventory, BiS and loot** for the whole crew.
 - **Food and water:** every toon keeps 1,000 of each and fills up in a safe zone. The best food of the class for toons that never use it up.
 - **Who gets it:** what is left in the corpses, which toon needs it, and one click to send him. Works in raids too.
+- **Gear for symbols:** hands the gear of Tacvi, Txevu and the Plane of Time to Zenma and Klorg, for every toon. Attuned things and click items in use stay. A run through Tacvi does it at the end by itself.
 - **Go get orbs:** one button, and every toon gets his own stack of Orbs of Shadows from the player Orbs in the Temple of Marr.
 - **What to farm:** which zone has the most pieces and upgrades that your toons still miss, and big letters on the screen when a named you need is up.
 - **A notebook of the bosses and the usual prices:** written down by itself, shown when you need it. Swap your data with friends, without names.
@@ -636,19 +637,20 @@ Who drops it, who sells it, which quest gives it, and what it is made from.
 If not:
 - It is not there: the server has made this item itself. The data is the public one.
 
-#### Tacvi and Txevu gear for Taelosian Symbols
-Zenma in the Plane of Knowledge takes the gear and gives a Taelosian Symbol for each piece.
+#### Gear of Tacvi, Txevu and the Plane of Time for symbols
+Zenma takes the gear of Tacvi and Txevu for Taelosian Symbols, Klorg the gear of the Plane of Time for Planar Symbols. One symbol for each piece.
 
-1. Open **Gear & loot > Turn-ins** and scroll to "Gear of Tacvi and Txevu".
-2. Press **Hand it in** beside the toon who has the gear in his bags. He goes to Zenma himself.
-3. In a run through Tacvi you need not do it: the driver loots all gear, what he has already goes to the second looter, and in the end all go home and hand it in. Who the second looter is stands on **Home > Runs**, above START.
+1. Open **Gear & loot > Turn-ins**. It is the first thing on the page.
+2. Choose Zenma or Klorg.
+3. Press the number of pieces beside a toon to see them. Take the tick away from what he shall keep.
+4. Press **Hand it in**. He goes to the Plane of Knowledge and to the NPC himself.
 
 *It worked when:* It says how many pieces were handed in and how many symbols came.
 
 If not:
-- A piece stays in his bags: it is attuned, or a line of his E3 ini uses it. That is on purpose.
+- A run through Tacvi does all this by itself: the driver loots the gear, what he has already goes to the second looter, and in the end everybody hands in. Then big letters say whether it worked, and it stands on **Home > Runs**, too.
+- A piece stays in his bags: it is attuned, a line of his E3 ini uses it, you took the tick away, or it is a click item that is commonly kept (Rapier of Somber Notes, Songblade of the Eternal).
 - "I see no symbol for it": it has stopped after the first piece. Look into his bags and his currency. It is right? Press it again.
-- Which pieces are taken stands in config, e3 Macro Inis, Lazarus_SymbolItems.ini: what is marked Trade.
 
 #### Get orbs for the whole group
 Every toon gets a stack (1,000) of Orb of Shadows from the player Orbs in the Temple of Marr.

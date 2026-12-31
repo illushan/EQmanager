@@ -52,6 +52,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: A boss who vanishes or makes copies of himself was written down as dead in the first moment without him. After Stop and GO ON the run would have left him out.
 - **Before something is handed in, sold or destroyed: is it attuned, and does the ini of this toon use it? Then it stays. And the first piece is a test: no reward to be seen, not one more.**
   Because: Everything of Tacvi was to be handed in, by a ready command. The toon who was to carry the second pieces heals the tank with just such a piece out of his bags: it would have been gone.
+- **What the program has made for him carries the number of the maker. A newer maker makes it anew from the recording, keeps his own words, and says so.**
+  Because: His saved Tacvi run came from the first builder: kill the quest NPC, four helpers as bosses, four questions. I had said that saved runs get better by themselves, but only single fields were added.
 - **Do not build a program that reads those pages by itself. What is free to download: the database of EQEmulator (github.com/peqarchive/peqdatabase), which the server is built on; it does not have the server’s own changes. For the characters: he opens and copies the page. Fully automatic only when the staff allows it.**
   Because: The website of the server asks programs to stay away from all its pages (characters and the item and NPC lists).
 - **Keep what he has to upload under 30 MB. Leave out what both halves have, and the code of other tools.**
@@ -234,6 +236,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: A boss comes back: the builder had only measured how long it takes. He said that the hatchlings have to die first, and the recording showed it to the second.
 - **Do not keep a list by hand of what has to be stopped: ask what is running, stop it, and LOOK AGAIN. Everything that starts something by itself has to know that it was turned off on purpose.**
   Because: Stop all left the bot watcher running on his own toon (his photo), and a friend went on getting distance warnings. The button had a list of three names, one toon was forgotten, and what it had stopped was started again after five seconds.
+- **A new automatic thing judges itself: it writes down what it did, compares it with what should have come out (a symbol for each piece), says it in big letters, and the dump puts it before the AI.**
+  Because: "Make sure you watch for if it works the next time."
 - **Follow the whole chain from the finger to the toon: was it pressed, sent, received, read, done? The first link without a trace is the place. One cause found does not mean it is the only one.**
   Because: They stood still after a button. One cause was found and fixed, and called THE cause. The log did not even have the press in it: the button had never reached the other computer.
 - **A fact goes into lib/facts.lua with a status and a source, in the same delivery in which it was learned. A wrong one is corrected there. His standing rules stand in his notes as well, not only in the memory of an AI.**

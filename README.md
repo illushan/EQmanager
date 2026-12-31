@@ -19,23 +19,24 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.14** (2026-12-31)
+Newest version: **4.15** (2026-12-31)
 
-**4.14, symbols from insignias, all by itself**
+**4.15, Type 12 augments: who needs what**
 
-- Gear & loot > Turn-ins, in the pull-down: Shattered Ornate Insignias into symbols. Choose who makes them and how many.
-- What he has not got the other toons bring: a chamber, insignias, essence, solvent, out of their bags or banks. The rest is bought at the Shady Merchant.
-- A subtotal in platinum before anything happens, with the real prices. He never spends more than you have said YES to.
-- Not enough platinum: he takes it out of his bank, and the others give him the rest. Everybody keeps 500.
-- The shared bank counts as bank now.
+- Gear & loot > Type 12 augments shows a table of all toons and all 20 augments: has the best one, has the hex, can make it now, or needs an item.
+- Click a toon: what is missing stands on top, with the Anguish item for it, and whether he has that item.
+- The first ticks come from the list of LazBiS for the class. Each can be changed for each toon.
+- The Coalesced augments, two in one, count for both.
+- For each Anguish piece: keep it, or free to crush. EQmanager crushes nothing by itself.
+- The Research Jars are on the same page, below.
 
 Before that:
 
+- **4.14:** symbols from insignias, all by itself
 - **4.13:** Type 12 augments, step 1: Research Jars
 - **4.12:** attuned gear in the turn-in
 - **4.11:** gear for symbols, in the pull-down
 - **4.10:** a burn is not a press
-- **4.09:** lines that can never fire
 <!-- end of NEW -->
 
 ## Install
@@ -90,6 +91,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Who gets it:** what is left in the corpses, which toon needs it, and one click to send him. Works in raids too.
 - **Gear for symbols:** hands the gear of Tacvi, Txevu and the Plane of Time to Zenma and Klorg, for every toon. Attuned things and click items in use stay. A run through Tacvi does it at the end by itself.
 - **Symbols from insignias:** the other toons bring what is missing, the rest is bought, with a subtotal first, and one toon makes the symbols.
+- **Type 12 augments:** which toon has which, who needs one, and which Anguish item makes it.
 - **Research Jars:** the toons that still need jars for their type 12 augments take turns by themselves, until each has 25.
 - **Go get orbs:** one button, and every toon gets his own stack of Orbs of Shadows from the player Orbs in the Temple of Marr.
 - **What to farm:** which zone has the most pieces and upgrades that your toons still miss, and big letters on the screen when a named you need is up.
@@ -168,7 +170,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Loot sync**: Copy TurboLoot's item rules into E3's loot file.
 - **Soul augments**: The Sated Soul for tanks, The Tranquil Soul for everybody else: who has one, and how to make one.
 - **Turn-ins**: Hand items to an NPC from any toon.
-- **Type 12 augments**: The type 12 augments (hexes). Step 1: who still needs Research Jars, and whose turn it is.
+- **Type 12 augments**: The type 12 augments (hexes): who has which, who needs one, and which Anguish item makes it. Below: the Research Jars.
 - **What to farm**: Which zone has the most that your toons still need, for epics and for BiS.
 - **Who gets it**: What was left in the corpses, who needs it, and one click to send him.
 
@@ -658,6 +660,22 @@ If not:
 - What a toon wears is not in the list. Has he a second one in the bag, it needs your tick, too.
 - "I see no symbol for it": it has stopped after the first piece. Look into his bags and his currency. It is right? Press it again.
 - A run through Tacvi does all this by itself at the end.
+
+#### Type 12 augments: who needs which, and from which Anguish item
+Shows for each toon which type 12 augments he has, which he still needs, and which Anguish item he needs for it.
+
+1. Open **Gear & loot > Type 12 augments**. The toons look through what they wear, their bags and their banks.
+2. Read the table: DoN and DSK = he has it. MAKE = he has the Anguish item in his bags. item = he wears it, or it is in the bank. NEEDS = he has no item for it.
+3. Click a name. What is missing stands on top, with the item for it.
+4. Take the tick away from an augment he shall not have, or set one.
+5. Open "Anguish pieces": what he has to keep, and what is free to crush.
+
+*It worked when:* An augment that was made turns from yellow to blue at the next look.
+
+If not:
+- Not up to date: press **Look again**.
+- It says MAKE: the item has to be in his bags at the Thulian Researcher in Hardcore CT. He does not take it.
+- The first ticks come from the list of LazBiS for his class. They are only a start.
 
 #### Research Jars for the type 12 augments
 Each toon needs 25 of them, once. The toons that still need some take turns, all by themselves.
@@ -1460,8 +1478,10 @@ Hand items to an NPC from any toon.
 - Turn them in on <toon> does it on that toon.
 
 #### Type 12 augments
-The type 12 augments (hexes). Step 1: who still needs Research Jars, and whose turn it is.
+The type 12 augments (hexes): who has which, who needs one, and which Anguish item makes it. Below: the Research Jars.
 
+- The table: a colour and a word for each toon and each augment. MAKE = he has the item, take it to the NPC in Hardcore CT. NEEDS = he has no item yet.
+- Click a name: his whole list, what is missing on top, with the Anguish item for it. Take the tick away from what he shall not have.
 - Leave the tick at "They take the jars by themselves".
 - Play in Hardcore zones from tier 3 on: the toon with the fewest jars takes the next one.
 - Has a toon handed his in already and has no hex yet: press "He has handed them in".

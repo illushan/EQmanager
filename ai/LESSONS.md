@@ -264,6 +264,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: Everything attuned was kept for good by the turn-in. He knows better: attuned and in the ini (by its name or its click effect) is most likely still used, attuned and not in the ini is most likely replaced and can go.
 - **The YES is a limit. He reads the real price right before he buys, and when it is more, nothing is bought. What is not known is asked for first, never put into the sum as a guess.**
   Because: Things are bought by itself, with a subtotal and one YES.
+- **Before something is called missing: is it part of something better? Names that are not in the list are looked at, not passed over.**
+  Because: A toon was called short of an augment that he had: it was inside of a combined one, whose name no list knew.
 - **Follow the whole chain from the finger to the toon: was it pressed, sent, received, read, done? The first link without a trace is the place. One cause found does not mean it is the only one.**
   Because: They stood still after a button. One cause was found and fixed, and called THE cause. The log did not even have the press in it: the button had never reached the other computer.
 - **A fact goes into lib/facts.lua with a status and a source, in the same delivery in which it was learned. A wrong one is corrected there. His standing rules stand in his notes as well, not only in the memory of an AI.**

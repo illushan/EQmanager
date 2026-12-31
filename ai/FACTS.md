@@ -57,6 +57,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 - `game` Anguish armor is turned in at: Trelak in Wall of Slaughter (plate), Tibor in Dranik's Scar (chain), Lenarsk in The Bloodfields (leather), Nerask in Nobles' Causeway (cloth). *(turn-ins done in the game for leather and cloth; plate and chain from guides, 2026-12-29)*
 - `server` Nightveil Scrip (NVS): Wimbie Litto gives 10 for each relic, one at a time. A Scarlet Dream Essence from trash is worth 1 at the dream harvesters. *(lazaruseq.com/pages/citadel-of-the-worldslayernightveil, 2026-12-30)*
 - `server` Nightveil, spire 1 is Kaesora: Xalgoz, Frenzied Strathbone, Gorged Ravener. Spire 2 is the Kaesora Library: Cryptic Soothsayer, Hateful Revenant, Master Librarian. The spires are opened by Kaedric Morryn (from 600 NVS), lockout two hours. *(lazaruseq.com/pages/citadel-of-the-worldslayernightveil, 2026-12-30)*
+- `player` The player Orbs stands in the Temple of Marr near the port NPC. Hail him: he trades one stack of Orb of Shadows. After that he can be hailed for one more. The orbs are gone the next day. *(a player says so, 2026-12-30)*
 
 ## Travel and zones
 

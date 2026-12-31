@@ -19,19 +19,20 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.97** (2026-12-30)
+Newest version: **3.98** (2026-12-30)
 
-**3.97, one double-click**
+**3.98, Go get orbs**
 
-- "Update EQmanager" on the desktop asks nothing any more. It closes by itself when all went well, and stays open when something did not.
+- A button at the top of the window: the driver goes to the Temple of Marr, hails the player Orbs twice, takes two stacks of Orb of Shadows, calls the group, and fills every toon up to 250. With two computers both drivers go.
+- He puts nothing into the trade with Orbs, and a trade with somebody else is cancelled.
 
 Before that:
 
+- **3.97:** one double-click
 - **3.96:** alerts that you see
 - **3.95:** the right direction, where to farm, and an alert
 - **3.94:** eight scans for the database
 - **3.93:** a database that grows by itself, and who gets it in a raid
-- **3.92:** ask your own toons first, Anguish, and who gets it
 <!-- end of NEW -->
 
 ## Install
@@ -80,6 +81,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Inventory, BiS and loot** for the whole crew.
 - **Food and water:** every toon keeps 1,000 of each and fills up in a safe zone. The best food of the class for toons that never use it up.
 - **Who gets it:** what is left in the corpses, which toon needs it, and one click to send him. Works in raids too.
+- **Go get orbs:** one button gets Orbs of Shadows from the player Orbs in the Temple of Marr, and hands 250 to every toon.
 - **What to farm:** which zone has the most pieces and upgrades that your toons still miss, and big letters on the screen when a named you need is up.
 - **A notebook of the bosses and the usual prices:** written down by itself, shown when you need it. Swap your data with friends, without names.
 - **Scans:** it reads your old logs, the maps of the game and TurboMobs' data, and can send one toon to look at every zone, merchant and NPC.
@@ -583,6 +585,21 @@ Who drops it, who sells it, which quest gives it, and what it is made from.
 
 If not:
 - It is not there: the server has made this item itself. The data is the public one.
+
+#### Get orbs for the whole group
+Two stacks of Orb of Shadows from the player Orbs in the Temple of Marr, and 250 for every toon.
+
+1. Press "Go get orbs" at the very top of the window, beside Mini. With two computers both drivers go.
+2. The driver hails Orbs twice and takes a stack each time. Then the group comes, and he hands them out.
+3. Leave the driver alone until big letters say ORBS ARE HANDED OUT.
+
+*It worked when:* It says who has them, and how many the driver has left.
+
+If not:
+- Orbs is not there: he is a player, and not always on. Try it later.
+- Somebody got none: press it again. Everybody is only filled up to 250.
+- The bags of the driver need two free slots.
+- The orbs are gone the next day: do it again every day.
 
 #### Find out where to farm
 Which zone has the most pieces and upgrades that your toons still miss, and an alert for named mobs.

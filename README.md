@@ -19,22 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.01** (2026-12-30)
+Newest version: **4.02** (2026-12-30)
 
-**4.01, share your runs, and make them better**
+**4.02, every toon gets his own orbs**
 
-- SHARE this run: one small text file for Discord or a friend. Take in a run: from a file in your Downloads or from the clipboard. You see every step before it is taken in. The file is only read, there can be no program in it, and no names of your toons are in it.
-- Make it better: after each try it asks about what did not work. One step can be shown to it again. After building it asks what matters at each boss.
-- Give it to my AI: copies the run, all that was seen, how it went, and how a run is written. The AI asks you what it does not know and gives you the run back: take it in from the clipboard. The dump has all of it, too, and RUNS.md explains it.
-- Build a run understands bosses who vanish and come back, helpers with a name of their own, bosses who take long, and it leaves out what you did afterwards.
+- Go get orbs: every toon goes to Orbs himself, one after the other, hails him and takes a stack of 1,000. Nothing is handed out any more. Who has a stack already is left out.
+- It died right beside Orbs with "expected bool, got nil". That cannot happen any more, in none of the scripts.
+- Stop works for the orbs, the scout tour and the second group.
 
 Before that:
 
+- **4.01:** share your runs, and make them better
 - **4.00:** the timer, the records, and the orbs
 - **3.99:** the group keeps up, and build your own run
 - **3.98:** Go get orbs
 - **3.97:** one double-click
-- **3.96:** alerts that you see
 <!-- end of NEW -->
 
 ## Install
@@ -87,7 +86,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Inventory, BiS and loot** for the whole crew.
 - **Food and water:** every toon keeps 1,000 of each and fills up in a safe zone. The best food of the class for toons that never use it up.
 - **Who gets it:** what is left in the corpses, which toon needs it, and one click to send him. Works in raids too.
-- **Go get orbs:** one button gets Orbs of Shadows from the player Orbs in the Temple of Marr, and hands 250 to every toon.
+- **Go get orbs:** one button, and every toon gets his own stack of Orbs of Shadows from the player Orbs in the Temple of Marr.
 - **What to farm:** which zone has the most pieces and upgrades that your toons still miss, and big letters on the screen when a named you need is up.
 - **A notebook of the bosses and the usual prices:** written down by itself, shown when you need it. Swap your data with friends, without names.
 - **Scans:** it reads your old logs, the maps of the game and TurboMobs' data, and can send one toon to look at every zone, merchant and NPC.
@@ -637,18 +636,19 @@ If not:
 - It is not there: the server has made this item itself. The data is the public one.
 
 #### Get orbs for the whole group
-Two stacks of Orb of Shadows from the player Orbs in the Temple of Marr, and 250 for every toon.
+Every toon gets a stack (1,000) of Orb of Shadows from the player Orbs in the Temple of Marr.
 
-1. Press "Go get orbs" at the very top of the window, beside Mini. With two computers both drivers go.
-2. The driver hails Orbs twice and takes a stack each time. Then the group comes, and he hands them out.
-3. Leave the driver alone until big letters say ORBS ARE HANDED OUT.
+1. Press "Go get orbs" at the very top of the window, beside Mini. With two computers both groups go.
+2. The driver goes first. Then the group comes, and one after the other hails Orbs and takes a stack.
+3. Leave them alone until big letters say EVERYBODY HAS ORBS.
 
-*It worked when:* It says who has them, and how many the driver has left.
+*It worked when:* It says how many each one has.
 
 If not:
 - Orbs is not there: he is a player, and not always on. Try it later.
-- Somebody got none: press it again. Everybody is only filled up to 250.
-- The bags of the driver need two free slots.
+- Somebody got none: the big letters say who and why. Press it again: who has 1,000 already is left out.
+- Each toon needs a free slot in his bags.
+- To stop: the same button says "Stop the orbs" while they are at it.
 - The orbs are gone the next day: do it again every day.
 
 #### Find out where to farm

@@ -206,6 +206,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: Who gets it knew only the TurboLoot of one computer and said it only to the group.
 - **Everything he has to notice must be SEEN: lib/bigalert.lua, put(). A sound may come with it, never alone.**
   Because: The alert for named mobs was a sound. He plays without sound, so he would never have noticed it. "Your turn" and four other calls were only sounds, too.
+- **The double-click is the yes. A question is only for something he has not asked for. Where a question falls away, a check takes its place: published only when it was installed, and never with a private file in the zip.**
+  Because: Update EQmanager asked three times for Y and Enter, although he had just double-clicked it.
 - **Follow the whole chain from the finger to the toon: was it pressed, sent, received, read, done? The first link without a trace is the place. One cause found does not mean it is the only one.**
   Because: They stood still after a button. One cause was found and fixed, and called THE cause. The log did not even have the press in it: the button had never reached the other computer.
 - **A fact goes into lib/facts.lua with a status and a source, in the same delivery in which it was learned. A wrong one is corrected there. His standing rules stand in his notes as well, not only in the memory of an AI.**

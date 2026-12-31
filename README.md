@@ -19,21 +19,19 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.96** (2026-12-30)
+Newest version: **3.97** (2026-12-30)
 
-**3.96, alerts that you see**
+**3.97, one double-click**
 
-- Big letters on the screen, also when the window of EQmanager is closed: a named that you need is up, an epic or a run waits for you, somebody is left behind or too far away, or something was stopped for safety. It blinks at first and stays until you press OK.
-- For a named: Target him, Walk to him.
-- Gear & loot > What to farm: switch it off, choose the size, and see how it looks. Drag it to where you want it.
+- "Update EQmanager" on the desktop asks nothing any more. It closes by itself when all went well, and stays open when something did not.
 
 Before that:
 
+- **3.96:** alerts that you see
 - **3.95:** the right direction, where to farm, and an alert
 - **3.94:** eight scans for the database
 - **3.93:** a database that grows by itself, and who gets it in a raid
 - **3.92:** ask your own toons first, Anguish, and who gets it
-- **3.91:** every lesson for every epic
 <!-- end of NEW -->
 
 ## Install

@@ -19,20 +19,20 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.08** (2026-12-31)
+Newest version: **4.12** (2026-12-31)
 
-**4.08, your own notes stay yours**
+**4.12, attuned gear in the turn-in**
 
-- personal.lua can hold notes and a small watcher of your own. They are in your dump, marked as private, and never in anything that is published.
-- An ability that stands several times in a burn counts once when the burn calls are judged.
+- What a toon wears is not in the list for Zenma and Klorg.
+- Attuned pieces in the bags are listed without a tick, and never go by themselves, also not at the end of a run. Beside each it says whether the toon's ini uses it or its click effect (most likely still needed) or not (most likely replaced, it can probably go).
 
 Before that:
 
+- **4.11:** gear for symbols, in the pull-down
+- **4.10:** a burn is not a press
+- **4.09:** lines that can never fire
+- **4.08:** your own notes stay yours
 - **4.07:** gear for symbols, on the Turn-ins page
-- **4.06:** the gear of Tacvi becomes symbols
-- **4.05:** Stop all turns off everything
-- **4.04:** bosses who make copies of themselves
-- **4.03:** bosses who call helpers and vanish
 <!-- end of NEW -->
 
 ## Install
@@ -638,17 +638,20 @@ If not:
 #### Gear of Tacvi, Txevu and the Plane of Time for symbols
 Zenma takes the gear of Tacvi and Txevu for Taelosian Symbols, Klorg the gear of the Plane of Time for Planar Symbols. One symbol for each piece.
 
-1. Open **Gear & loot > Turn-ins**. It is the first thing on the page.
-2. Choose Zenma or Klorg.
-3. Press the number of pieces beside a toon to see them. Take the tick away from what he shall keep.
-4. Press **Hand it in**. He goes to the Plane of Knowledge and to the NPC himself.
+1. Open **Gear & loot > Turn-ins**.
+2. Open the pull-down "Preset", where the NVS turn-in is, and choose "Tacvi and Txevu gear" (Zenma) or "Plane of Time gear" (Klorg).
+3. Every toon looks into his bags. A few seconds later you see who has what. Take the tick away from what he shall keep.
+4. Press **Hand in** beside one toon, or "EVERYBODY hands in" and then "YES".
+5. He runs to the NPC in the Plane of Knowledge himself, stands close, and hands in piece by piece. With everybody they go one after the other.
 
 *It worked when:* It says how many pieces were handed in and how many symbols came.
 
 If not:
-- A run through Tacvi does all this by itself: the driver loots the gear, what he has already goes to the second looter, and in the end everybody hands in. Then big letters say whether it worked, and it stands on **Home > Runs**, too.
-- A piece stays in his bags: it is attuned, a line of his E3 ini uses it, you took the tick away, or it is a click item that is commonly kept (Rapier of Somber Notes, Songblade of the Eternal).
+- Not in the list although he has it: press "Look into the bags again". It has to be in one of the ten big bag places, not in the bank.
+- Attuned pieces have no tick and never go by themselves. Beside each it says whether his ini uses it (he most likely still needs it) or not (most likely replaced, it can probably go). Tick it when it shall go.
+- What a toon wears is not in the list. Has he a second one in the bag, it needs your tick, too.
 - "I see no symbol for it": it has stopped after the first piece. Look into his bags and his currency. It is right? Press it again.
+- A run through Tacvi does all this by itself at the end.
 
 #### Get orbs for the whole group
 Every toon gets a stack (1,000) of Orb of Shadows from the player Orbs in the Temple of Marr.

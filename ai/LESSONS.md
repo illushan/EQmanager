@@ -66,6 +66,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: His toons were in a raid with other players when the jars dropped.
 - **Bank means both: his own and the shared one.**
   Because: The bank of a toon was searched, and the thing lay in the shared bank.
+- **Everybody has it: look into the AAs before it is called a buff. A number that is left over has a name somewhere.**
+  Because: The +25 to the caps was called a buff, because every main toon had it. It is an AA (Gift of the Keepers), and its words stood in the scan.
 - **Do not build a program that reads those pages by itself. What is free to download: the database of EQEmulator (github.com/peqarchive/peqdatabase), which the server is built on; it does not have the server’s own changes. For the characters: he opens and copies the page. Fully automatic only when the staff allows it.**
   Because: The website of the server asks programs to stay away from all its pages (characters and the item and NPC lists).
 - **Keep what he has to upload under 30 MB. Leave out what both halves have, and the code of other tools.**
@@ -268,6 +270,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: A toon was called short of an augment that he had: it was inside of a combined one, whose name no list knew.
 - **Before something is called unknown: search the code of all his tools for it.**
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
+- **Before something is called missing: look at every picture he sent once more.**
+  Because: The caps of the attributes were said to be lost, and they stood in his picture. With it and the scans they could be worked out for everybody.
 - **What can stop the last step is looked at before the first one costs anything; and it is solved, not only reported.**
   Because: The symbol maker fetched, collected platinum and bought for 157,500, and only then found that the chamber had no place to be opened.
 - **Before the game is made to do something: can it be worked out from what is there?**

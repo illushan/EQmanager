@@ -19,24 +19,20 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.18** (2026-12-31)
+Newest version: **4.20** (2026-12-31)
 
-**4.18, the hexes, made by themselves**
+**4.20, stats without buffs, next to the ones now**
 
-- Type 12 augments > MAKE THE HEXES: who can make what now, and what it costs. START: everybody fetches his Anguish items and platinum, the group goes to Cazic Thule, through the rift, fights its way to the Thulian Researcher, and each toon gets his essence, buys the vessel and combines. Research Jars are handed in on the way.
-- What works is remembered for the next trip: the rift, the right words, the way. When the rift does not work by itself, you go through it once and EQmanager looks on. The whole trip is in the AI dump.
-- Which Anguish item makes which augment: the whole list, with three mistakes corrected, and Companion's Mercy (healing of the pet).
-- The symbol maker makes room for the chamber when all ten big bag places are full, and puts the bags back afterwards.
-- Stats: the gear and its augments added up, next to what the toon has now. The game's own page is not opened any more.
-- Fixed: an error about "who needs it" that came again and again when nobody had opened BiS yet.
+- Gear & loot > Inventory > Stats: BASE (born with, gear, augments, AAs, no buffs) next to NOW, each with its cap and the heroics. Orange: more than the cap. All toons side by side shows BASE, or NOW with a tick.
+- The scan writes down what every buff of a toon does. Each toon has to be scanned once after this update.
 
 Before that:
 
+- **4.19:** the caps of the attributes and resists
+- **4.18:** the hexes, made by themselves
 - **4.17:** items and stats in full
 - **4.16:** currencies: everybody reports, and they trade
 - **4.15:** Type 12 augments: who needs what
-- **4.14:** symbols from insignias, all by itself
-- **4.13:** Type 12 augments, step 1: Research Jars
 <!-- end of NEW -->
 
 ## Install
@@ -681,12 +677,12 @@ If not:
 - The researcher sells him nothing: his 25 Research Jars are not done yet.
 
 #### See everything about an item, and the numbers of a toon
-The tooltip shows an item with its augments, its click, its focus and what they do. The tab Stats adds up all he wears, next to what he has with buffs.
+The tooltip shows an item with its augments, its click, its focus and what they do. The tab Stats shows the numbers without buffs next to the ones he has now.
 
 1. Open **Gear & loot > Inventory**. Tick away "Go to the bank first" when you do not need the bank, and press "Scan Send to".
 2. Choose a toon and hold the mouse over an item. The first number is with its augments, the one in brackets is the item alone.
 3. Orange "EMPTY": a place for an augment with nothing in it.
-4. Open the tab "Stats". "gear" is what he wears and its augments, added up. Orange: more than the cap, that part does nothing.
+4. Open the tab "Stats". BASE is without buffs: what he is born with, gear, augments and AAs. NOW is with everything. Orange: more than the cap, that part does nothing.
 5. Tick "All toons side by side" to compare them.
 
 *It worked when:* The tooltip has the parts Effects and Augments.

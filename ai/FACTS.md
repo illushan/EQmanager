@@ -57,6 +57,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 - `game` Anguish armor is turned in at: Trelak in Wall of Slaughter (plate), Tibor in Dranik's Scar (chain), Lenarsk in The Bloodfields (leather), Nerask in Nobles' Causeway (cloth). *(turn-ins done in the game for leather and cloth; plate and chain from guides, 2026-12-29)*
 - `server` Nightveil Scrip (NVS): Wimbie Litto gives 10 for each relic, one at a time. A Scarlet Dream Essence from trash is worth 1 at the dream harvesters. *(lazaruseq.com/pages/citadel-of-the-worldslayernightveil, 2026-12-30)*
 - `server` Nightveil, spire 1 is Kaesora: Xalgoz, Frenzied Strathbone, Gorged Ravener. Spire 2 is the Kaesora Library: Cryptic Soothsayer, Hateful Revenant, Master Librarian. The spires are opened by Kaedric Morryn (from 600 NVS), lockout two hours. *(lazaruseq.com/pages/citadel-of-the-worldslayernightveil, 2026-12-30)*
+- `game` Call of the Hero as a click: the Wayfarers Brotherhood Emblem. It is an augment and works only in a charm. It has a cast time. *(AdventureTime, modules/coth.lua, 2026-12-30)*
 - `player` The player Orbs stands in the Temple of Marr near the port NPC. Hail him: he trades one stack of Orb of Shadows. After that he can be hailed for one more. The orbs are gone the next day. *(a player says so, 2026-12-30)*
 
 ## Travel and zones
@@ -96,6 +97,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 - `game` Anguish, a whole clear with two groups on 28 Dec 2026: Keldovan 17:50, Vilria 18:55, the three Tormentors 19:28, Ture 20:04, Minas 20:18, Charial 20:28, Hanvar 20:50, Vangl 21:05, Overlord Mata Muram 21:21 to 21:30. Bosses hit for 4,400 to 6,500 and rampage. *(fight records, 2026-12-30)*
 - `server` Anguish: each hound of Keldovan that dies makes him weaker (resists, slow, accuracy). Keldovan and Ture rampage: a second sturdy toon is needed. Mind the distance to Ture. Hanvar comes with five adds, heals himself very fast, and his health locks for each dead add. Every toon needs a Mirrored Mask (from trash) for Overlord Mata Muram. *(lazaruseq.com/pages/citadel-of-anguish, seen through a search engine, 2026-12-30)*
 - `guide` Arch Magus Vangl is reached by clicking the rune on the door at the top of the stairs, when Keldovan, the ring event, Ture and Hanvar are dead. Overlord Mata Muram ports all into the room of Ture at about 30 percent. *(Allakhazam, runen.co.uk, Rasper's Realm, 2026-12-30)*
+- `game` The Kaesora Library was done by EQmanager from the beginning to the end on 30 Dec 2026: one wipe, it came back by itself, all three named dead at 21:04. *(epic log, 2026-12-30)*
 - `game` Anguish: Jelvan stands with the three Tormentors. Hail him and say help: "You must help me. You must destroy them." Grenlok the Converter is a small named there, too. *(old logs of a player, 2026-12-30)*
 - `game` Nightveil hub (discordtower): Lucian Droveth opens a nightmare: whisper nightmare, then say ready. Four hours, no more than six. He speaks to those who have climbed as far as one can. *(old logs of a player, 2026-12-30)*
 - `game` After any spell no gem is ready for 1.5 seconds. *(measured, 2026-12-26)*
@@ -118,6 +120,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 ## E3Next
 
 - `game` TurboLoot is started by the Tloot events of the inis. All of them ask the E3 switch Turbo: /e3varset Turbo false stops it on that toon. *(inis, 2026-12-30)*
+- `game` assist me reaches only toons who are near enough at that moment. Said once while the group was 180 behind: 7,000 damage a second for seven minutes. In all other fights of the same run 34,000 to 59,000 (Master Librarian: 100,000). *(library, 30 Dec 20:42, 2026-12-30)*
 - `game` E3 eats and drinks what stands under Food= and Drink= with AutoFood=On. The best food stays untouched that way. *(inis, 2026-12-30)*
 - `game` /e3bct <name> <command> reaches one toon on the same computer. A toon on another computer is not reached by it. *(logs of two computers, 2026-12-30)*
 - `game` An ini name on this server ends in _Lazarus.ini. A part of a program that left out ".ini" found no toon at all. *(an empty job, 2026-12-28)*

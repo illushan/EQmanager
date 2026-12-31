@@ -19,20 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.98** (2026-12-30)
+Newest version: **3.99** (2026-12-30)
 
-**3.98, Go get orbs**
+**3.99, the group keeps up, and build your own run**
 
-- A button at the top of the window: the driver goes to the Temple of Marr, hails the player Orbs twice, takes two stacks of Orb of Shadows, calls the group, and fills every toon up to 250. With two computers both drivers go.
-- He puts nothing into the trade with Orbs, and a trade with somebody else is cancelled.
+- In runs, epics and armor trips each toon has a helper of his own: he finds his own way to the driver, and looks whether he really fights. Not? He begins, and the driver says "assist me" again. The driver waits a little when somebody drops back.
+- Somebody is stuck: a door, a step to the side, and then Call of the Hero by whoever in the group has it: AA, spell, or the Wayfarers Brotherhood Emblem in a charm. Nobody has it: big letters say who is stuck.
+- Home > Runs > Build a run: give it a name and do it once. EQmanager looks on, goes through it with you, and there is a new run in the list. All of it is in the dump.
+- A fight on the way does not count for the fifteen minutes of walking any more.
 
 Before that:
 
+- **3.98:** Go get orbs
 - **3.97:** one double-click
 - **3.96:** alerts that you see
 - **3.95:** the right direction, where to farm, and an alert
 - **3.94:** eight scans for the database
-- **3.93:** a database that grows by itself, and who gets it in a raid
 <!-- end of NEW -->
 
 ## Install
@@ -73,7 +75,9 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 
 **Runs**
 - **The Citadel of Anguish:** boss by boss, with the plan for each. New and not tried yet. The way in and the last two bosses are still yours.
-- **The Nightveil spires:** the Kaesora Library and Kaesora. EQmanager opens it, brings everybody in, and fights its way to the three named while you look on. Everybody died? They buff, go back in and go on. Brand new: do it step by step first.
+- **Build your own run:** press a button, do something once, and EQmanager makes a run of it. It goes through every step with you.
+- **The group keeps up:** each toon finds his own way to the driver and looks whether he really fights. Somebody is stuck? Whoever has Call of the Hero pulls him in.
+- **The Nightveil spires:** the Kaesora Library and Kaesora. EQmanager opens it, brings everybody in, and fights its way to the three named while you look on. Everybody died? They buff, go back in and go on. The library was done from beginning to end; Kaesora is not tried yet.
 
 **Gear, bags and items**
 - **Where is it:** find any item on any toon, bags and bank, even when the toon is logged off. Pick it up, or give it to another toon.
@@ -483,10 +487,27 @@ The Kaesora Library (second spire), Kaesora (first spire) and the Citadel of Ang
 
 If not:
 - ANGUISH: before each boss it stops and says what matters. Buff, then press **READY, go**. The way in, Arch Magus Vangl and Overlord Mata Muram you do yourself for now: it looks on and writes down how.
+- SOMEBODY IS STUCK: he tries a door and a step to the side first. Then whoever in the group has Call of the Hero pulls him in: a magician, or a toon with the Wayfarers Brotherhood Emblem in a charm. Nobody has it: big letters say who is stuck.
 - YOU PRESSED STOP, or there was an update: press **GO ON with this one**. Nobody quits it, and the dead named are skipped.
 - EVERYBODY DIED: you need not press anything. All go to the Temple of Marr, buff, go in again and go on. After each death fewer mobs are taken along. After the fourth one he asks you.
 - You really want a new one: press **Leave it and open a NEW one**. That only works when the two hours are over.
 - You know a better way: press **STOP** and do it your way. A named that you kill yourself counts, too. Make a dump afterwards and give it to the AI.
+
+#### Build a run of your own
+Do something once, and EQmanager makes a run of it: it looks on, then goes through it with you, step by step.
+
+1. Open **Home > Runs** and press "Build a run". Give it a name and press "Look at what I do".
+2. Play it as you always do, with your group. A small window shows what is written down.
+3. Something matters, for example "kill the adds first": type it into the small window and press "Write it down". It belongs to the next thing you do.
+4. Press "I am finished". On **Home > Runs** it shows each step: right, leave it out, or I do this myself.
+5. Press "Save it". The run is in the list. Begin with **Start, only one step**.
+
+*It worked when:* Your run is in the list below the others.
+
+If not:
+- Nothing is written down: the bot watcher has to run on the toon you play.
+- It understands: ports, words to NPCs, expeditions, walking into other zones, named mobs, places where you fought. Handing things in and clicking doors it asks you to do.
+- A step is wrong: delete the run, and build it once more. What you did is in the dump: the AI can repair it, too.
 
 ### Items, bags and faction
 

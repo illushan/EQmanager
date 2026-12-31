@@ -38,6 +38,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: At every zone line to the east he ran west, for two minutes and more, and the group stayed behind. The direction was read with the clock (Me.Heading.Degrees) and given to /face heading, which counts against it. South and north were right by chance, so it was not seen for weeks.
 - **Read the old logs first (Home > Scans), before guides for another server.**
   Because: Nobody knew how to raise the Dranik Loyalists, how the Tormentors are started, or that there is a nightmare in the Nightveil. All of it stood in his own old logs.
+- **What only helps may never stop what it helps: pcall around it, one line into the log, and on.**
+  Because: A slip in the search for Call of the Hero would have stopped a whole armor trip.
+- **In a dump take the FIRST section with a name, or the one with the latest time in it.**
+  Because: I read an old copy of a log: in the dump the newest comes first, and older ones are rolled in at the end.
 - **Do not build a program that reads those pages by itself. What is free to download: the database of EQEmulator (github.com/peqarchive/peqdatabase), which the server is built on; it does not have the server’s own changes. For the characters: he opens and copies the page. Fully automatic only when the staff allows it.**
   Because: The website of the server asks programs to stay away from all its pages (characters and the item and NPC lists).
 - **Keep what he has to upload under 30 MB. Leave out what both halves have, and the code of other tools.**
@@ -208,6 +212,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: The alert for named mobs was a sound. He plays without sound, so he would never have noticed it. "Your turn" and four other calls were only sounds, too.
 - **The double-click is the yes. A question is only for something he has not asked for. Where a question falls away, a check takes its place: published only when it was installed, and never with a private file in the zip.**
   Because: Update EQmanager asked three times for Y and Enter, although he had just double-clicked it.
+- **An order is not done because it was given: look whether it is DONE, and give it again. Each toon has a helper that walks and looks whether he fights (lib/keepup.lua). The driver waits a little and often, not far ahead and late.**
+  Because: The group did not keep up, and sometimes stood there when they were attacked. The follow of E3 lost the driver on stairs, and assist me was said once, when they were 180 away.
 - **Follow the whole chain from the finger to the toon: was it pressed, sent, received, read, done? The first link without a trace is the place. One cause found does not mean it is the only one.**
   Because: They stood still after a button. One cause was found and fixed, and called THE cause. The log did not even have the press in it: the button had never reached the other computer.
 - **A fact goes into lib/facts.lua with a status and a source, in the same delivery in which it was learned. A wrong one is corrected there. His standing rules stand in his notes as well, not only in the memory of an AI.**

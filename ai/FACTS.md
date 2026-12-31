@@ -41,6 +41,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 - `guide` Enchanter 1.0: never give Jeb's Seal back to Jeb. *(EverQuest Legends wiki, 2026-12-30)*
 - `game` Kargek Redblade tells his story and sends to Drevlon, although Korbuk had no need for the plans and the shank. *(epic log, 2026-12-30)*
 - `game` Warrior Pre-1.5: Drevlon Knacknabber stood in East Karana at about -1423, -2701 and had the Redblade Family Sword. *(done by a player by hand, 2026-12-30)*
+- `server` Drevlon Knacknabber comes every 20 minutes at -1424, -2702 in East Karana. *(alla_seeds of TurboMobs, from the server's own site; he was killed there on 30 Dec, 2026-12-30)*
 
 ## Items and augments
 
@@ -66,6 +67,8 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 - `game` Project Lazarus has the OLD Commonlands: commons (west) and ecommons (east), not the one new zone of the public data. From commons one gets into ecommons at about X -1609, Y -251. *(walked by a player, 2026-12-30)*
 - `game` On foot to Kargek Redblade: commons > ecommons at X -1609, Y -251; ecommons > freportw at -1545, 376; freportw > freporte at -622, -395. Kargek stands at about -567, -236 in freporte. The server has the OLD Freeport (freportw, freporte), laznewb calls it freeportwest and freeporteast. *(walked by a player, 2026-12-30)*
 - `game` From North Karana into East Karana: straight east over the bridge, the zone line is at about X -3081, Y 17. *(walked by a player, 2026-12-30)*
+- `data` The way into Anguish is in Wall of Slaughter at loc 1712, 1350. The Plane of Tranquility leads into the Plane of Hate (loc 1086, -1894) and the Plane of Fear (loc 1995, -700). *(labels on the maps of the game, 2026-12-30)*
+- `game` Kaedric Morryn, when one is in an expedition already: say ready, and he moves you in at once. *(old logs of a player, 2026-12-30)*
 - `game` The lockout of the Kaesora Library begins when it is opened and lasts two hours, also when one quits it. *(Kaedric Morryn, 30 Dec: opened 16:08, at 16:42 still 1 hour 26, 2026-12-30)*
 - `game` Valium ports to commons and to nro (North Ro). To East Freeport the shortest way is North Ro and one zone line. *(his list; the zone line itself is from public data, not walked yet, 2026-12-30)*
 - `game` Say "return" to Klonopin or Valium: they bring a toon into his active expedition. *(what Valium whispers, a player's hotkey, 2026-12-30)*
@@ -81,6 +84,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 
 ## Factions
 
+- `game` Dranik Loyalists: Vilria the Keeper and Grenlok the Converter in Anguish give 75 points each, the trash there and in Dranik's Scar 1 each. Ally is needed for the Anguish armor. Riftseekers: Keldovan the Harrier 20. *(old logs of a player, 2026-12-30)*
 - `guide` The numbers: Ally 1100, Warmly 750, Kindly 500, Amiable 100, Indifferent 0, Apprehensive -100, Dubious -500, Threatening -750. *(live EverQuest, 2026-12-28)*
 - `game` The Anguish armor NPCs give everything back without a word when the standing with the Dranik Loyalists is too low. *(refused hand-ins, 2026-12-28)*
 - `guide` They deal with allies of the Dranik Loyalists. It rises by killing noc, ukun and kyv in Dranik's Scar. *(live EverQuest, EQEmulator data, 2026-12-28)*
@@ -91,6 +95,8 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 - `game` Anguish, a whole clear with two groups on 28 Dec 2026: Keldovan 17:50, Vilria 18:55, the three Tormentors 19:28, Ture 20:04, Minas 20:18, Charial 20:28, Hanvar 20:50, Vangl 21:05, Overlord Mata Muram 21:21 to 21:30. Bosses hit for 4,400 to 6,500 and rampage. *(fight records, 2026-12-30)*
 - `server` Anguish: each hound of Keldovan that dies makes him weaker (resists, slow, accuracy). Keldovan and Ture rampage: a second sturdy toon is needed. Mind the distance to Ture. Hanvar comes with five adds, heals himself very fast, and his health locks for each dead add. Every toon needs a Mirrored Mask (from trash) for Overlord Mata Muram. *(lazaruseq.com/pages/citadel-of-anguish, seen through a search engine, 2026-12-30)*
 - `guide` Arch Magus Vangl is reached by clicking the rune on the door at the top of the stairs, when Keldovan, the ring event, Ture and Hanvar are dead. Overlord Mata Muram ports all into the room of Ture at about 30 percent. *(Allakhazam, runen.co.uk, Rasper's Realm, 2026-12-30)*
+- `game` Anguish: Jelvan stands with the three Tormentors. Hail him and say help: "You must help me. You must destroy them." Grenlok the Converter is a small named there, too. *(old logs of a player, 2026-12-30)*
+- `game` Nightveil hub (discordtower): Lucian Droveth opens a nightmare: whisper nightmare, then say ready. Four hours, no more than six. He speaks to those who have climbed as far as one can. *(old logs of a player, 2026-12-30)*
 - `game` After any spell no gem is ready for 1.5 seconds. *(measured, 2026-12-26)*
 - `guess` AAs and clickies do not share these 1.5 seconds. *(believed, 2026-12-26)*
 - `game` Many discs share one timer: a small one in the burn can lock out the big one for minutes. The timer group is in the client's spell file, MacroQuest does not give it on this build. *(spell file, burns, 2026-12-23)*
@@ -99,6 +105,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 
 ## MacroQuest
 
+- `game` Me.Heading.Degrees counts with the clock (90 = east), /face heading against it (270 = east). In EverQuest X gets smaller to the east. *(crossing from commons into ecommons, 30 Dec, 2026-12-30)*
 - `game` When a toon comes into a zone the game tells him of EVERY NPC in it, however far away: NearestSpawn without a radius finds them all. *(run log: all three named of the Kaesora Library from the entrance, 2026-12-30)*
 - `game` /lua run does not start a script with an argument that begins with a minus. Write m709 for -709. *(four trips that never started, 2026-12-29)*
 - `game` /travelto belongs to MQ2EasyFind. When that plugin is not loaded nothing happens and nothing is said. *(a dump with MQ2EasyFind=0, 2026-12-30)*

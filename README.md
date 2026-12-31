@@ -19,22 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.94** (2026-12-30)
+Newest version: **3.96** (2026-12-30)
 
-**3.94, eight scans for the database**
+**3.96, alerts that you see**
 
-- Home > Scans. Without playing: your old logs (kills, loot, faction hits, spells, sentences of NPCs), the maps of the game (ways from zone to zone), and the data that TurboMobs has brought along (places, respawn times, placeholders).
-- By itself: everybody in the whole zone, not only near the leader, and how long a named stays away.
-- Tours of one toon: all merchants of a city, talking to its NPCs, and a scout tour through every zone that has a port.
-- Epics use it: a mob is not up, but his placeholder stands there: that one dies first.
+- Big letters on the screen, also when the window of EQmanager is closed: a named that you need is up, an epic or a run waits for you, somebody is left behind or too far away, or something was stopped for safety. It blinks at first and stays until you press OK.
+- For a named: Target him, Walk to him.
+- Gear & loot > What to farm: switch it off, choose the size, and see how it looks. Drag it to where you want it.
 
 Before that:
 
+- **3.95:** the right direction, where to farm, and an alert
+- **3.94:** eight scans for the database
 - **3.93:** a database that grows by itself, and who gets it in a raid
 - **3.92:** ask your own toons first, Anguish, and who gets it
 - **3.91:** every lesson for every epic
-- **3.90:** the right toon loots his epic piece
-- **3.89:** the library run goes on where it was
 <!-- end of NEW -->
 
 ## Install
@@ -83,6 +82,8 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Inventory, BiS and loot** for the whole crew.
 - **Food and water:** every toon keeps 1,000 of each and fills up in a safe zone. The best food of the class for toons that never use it up.
 - **Who gets it:** what is left in the corpses, which toon needs it, and one click to send him. Works in raids too.
+- **What to farm:** which zone has the most pieces and upgrades that your toons still miss, and big letters on the screen when a named you need is up.
+- **A notebook of the bosses and the usual prices:** written down by itself, shown when you need it. Swap your data with friends, without names.
 - **Scans:** it reads your old logs, the maps of the game and TurboMobs' data, and can send one toon to look at every zone, merchant and NPC.
 - **A database that grows by itself:** your toons write down the NPCs, drops, prices and sentences they see on your server. It stays on your computer, and no names are in it.
 - **Soul augments:** who has The Sated Soul or The Tranquil Soul, who has the parts, and one button to make it.
@@ -157,6 +158,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Loot sync**: Copy TurboLoot's item rules into E3's loot file.
 - **Soul augments**: The Sated Soul for tanks, The Tranquil Soul for everybody else: who has one, and how to make one.
 - **Turn-ins**: Hand items to an NPC from any toon.
+- **What to farm**: Which zone has the most that your toons still need, for epics and for BiS.
 - **Who gets it**: What was left in the corpses, who needs it, and one click to send him.
 
 **Tools**
@@ -584,6 +586,20 @@ Who drops it, who sells it, which quest gives it, and what it is made from.
 If not:
 - It is not there: the server has made this item itself. The data is the public one.
 
+#### Find out where to farm
+Which zone has the most pieces and upgrades that your toons still miss, and an alert for named mobs.
+
+1. Open **Gear & loot > What to farm** and press **LOOK**.
+2. Choose **Pieces for epics** or **Upgrades (BiS)**. The best zone is on top.
+3. Open it: who has what, how often, for whom, and how you get there.
+
+*It worked when:* A list of zones with numbers. In the zone big letters come on the screen when a named of the list is up, with buttons to target him, to walk to him, and to put it away.
+
+If not:
+- Nothing in the list: **Home > NPCs and factions** Get the world data, and **Home > Scans** Read all of it.
+- Too many alerts: take the tick from **Also for upgrades**.
+- Too small or in the way: choose **Very big**, and drag it to another place. **Show me how it looks** tries it.
+
 #### Decide who gets a thing from a corpse
 Shows what was left in the corpses and which of your toons needs it. One click sends him.
 
@@ -668,7 +684,7 @@ If not:
 - The chamber is not empty: take the things out first.
 
 #### Check the faction for the Anguish armor
-The four armor NPCs only deal with an Ally of the Dranik Loyalists.
+The four armor NPCs only deal with an Ally of the Dranik Loyalists. Vilria the Keeper and Grenlok the Converter in Anguish give 75 points each.
 
 1. In the control panel choose the toons.
 2. Open the row More and press **Check faction**.
@@ -800,6 +816,7 @@ If not:
 - No answer: PowerShell is blocked on this computer.
 - The scout died: he goes on with the next zone when you start the tour again. Zones of this week are left out.
 - Press **STOP** at any time: he goes to the Temple of Marr.
+- FRIENDS: **Make a file for a friend** makes one zip, no names of toons are in it. His file belongs into your Downloads folder, then **Read the file of a friend**.
 
 #### The database that grows by itself
 While you play, all toons write down what they see: NPCs, corpses and what was in them, merchants with prices, and what NPCs say. It is the truth about this server.
@@ -1326,6 +1343,13 @@ Get the newest EQmanager in two clicks.
 - Update to <version> downloads it, checks it, backs up your folder and puts it in.
 - Restart EQmanager here, or on every toon.
 - Something wrong after an update? Roll back from Backups.
+
+#### What to farm
+Which zone has the most that your toons still need, for epics and for BiS.
+
+- Press LOOK. It takes a moment.
+- Open a zone: what drops there, from whom, how often, and for which toon.
+- The alert is on by itself: big letters on the screen when a named that you need is up in your zone. Show me how it looks tries it.
 
 #### What we know
 What was found out about Project Lazarus and its tools, and how sure each fact is.

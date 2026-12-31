@@ -60,6 +60,12 @@ Read this before you build, change or advise anything. Every line is something t
   Because: A healer was set back to Assist Type=Off, and two of his click items stayed behind in Melee Abilities. They did not fire once for three days, and nobody was told.
 - **What may be there twice is looked up place by place, and picked up from that place.**
   Because: An item looked up by its name is only the first one of that name. A toon who wears one and has a second one in his bag seemed to have none.
+- **What our own watchers can see with their own eyes (the open corpse) is taken from there. The other tool only has to leave the thing where it is.**
+  Because: Loot for the right toon hung on a line in the log of another tool, and on a rule in its list. With the rule IGNORE there is no line at all.
+- **Something that takes loot by itself looks first whether everybody there is his. Somebody else there: only when he says so.**
+  Because: His toons were in a raid with other players when the jars dropped.
+- **Bank means both: his own and the shared one.**
+  Because: The bank of a toon was searched, and the thing lay in the shared bank.
 - **Do not build a program that reads those pages by itself. What is free to download: the database of EQEmulator (github.com/peqarchive/peqdatabase), which the server is built on; it does not have the server’s own changes. For the characters: he opens and copies the page. Fully automatic only when the staff allows it.**
   Because: The website of the server asks programs to stay away from all its pages (characters and the item and NPC lists).
 - **Keep what he has to upload under 30 MB. Leave out what both halves have, and the code of other tools.**
@@ -256,6 +262,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: The turn-in for the gear was built as a section of its own, and he did not find it. He looked in the pull-down where his other turn-in is.
 - **Worn: never offered. Attuned: never by itself, only with his tick, and say what the ini tells about it. Do not decide for him, show him what he needs to decide.**
   Because: Everything attuned was kept for good by the turn-in. He knows better: attuned and in the ini (by its name or its click effect) is most likely still used, attuned and not in the ini is most likely replaced and can go.
+- **The YES is a limit. He reads the real price right before he buys, and when it is more, nothing is bought. What is not known is asked for first, never put into the sum as a guess.**
+  Because: Things are bought by itself, with a subtotal and one YES.
 - **Follow the whole chain from the finger to the toon: was it pressed, sent, received, read, done? The first link without a trace is the place. One cause found does not mean it is the only one.**
   Because: They stood still after a button. One cause was found and fixed, and called THE cause. The log did not even have the press in it: the button had never reached the other computer.
 - **A fact goes into lib/facts.lua with a status and a source, in the same delivery in which it was learned. A wrong one is corrected there. His standing rules stand in his notes as well, not only in the memory of an AI.**

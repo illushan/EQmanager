@@ -42,6 +42,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: A slip in the search for Call of the Hero would have stopped a whole armor trip.
 - **In a dump take the FIRST section with a name, or the one with the latest time in it.**
   Because: I read an old copy of a log: in the dump the newest comes first, and older ones are rolled in at the end.
+- **What stands in a pcall is run once in a test exactly as it stands in the program.**
+  Because: A name that does not exist at that place, inside a pcall: it would have failed without a word, and the records would have been without damage.
+- **What learns from a player is tested with a REAL recording of a player, not only with one that I made up. The recording stays as a test (tests/data_tacvi_401.txt).**
+  Because: The builder was right with my own example, and with the first real recording (Tacvi) it would have tried to kill the quest NPC, taken a boss who comes back for dead, and made four bosses out of four helpers.
 - **Do not build a program that reads those pages by itself. What is free to download: the database of EQEmulator (github.com/peqarchive/peqdatabase), which the server is built on; it does not have the server’s own changes. For the characters: he opens and copies the page. Fully automatic only when the staff allows it.**
   Because: The website of the server asks programs to stay away from all its pages (characters and the item and NPC lists).
 - **Keep what he has to upload under 30 MB. Leave out what both halves have, and the code of other tools.**
@@ -214,6 +218,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: Update EQmanager asked three times for Y and Enter, although he had just double-clicked it.
 - **An order is not done because it was given: look whether it is DONE, and give it again. Each toon has a helper that walks and looks whether he fights (lib/keepup.lua). The driver waits a little and often, not far ahead and late.**
   Because: The group did not keep up, and sometimes stood there when they were attacked. The follow of E3 lost the driver on stairs, and assist me was said once, when they were 180 away.
+- **After /nav wait at least 1.5 seconds before looking whether somebody walks, and do not give the order again before that. Use B.walk, which is proven in the game, instead of a walk of its own.**
+  Because: Go get orbs: "cannot get to Orbs", and he had to walk there himself. The order to walk was given, looked at after 0.7 seconds, and taken back, because nobody walked yet: the way was still being worked out. The same haste was in the new helper of the group.
+- **A file from somebody else is only READ, line by line, with a list of what is allowed. It is never run as a program, and he sees all of it before it is taken in.**
+  Because: Runs are shared between players.
 - **Follow the whole chain from the finger to the toon: was it pressed, sent, received, read, done? The first link without a trace is the place. One cause found does not mean it is the only one.**
   Because: They stood still after a button. One cause was found and fixed, and called THE cause. The log did not even have the press in it: the button had never reached the other computer.
 - **A fact goes into lib/facts.lua with a status and a source, in the same delivery in which it was learned. A wrong one is corrected there. His standing rules stand in his notes as well, not only in the memory of an AI.**

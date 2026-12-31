@@ -19,22 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **3.99** (2026-12-30)
+Newest version: **4.01** (2026-12-30)
 
-**3.99, the group keeps up, and build your own run**
+**4.01, share your runs, and make them better**
 
-- In runs, epics and armor trips each toon has a helper of his own: he finds his own way to the driver, and looks whether he really fights. Not? He begins, and the driver says "assist me" again. The driver waits a little when somebody drops back.
-- Somebody is stuck: a door, a step to the side, and then Call of the Hero by whoever in the group has it: AA, spell, or the Wayfarers Brotherhood Emblem in a charm. Nobody has it: big letters say who is stuck.
-- Home > Runs > Build a run: give it a name and do it once. EQmanager looks on, goes through it with you, and there is a new run in the list. All of it is in the dump.
-- A fight on the way does not count for the fifteen minutes of walking any more.
+- SHARE this run: one small text file for Discord or a friend. Take in a run: from a file in your Downloads or from the clipboard. You see every step before it is taken in. The file is only read, there can be no program in it, and no names of your toons are in it.
+- Make it better: after each try it asks about what did not work. One step can be shown to it again. After building it asks what matters at each boss.
+- Give it to my AI: copies the run, all that was seen, how it went, and how a run is written. The AI asks you what it does not know and gives you the run back: take it in from the clipboard. The dump has all of it, too, and RUNS.md explains it.
+- Build a run understands bosses who vanish and come back, helpers with a name of their own, bosses who take long, and it leaves out what you did afterwards.
 
 Before that:
 
+- **4.00:** the timer, the records, and the orbs
+- **3.99:** the group keeps up, and build your own run
 - **3.98:** Go get orbs
 - **3.97:** one double-click
 - **3.96:** alerts that you see
-- **3.95:** the right direction, where to farm, and an alert
-- **3.94:** eight scans for the database
 <!-- end of NEW -->
 
 ## Install
@@ -75,7 +75,9 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 
 **Runs**
 - **The Citadel of Anguish:** boss by boss, with the plan for each. New and not tried yet. The way in and the last two bosses are still yours.
-- **Build your own run:** press a button, do something once, and EQmanager makes a run of it. It goes through every step with you.
+- **A timer and records:** every run is timed against your best one. Fastest run and most damage a second are kept.
+- **Build your own run:** press a button, do something once, and EQmanager makes a run of it. After each try it asks what to do better, and your AI can help.
+- **Share runs:** one small text file for Discord. Take in the runs of others, and see every step before you do.
 - **The group keeps up:** each toon finds his own way to the driver and looks whether he really fights. Somebody is stuck? Whoever has Call of the Hero pulls him in.
 - **The Nightveil spires:** the Kaesora Library and Kaesora. EQmanager opens it, brings everybody in, and fights its way to the three named while you look on. Everybody died? They buff, go back in and go on. The library was done from beginning to end; Kaesora is not tried yet.
 
@@ -487,6 +489,7 @@ The Kaesora Library (second spire), Kaesora (first spire) and the Citadel of Ang
 
 If not:
 - ANGUISH: before each boss it stops and says what matters. Buff, then press **READY, go**. The way in, Arch Magus Vangl and Overlord Mata Muram you do yourself for now: it looks on and writes down how.
+- THE CLOCK runs from the start to the last step, also over a stop, a death and an update. A new run begins a new time. The records stand at the top of each run: the fastest one, and the most damage a second (only the seconds of fighting count). A new record comes in big letters. "Tell the group" says them.
 - SOMEBODY IS STUCK: he tries a door and a step to the side first. Then whoever in the group has Call of the Hero pulls him in: a magician, or a toon with the Wayfarers Brotherhood Emblem in a charm. Nobody has it: big letters say who is stuck.
 - YOU PRESSED STOP, or there was an update: press **GO ON with this one**. Nobody quits it, and the dead named are skipped.
 - EVERYBODY DIED: you need not press anything. All go to the Temple of Marr, buff, go in again and go on. After each death fewer mobs are taken along. After the fourth one he asks you.
@@ -497,17 +500,43 @@ If not:
 Do something once, and EQmanager makes a run of it: it looks on, then goes through it with you, step by step.
 
 1. Open **Home > Runs** and press "Build a run". Give it a name and press "Look at what I do".
-2. Play it as you always do, with your group. A small window shows what is written down.
-3. Something matters, for example "kill the adds first": type it into the small window and press "Write it down". It belongs to the next thing you do.
-4. Press "I am finished". On **Home > Runs** it shows each step: right, leave it out, or I do this myself.
-5. Press "Save it". The run is in the list. Begin with **Start, only one step**.
+2. Play it as you always do, with your group. A small window shows what is written down. Something matters? Type it in and press "Write it down": it belongs to the next thing you do.
+3. Press "I am finished". On **Home > Runs** it shows each step: right, leave it out, or I do this myself. Then "Save it".
+4. It asks what matters at each boss. Answer, or press "Nothing special". Then "Save it".
+5. Begin with **Start, only one step**.
 
 *It worked when:* Your run is in the list below the others.
 
 If not:
+- You forgot to press "I am finished": press it later. What you did after leaving the expedition is not taken.
+- It understands: ports, words to NPCs, expeditions, walking into other zones, named mobs, bosses who come back, helpers with a name of their own, places where you fought. Handing things in and clicking doors it asks you to do.
 - Nothing is written down: the bot watcher has to run on the toon you play.
-- It understands: ports, words to NPCs, expeditions, walking into other zones, named mobs, places where you fought. Handing things in and clicking doors it asks you to do.
-- A step is wrong: delete the run, and build it once more. What you did is in the dump: the AI can repair it, too.
+
+#### Make your run better
+After each try it asks about what did not work, and an AI can go through it with you.
+
+1. Let the run go. It stops, or you had to help: open **Home > Runs** and your run, and press "Make it better".
+2. Answer the questions. "Look on while I do this step again": do only this step by hand, then press "I am finished".
+3. Press "Save it", and try it again.
+4. For more: press **Give it to my AI**, then "Copy it for my AI", and paste it into a chat (Ctrl+V). The AI asks you, too, and gives you the run back. Copy its answer, and press "Take in a run", then "From the clipboard".
+
+*It worked when:* Each try it needs less help.
+
+If not:
+- The dump has everything as well: your runs, what was seen, how each try went, and how an AI has to write a run.
+
+#### Share a run, or take one in
+A run is one small text file. Give it to others, or use theirs.
+
+1. Share: open your run on **Home > Runs** and press **SHARE this run**. The folder opens with the file "EQmanager run - name.txt". Put it into Discord.
+2. Take in: save the file into your Downloads, press "Take in a run", and click its name. Or copy its text and press "From the clipboard".
+3. Look at the steps: this is all that it will do. Then "Take it in".
+
+*It worked when:* It is in your list. Begin with **Start, only one step**: it was made for another group.
+
+If not:
+- No names of your toons are in the file. Look at your own notes all the same before you give it away.
+- It is only read, never run: there can be no program in it. A line that is not understood is left out, and it says so.
 
 ### Items, bags and faction
 

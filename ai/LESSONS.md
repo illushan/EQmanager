@@ -50,6 +50,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: Stop the orbs, Stop the scout and the stop of the second group never arrived: MacroQuest does not start a script that is running already.
 - **Not to be seen is not dead. Dead is who stays away for longer than he ever does, and only one place in the program decides it.**
   Because: A boss who vanishes or makes copies of himself was written down as dead in the first moment without him. After Stop and GO ON the run would have left him out.
+- **Before something is handed in, sold or destroyed: is it attuned, and does the ini of this toon use it? Then it stays. And the first piece is a test: no reward to be seen, not one more.**
+  Because: Everything of Tacvi was to be handed in, by a ready command. The toon who was to carry the second pieces heals the tank with just such a piece out of his bags: it would have been gone.
 - **Do not build a program that reads those pages by itself. What is free to download: the database of EQEmulator (github.com/peqarchive/peqdatabase), which the server is built on; it does not have the server’s own changes. For the characters: he opens and copies the page. Fully automatic only when the staff allows it.**
   Because: The website of the server asks programs to stay away from all its pages (characters and the item and NPC lists).
 - **Keep what he has to upload under 30 MB. Leave out what both halves have, and the code of other tools.**

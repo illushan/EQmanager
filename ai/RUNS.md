@@ -24,6 +24,9 @@ The kinds, with the fields each one needs:
 - RUN_LOOT: Wait until everything is looted. Behind each boss.
 - RUN_CLEAR (zone): Kill everything that is still up, when the player has ticked it. count as above.
 - RUN_ASK (text): It stops and asks the player to do something himself: handing things in, clicking a door.
+- RUN_GEAR (npc, zone): Only for Tacvi and Txevu: the driver loots the gear of the boss npc, what he has already goes to a second toon. Behind RUN_LOOT.
+- RUN_POK: All go home to the Plane of Knowledge with Origin. zone=poknowledge
+- RUN_SYMBOLS: Everybody hands his gear of Tacvi and Txevu to Zenma for Taelosian Symbols. Attuned things and what his ini uses he keeps. npc=Zenma | zone=poknowledge
 - RUN_LEAVE: Leave the expedition, when the player has ticked it. Last step. zone=freeporttemple
 
 text = what is done, in words (the player sees it). Every kind can have it. No quotes, no | and no slash in a value.

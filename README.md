@@ -19,23 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.05** (2026-12-31)
+Newest version: **4.06** (2026-12-31)
 
-**4.05, Stop all turns off everything**
+**4.06, the gear of Tacvi becomes symbols**
 
-- Stop all: every toon turns himself off, on both computers, also those who are not in the group. He looks what really runs, stops all of EQmanager's scripts, and looks again until nothing is left. It says EVERYTHING IS OFF, or where something is still running.
-- Before, the bot watcher of your own toon stayed on, and went on warning about toons who are too far away.
-- After "Keep this window" nothing starts again by itself. Start all turns it on.
-- Looting, E3 and walking are put back when something was stopped in the middle.
-- The red STOP also stops the newer helpers: runs, orbs, scout, follow.
+- A run through Tacvi or Txevu: the driver loots all gear behind each boss. What he has already goes to a second looter, whom you choose above START.
+- After the last boss all go home to the Plane of Knowledge with Origin, and the gear goes to Zenma for Taelosian Symbols. A run that is saved already gets this by itself.
+- Gear & loot > Turn-ins: a button for the gear that is in the bags now.
+- Attuned pieces and pieces that a toon uses in his E3 ini are never handed in. When the first piece brings no symbol, it stops.
 
 Before that:
 
+- **4.05:** Stop all turns off everything
 - **4.04:** bosses who make copies of themselves
 - **4.03:** bosses who call helpers and vanish
 - **4.02:** every toon gets his own orbs
 - **4.01:** share your runs, and make them better
-- **4.00:** the timer, the records, and the orbs
 <!-- end of NEW -->
 
 ## Install
@@ -636,6 +635,20 @@ Who drops it, who sells it, which quest gives it, and what it is made from.
 
 If not:
 - It is not there: the server has made this item itself. The data is the public one.
+
+#### Tacvi and Txevu gear for Taelosian Symbols
+Zenma in the Plane of Knowledge takes the gear and gives a Taelosian Symbol for each piece.
+
+1. Open **Gear & loot > Turn-ins** and scroll to "Gear of Tacvi and Txevu".
+2. Press **Hand it in** beside the toon who has the gear in his bags. He goes to Zenma himself.
+3. In a run through Tacvi you need not do it: the driver loots all gear, what he has already goes to the second looter, and in the end all go home and hand it in. Who the second looter is stands on **Home > Runs**, above START.
+
+*It worked when:* It says how many pieces were handed in and how many symbols came.
+
+If not:
+- A piece stays in his bags: it is attuned, or a line of his E3 ini uses it. That is on purpose.
+- "I see no symbol for it": it has stopped after the first piece. Look into his bags and his currency. It is right? Press it again.
+- Which pieces are taken stands in config, e3 Macro Inis, Lazarus_SymbolItems.ini: what is marked Trade.
 
 #### Get orbs for the whole group
 Every toon gets a stack (1,000) of Orb of Shadows from the player Orbs in the Temple of Marr.

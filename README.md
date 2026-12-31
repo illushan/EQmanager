@@ -19,21 +19,23 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.02** (2026-12-30)
+Newest version: **4.05** (2026-12-31)
 
-**4.02, every toon gets his own orbs**
+**4.05, Stop all turns off everything**
 
-- Go get orbs: every toon goes to Orbs himself, one after the other, hails him and takes a stack of 1,000. Nothing is handed out any more. Who has a stack already is left out.
-- It died right beside Orbs with "expected bool, got nil". That cannot happen any more, in none of the scripts.
-- Stop works for the orbs, the scout tour and the second group.
+- Stop all: every toon turns himself off, on both computers, also those who are not in the group. He looks what really runs, stops all of EQmanager's scripts, and looks again until nothing is left. It says EVERYTHING IS OFF, or where something is still running.
+- Before, the bot watcher of your own toon stayed on, and went on warning about toons who are too far away.
+- After "Keep this window" nothing starts again by itself. Start all turns it on.
+- Looting, E3 and walking are put back when something was stopped in the middle.
+- The red STOP also stops the newer helpers: runs, orbs, scout, follow.
 
 Before that:
 
+- **4.04:** bosses who make copies of themselves
+- **4.03:** bosses who call helpers and vanish
+- **4.02:** every toon gets his own orbs
 - **4.01:** share your runs, and make them better
 - **4.00:** the timer, the records, and the orbs
-- **3.99:** the group keeps up, and build your own run
-- **3.98:** Go get orbs
-- **3.97:** one double-click
 <!-- end of NEW -->
 
 ## Install
@@ -825,6 +827,21 @@ If not:
 - Nothing comes: **Trigger actions ON (untick to stop every actio** may be off, or the text of the line is not exactly the same.
 
 ### When something is wrong
+
+#### Turn everything of EQmanager off
+On every toon, on both computers: the window, the watchers, the helpers, runs, orbs, all of it.
+
+1. Press "Stop all" at the top left of the window.
+2. Choose "Close this too" to turn off everything, or "Keep this window" to keep only the window.
+3. Wait a few seconds. It says EVERYTHING IS OFF and on which toons.
+
+*It worked when:* It says EVERYTHING IS OFF, with the names. With "Keep this window" it stands in the window, else in the MacroQuest window.
+
+If not:
+- STILL RUNNING on somebody: press it once more. It says which script it is.
+- No answer from somebody: he was zoning, or has an older EQmanager. He was told to stop in the old way.
+- Turn it on again: "Start all", or /lua run EQmanager.
+- Other tools (TurboGear, AdventureTime, ButtonMaster and so on) stay on: they are not a part of EQmanager.
 
 #### Make one file for the AI
 Everything about your setup in ONE file. You never need to upload anything else.

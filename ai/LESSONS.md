@@ -48,6 +48,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: The builder was right with my own example, and with the first real recording (Tacvi) it would have tried to kill the quest NPC, taken a boss who comes back for dead, and made four bosses out of four helpers.
 - **A running script is stopped by a word in a file, and the word is left by ANOTHER script (stopit.lua).**
   Because: Stop the orbs, Stop the scout and the stop of the second group never arrived: MacroQuest does not start a script that is running already.
+- **Not to be seen is not dead. Dead is who stays away for longer than he ever does, and only one place in the program decides it.**
+  Because: A boss who vanishes or makes copies of himself was written down as dead in the first moment without him. After Stop and GO ON the run would have left him out.
 - **Do not build a program that reads those pages by itself. What is free to download: the database of EQEmulator (github.com/peqarchive/peqdatabase), which the server is built on; it does not have the server’s own changes. For the characters: he opens and copies the page. Fully automatic only when the staff allows it.**
   Because: The website of the server asks programs to stay away from all its pages (characters and the item and NPC lists).
 - **Keep what he has to upload under 30 MB. Leave out what both halves have, and the code of other tools.**
@@ -226,6 +228,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: Runs are shared between players.
 - **The function in mq.delay answers true or false, never nil: lib/safedelay.lua sees to it in every script. A pretend world in a test is as strict as the real one.**
   Because: Go get orbs died right beside Orbs: "mq.delay callback result: expected bool, got nil" (his photo). My tests let an answer of nothing pass, MacroQuest does not.
+- **Do not only measure WHEN something happens, look for what happened just BEFORE it, every time. Then ask him.**
+  Because: A boss comes back: the builder had only measured how long it takes. He said that the hatchlings have to die first, and the recording showed it to the second.
+- **Do not keep a list by hand of what has to be stopped: ask what is running, stop it, and LOOK AGAIN. Everything that starts something by itself has to know that it was turned off on purpose.**
+  Because: Stop all left the bot watcher running on his own toon (his photo), and a friend went on getting distance warnings. The button had a list of three names, one toon was forgotten, and what it had stopped was started again after five seconds.
 - **Follow the whole chain from the finger to the toon: was it pressed, sent, received, read, done? The first link without a trace is the place. One cause found does not mean it is the only one.**
   Because: They stood still after a button. One cause was found and fixed, and called THE cause. The log did not even have the press in it: the button had never reached the other computer.
 - **A fact goes into lib/facts.lua with a status and a source, in the same delivery in which it was learned. A wrong one is corrected there. His standing rules stand in his notes as well, not only in the memory of an AI.**

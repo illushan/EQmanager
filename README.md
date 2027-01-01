@@ -19,21 +19,20 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.39** (2027-01-01)
+Newest version: **4.40** (2027-01-01)
 
-**4.39, Fix it, and buying in the Bazaar**
+**4.40, the dump into the chat**
 
-- Home > Next session: after Fix it the page says FIXED in green. The button is only there while something is stopped or has failed.
-- Something to buy that a toon has already, in his bags or in his bank, comes off the list by itself as soon as a scan has seen it.
-- The search in the Bazaar tries four ways, keeps the one that works, and writes each of them into its log. When you search by hand it looks on, and writes down how the window stood.
+- A second icon on the desktop: Send dump to AI. It finds the newest dump, copies it, and opens your chat. Click into the message box and press Ctrl+V. The first time it asks for the address of the chat. For another chat later: copy its address first, then double-click.
+- The same inside the game: Copy it and open my chat, in the line at the top when a dump is ready, and on Help > One dump for the AI.
 
 Before that:
 
+- **4.39:** Fix it, and buying in the Bazaar
 - **4.38:** one dump button less
 - **4.37:** a plotted way, and a hex with one button
 - **4.36:** records end at the goal, and every run has a history
 - **4.35:** the GM buff counts
-- **4.34:** together from spot to spot
 <!-- end of NEW -->
 
 ## Install
@@ -89,6 +88,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Gear for symbols:** hands the gear of Tacvi, Txevu and the Plane of Time to Zenma and Klorg, for every toon. Attuned things and click items in use stay. A run through Tacvi does it at the end by itself.
 - **Symbols from insignias:** the other toons bring what is missing, the rest is bought, with a subtotal first, and one toon makes the symbols.
 - **Run control:** pause a run, play by hand, and resume: it goes on behind what you have done.
+- **Send dump to AI:** an icon on your desktop. It copies the newest dump and opens your chat, you press Ctrl+V.
 - **Packs:** your AI gives you a small file, EQmanager finds it in Downloads, and you say yes or no. No new EQmanager needed.
 - **A line that blinks:** when there is something to press it stands at the very top, with its button. Also when your tribute is off where you fight.
 - **Two scans at the top:** one for you, one for your AI. It says when your AI wants to know something from the game.
@@ -1033,6 +1033,20 @@ The logo, Send to and the two scans take a good part of the window. One click hi
 
 If not:
 - At every start EQmanager opens in full again, with the top part.
+
+#### The dump into your chat
+With the icon Send dump to AI on your desktop.
+
+1. Make the dump as always.
+2. Double-click the icon Send dump to AI on your desktop. In the game it is the button **Copy it and open my chat**.
+3. Only the first time: open your chat in the browser, click the address at the very top, press Ctrl+C, go back to the black window and press Enter.
+4. Your chat opens. Click into the message box and press Ctrl+V. Then send it.
+
+*It worked when:* The file stands in the message box of the chat.
+
+If not:
+- Nothing comes with Ctrl+V: the folder is open, too, drag the marked file into the chat.
+- You have a new chat: copy its address first, then double-click the icon.
 
 #### Your AI sends something to EQmanager
 A small file from the chat, and no new EQmanager.

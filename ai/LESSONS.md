@@ -270,6 +270,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: A toon was called short of an augment that he had: it was inside of a combined one, whose name no list knew.
 - **Before something is called unknown: search the code of all his tools for it.**
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
+- **A finding names whose job it is. What the AI can repair or find out is never put before him. What is his has one button. An old list is thrown out when it is no longer needed.**
+  Because: Troubleshoot showed 24 things, and the AI still "needed" 10. He did not know what to do. Not one of the 24 was his to do, and the 10 were tests of our own pages from weeks ago.
 - **One thing to do has one button, with a name that says what it does. Beside it stands whether it is needed now.**
   Because: There were fourteen scan buttons on eight pages, and one was called Scan "Send to". He did not know what it means, or whether he should press it.
 - **What is needed ONE time is a request (lib/aiask.lua, SCAN FOR THE AI). What is needed all the time is built in, and he never sees it. Both end up in the one AI dump, and nothing for an AI is put anywhere else.**

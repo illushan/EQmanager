@@ -19,21 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.22** (2026-12-31)
+Newest version: **4.23** (2026-12-31)
 
-**4.22, two scans, clearly marked, at the top of every page**
+**4.23, nothing for you to do, unless it says so**
 
-- SCAN MY TOONS: every toon who is on, with a tick for their banks. Beside it stands how far it is, or how old the last scan is. The old scan buttons on eight pages are gone, and the page Home > Scans is now called Fill the database.
-- SCAN FOR THE AI: beside it stands whether the AI asks for something. A request is a short text that comes with an update or is pasted from the chat. It can only look, it can do nothing in the game. The answers go into the AI dump.
-- The AI dump has everything that is collected for an AI: also prices, bosses, places in full and alerts, which stood outside of it. It says itself what is not in it, and where that is.
+- Troubleshoot sorts what it finds: what is yours (with one button, DO IT FOR ME), what the AI repairs with the next dump, and what is harmless, each with the reason. The red button at the top counts only what is yours.
+- "The AI still needs 10 things" is gone. EQmanager finds out by itself what it can; for anything else there is the one button SCAN FOR THE AI.
+- A scan that broke off days ago is no problem any more. The backup of eqclient.ini is made by itself when there is none. A spell that is only cast on command does not count as one that is cast in every fight.
+- The older history of the dumps is kept, without a warning.
 
 Before that:
 
+- **4.22:** two scans, clearly marked, at the top of every page
 - **4.21:** Type 12 augments, put in order
 - **4.20:** stats without buffs, next to the ones now
 - **4.19:** the caps of the attributes and resists
 - **4.18:** the hexes, made by themselves
-- **4.17:** items and stats in full
 <!-- end of NEW -->
 
 ## Install
@@ -963,6 +964,18 @@ If not:
 - Turn it on again: "Start all", or /lua run EQmanager.
 - Other tools (TurboGear, AdventureTime, ButtonMaster and so on) stay on: they are not a part of EQmanager.
 
+#### Troubleshoot: is there anything for me to do?
+It sorts what it finds: what is yours, what the AI repairs, and what is harmless.
+
+1. Look at the first line. "NOTHING FOR YOU TO DO" means just that.
+2. Does it say "1 THING FOR YOU"? Press "DO IT FOR ME", or the button below the thing.
+3. The two closed lists below are not for you. Open them only when you want to know.
+
+*It worked when:* The red button at the top of EQmanager counts only what is yours. No button: nothing.
+
+If not:
+- You cannot get along with a thing in the list: make the AI dump and upload it, the AI does it.
+
 #### Make one file for the AI
 Everything about your setup in ONE file. You never need to upload anything else.
 
@@ -1528,7 +1541,7 @@ A line in the log shows a text on the screen or starts a timer.
 #### Troubleshoot
 Every problem EQmanager can find, worst first, with a fix button where it can.
 
-- Read from the top: red is broken, amber is worth a look, grey is information.
+- "NOTHING FOR YOU TO DO": then there is nothing. Else your things stand below it, and "DO IT FOR ME" does what can be done by a button.
 - Press a fix button to fix it (it says what it will do, and backs up first).
 - Check everything again after you change something in game.
 

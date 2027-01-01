@@ -19,23 +19,23 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.45** (2027-01-01)
+Newest version: **4.46** (2027-01-01)
 
-**4.45, fewer pages**
+**4.46, What to farm, made anew**
 
-- Search has what Lookup had: who has an item and how many, mobs you have fought, where the reference team uses a thing. And the facts.
-- NPCs and factions: one box for where an NPC stands, what raises a faction, and how NPCs feel about each of your toons.
-- Setup > Folders has the page Locations, and Put my things back (a new computer, or a lost setup), which was on Start here.
-- Setup is only there until it is done. Later: Setup > Modules > Run setup again.
-- Gone: Flags & quests and Today, which lived off it, DPS & bots, Skills, Debuffs (as pages), the E3 ini editor, Start here. The DPS window still starts by itself, and the fixes in Troubleshoot work as before.
+- What is needed is told apart: EPIC, UPGRADE (BEST UP = the highest tier there is), TO MAKE (things an upgrade is made from), extras, and outgrown: a higher tier is in that slot already, or he knows the spell. Every scanned toon counts, also those who are not on.
+- Hold the mouse over a thing: its numbers, effects, No Drop or not, what it is worth, and what is better or worse than what your toon wears there now. The numbers come from your scans and, from now on, from every corpse and merchant that is opened.
+- RIGHT HERE: what the zone you are in has for you, and what is one zone away.
+- Sells well: a list that grows by itself. What a vendor pays is known when a thing drops, Bazaar prices come from every search there, one button looks up twenty more, and you can add your own.
+- Alerts in big letters when an epic piece, an upgrade or something that sells well lies on a corpse that is opened.
 
 Before that:
 
+- **4.45:** fewer pages
 - **4.44:** tidy folders
 - **4.43:** one folder for the ini backups
 - **4.42:** a clean-up
 - **4.41:** the time of a run is the time of its named
-- **4.40:** the dump into the chat
 <!-- end of NEW -->
 
 ## Install
@@ -174,7 +174,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Soul augments**: The Sated Soul for tanks, The Tranquil Soul for everybody else: who has one, and how to make one.
 - **Turn-ins**: Hand items to an NPC from any toon.
 - **Type 12 augments**: The type 12 augments (hexes): who has which, who needs one, and which Anguish item makes it. Below: the Research Jars.
-- **What to farm**: Which zone has the most that your toons still need, for epics and for BiS.
+- **What to farm**: What your toons really need and what sells well: where it drops, its numbers, and what lies right here.
 - **Who gets it**: What was left in the corpses, who needs it, and one click to send him.
 
 **Tools**
@@ -828,19 +828,21 @@ If not:
 - To stop: the same button says "Stop the orbs" while they are at it.
 - The orbs are gone the next day: do it again every day.
 
-#### Find out where to farm
-Which zone has the most pieces and upgrades that your toons still miss, and an alert for named mobs.
+#### Find out what to farm, and what to take along
+What your toons really need, what sells well, and what lies right where you are.
 
 1. Open **Gear & loot > What to farm** and press **LOOK**.
-2. Choose **Pieces for epics** or **Upgrades (BiS)**. The best zone is on top.
-3. Open it: who has what, how often, for whom, and how you get there.
+2. RIGHT HERE has what your zone drops for you. Below it the zones, the best one on top.
+3. Hold the mouse over a thing: its numbers, and what is better or worse than what your toon wears now.
+4. **MOST IMPORTANT** leaves out what somebody has outgrown. **Extras** and **Outgrown** still have all of it.
+5. **Sells well** has the prices. Type a thing you know and its price, and press **Add it**. The small x takes one out.
+6. **Show alerts**: what you want to see in big letters, and how big. **Show me how it looks** tries it.
 
-*It worked when:* A list of zones with numbers. In the zone big letters come on the screen when a named of the list is up, with buttons to target him, to walk to him, and to put it away.
+*It worked when:* Big letters come when a piece lies on a corpse that a toon opens, and when a named mob of the list is up.
 
 If not:
+- A thing has no numbers: nobody of yours has seen it yet. They come by themselves, or press **Numbers** for the page of the server.
 - Nothing in the list: **Home > NPCs and factions** Get the world data, and **Home > Fill the database** Read all of it.
-- Too many alerts: take the tick from **Also for upgrades**.
-- Too small or in the way: choose **Very big**, and drag it to another place. **Show me how it looks** tries it.
 
 #### Decide who gets a thing from a corpse
 Shows what was left in the corpses and which of your toons needs it. One click sends him.
@@ -1624,11 +1626,13 @@ Get the newest EQmanager in two clicks.
 - Something wrong after an update? Roll back from Backups.
 
 #### What to farm
-Which zone has the most that your toons still need, for epics and for BiS.
+What your toons really need and what sells well: where it drops, its numbers, and what lies right here.
 
-- Press LOOK. It takes a moment.
-- Open a zone: what drops there, from whom, how often, and for which toon.
-- The alert is on by itself: big letters on the screen when a named that you need is up in your zone. Show me how it looks tries it.
+- Press LOOK. Hold the mouse over a thing: its numbers, and against what your toon wears now.
+- RIGHT HERE has what this zone drops for you, One zone away what is next door.
+- MOST IMPORTANT leaves out what somebody has outgrown. Extras and Outgrown still have it all.
+- Sells well: what a vendor or the Bazaar pays. Add what you know yourself, x takes one out.
+- Show alerts: big letters when a piece lies on a corpse or a named mob is up.
 
 #### What we know
 What was found out about Project Lazarus and its tools, and how sure each fact is.

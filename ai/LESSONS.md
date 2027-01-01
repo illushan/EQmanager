@@ -132,6 +132,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **When something is in front of a toon, read everything that is free to read: later nobody can look.**
+  Because: Of each thing on a corpse only the name was kept, though the game tells its numbers, its slot and its value at that moment.
 - **What the leader does with his body (jump, door, lift), the group does after him. Look for it in every new step.**
   Because: Seven epic steps go forward over an edge. Only the one who does the epic would have jumped.
 - **Zones are compared by lib/zonealias.lua, never letter by letter. A new list: run every zone name against those that Valium and laznewb use.**
@@ -282,6 +284,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
 - **First what he knows and likes: one icon, one double-click. And say plainly what stays for him to do.**
   Because: For sending the dump he was told about another program, a new chat and his phone. He wanted one icon on the desktop, like Update EQmanager.
+- **Missing in a list and needed are two things. Look at the tier in that slot, at what he knows already, and at what a thing is used for (lib/needrank.lua). Show the important ones, keep the rest behind a button.**
+  Because: What to farm called everything that was missing in a BiS list "needed": 311 things for a tank in Tier 3 gear. Ten of them were real upgrades.
 - **What is needed one time shows itself at that time and goes away when it is done.**
   Because: Setup and Start here stood in the bar for good, though they are needed once.
 - **Each dump lists both folders against the list of files of this version (lib/cleanup.lua). The AI says what can go, and sends a pack with [clean]. It is moved, not deleted, and goes for good after 14 days.**

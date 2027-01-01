@@ -280,6 +280,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: A toon was called short of an augment that he had: it was inside of a combined one, whose name no list knew.
 - **Before something is called unknown: search the code of all his tools for it.**
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
+- **One dump, one button. When a tool becomes part of EQmanager its own dump buttons go.**
+  Because: The DPS window had a button "Dump session" from the time when it was a program of its own. What it wrote is in the one AI dump. He had to ask whether he needs it.
 - **Each walks to the spot himself, and nobody gets in front of the tank (lib/keepup.lua K.spot). A mob that is on somebody else is fetched by the tank.**
   Because: The others ran after the driver, 100 behind, and the train he had pulled went to the healers.
 - **A list says what exists for a class, not what helps. X where it does nothing (lib/hexworth.lua W.mark), on every page that shows it.**

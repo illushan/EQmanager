@@ -19,23 +19,19 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.37** (2027-01-01)
+Newest version: **4.38** (2027-01-01)
 
-**4.37, a plotted way, and a hex with one button**
+**4.38, one dump button less**
 
-- Runs: the way through the Kaesora Library is plotted, 36 spots out of three nights. Each toon walks to the next spot himself, and nobody gets in front of the tank. A mob that attacks somebody else is fetched by the tank.
-- Home > Runs: Show the spots, with how each fight went there. One button puts them into the map of the game.
-- Type 12 augments: Who has what comes first and has an X where an augment does nothing for a class. To do is one page: one line for each hex that helps, one button, MAKE IT. What is missing, what is wasted and every check are behind Show. Crush shows only what can be crushed.
-- MAKE IT does the whole trip. Before anybody sets out the bags are counted; without enough room nobody goes, and it says how many places are missing.
-- Packs can bring better spots for a run ([spots]): players whose AI has looked at their dump.
+- The DPS window has no "Dump session" any more. What it wrote is in the one AI dump, and is written anew right before each dump, also when "Gather from every toon first" is not ticked. By hand: /dbw dump
 
 Before that:
 
+- **4.37:** a plotted way, and a hex with one button
 - **4.36:** records end at the goal, and every run has a history
 - **4.35:** the GM buff counts
 - **4.34:** together from spot to spot
 - **4.33:** nobody is left lying dead in a run
-- **4.32:** PAUSE turns into RESUME at the click
 <!-- end of NEW -->
 
 ## Install

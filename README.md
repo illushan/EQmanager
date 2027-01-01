@@ -19,21 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.48** (2027-01-01)
+Newest version: **4.49** (2027-01-01)
 
-**4.48, the Bazaar search works**
+**4.49, the epics learn from the runs, and the Bazaar is built in**
 
-- The search in the Bazaar works with Reset first. A thing that nobody sells takes one search now, not four, and it says that nobody sells it.
-- What to farm no longer shows an error while it is still looking.
-- The dump shows the dump folder in more detail. The installer keeps three old versions, not five.
+- Gear & loot > What to farm > FOR SALE: what your toons need and somebody sells. LOOK UP searches twenty things, the epic pieces first. Buy for shows the sum, never pays more, and hands the thing over.
+- Before an epic piece is farmed, the question about the Bazaar says what it cost there last.
+- Epics, out of the lessons of the runs: nobody attacks a named while somebody is dead, sick from the resurrection, away or without mana. A short rest between two mobs when the healer is empty. The exact name of a mob. Full bags are noticed before something is looted, bought or combined.
+- Home > Epics, Show how it went: which steps needed you, where somebody died, and what takes the most time.
 
 Before that:
 
+- **4.48:** the Bazaar search works
 - **4.47:** things a toon cannot use
 - **4.46:** What to farm, made anew
 - **4.45:** fewer pages
 - **4.44:** tidy folders
-- **4.43:** one folder for the ini backups
 <!-- end of NEW -->
 
 ## Install
@@ -833,8 +834,9 @@ What your toons really need, what sells well, and what lies right where you are.
 2. RIGHT HERE has what your zone drops for you. Below it the zones, the best one on top.
 3. Hold the mouse over a thing: its numbers, and what is better or worse than what your toon wears now.
 4. **MOST IMPORTANT** leaves out what somebody has outgrown. **Extras** and **Outgrown** still have all of it.
-5. **Sells well** has the prices. Type a thing you know and its price, and press **Add it**. The small x takes one out.
-6. **Show alerts**: what you want to see in big letters, and how big. **Show me how it looks** tries it.
+5. **FOR SALE** has what your toons need and somebody sells. **LOOK UP** searches the Bazaar for more. **Buy for** shows the sum first, buys when you say **YES, buy it**, and hands it over.
+6. **Sells well** has the prices. Type a thing you know and its price, and press **Add it**. The small x takes one out.
+7. **Show alerts**: what you want to see in big letters, and how big. **Show me how it looks** tries it.
 
 *It worked when:* Big letters come when a piece lies on a corpse that a toon opens, and when a named mob of the list is up.
 
@@ -1629,6 +1631,7 @@ What your toons really need and what sells well: where it drops, its numbers, an
 - Press LOOK. Hold the mouse over a thing: its numbers, and against what your toon wears now.
 - RIGHT HERE has what this zone drops for you, One zone away what is next door.
 - MOST IMPORTANT leaves out what somebody has outgrown. Extras and Outgrown still have it all.
+- FOR SALE: what somebody sells that your toons need. It shows the sum before it buys.
 - Sells well: what a vendor or the Bazaar pays. Add what you know yourself, x takes one out.
 - Show alerts: big letters when a piece lies on a corpse or a named mob is up.
 

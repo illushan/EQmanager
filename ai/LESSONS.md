@@ -132,6 +132,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **A mistake that is fixed in the runs is looked for in the epics the same day, and the other way round (lib/epicready.lua).**
+  Because: The runs learned to wait for the dead, the sick and the mana before a named, to ask for exact names and to look for room in the bags. The epic runner next to them never got it.
+- **Every automation writes down its steps, its time and each time that it needed him. What needed him most is built next (lib/epichow.lua).**
+  Because: Nobody could say where the epics lose time and where he has to help: only the runs wrote it down.
 - **A long look sets a sign when it begins and takes it away at its end, and the page waits for that (st.busy in modules/farm.lua).**
   Because: MacroQuest draws the window also while a script is in the middle of a long job. A page showed what was half done: 62 errors in two seconds.
 - **A test asks for what it wants to know: are there rows at all? And what works is tried alone the next time.**

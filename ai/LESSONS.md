@@ -132,6 +132,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **In a shop the thing is chosen again before each press, and one empty press is not the end.**
+  Because: The crates: 20 of 39 were bought, then the buying stopped. After a purchase nothing was chosen in the shop any more.
+- **Before something is made: what is there already, the finished ones too? They go out first.**
+  Because: The vaults: he had ten ready in his bags, and the task wanted to make all 81.
 - **A file that nobody has seen from the inside is put into the dump as it is. So the next look settles it.**
   Because: The price file of the trader was read by names of things. It has only their numbers, and the page stayed empty.
 - **Look at the time of a status before you believe it. And what is no work is not written down as work.**
@@ -204,6 +208,8 @@ Read this before you build, change or advise anything. Every line is something t
 
 ## Gear, bags and hand-ins
 
+- **A thing that nobody knows: look at the things with the numbers next to it, and at who has it. Two shamans only: a shaman quest.**
+  Because: The Lunch List was unknown everywhere. The things with the numbers next to it were all from the Radix quest, and so was the list.
 - **Before a rule goes to another program: what does it mean THERE? No Drop things never get a loot rule from a decision about the bank.**
   Because: A decision "bank" was told to TurboLoot for No Drop things, too. The looter would have picked up armor that is meant for somebody else.
 - **Before something is called good for selling: look what else it is good for (lib/itemuses.lua, S.NVS in lib/sorter.lua).**

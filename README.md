@@ -19,21 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.56** (2027-01-01)
+Newest version: **4.58** (2027-01-01)
 
-**4.56, decisions, more careful**
+**4.58, the Radix, and the vaults go on**
 
-- TurboLoot is told only about things that can be traded. A No Drop thing is sorted as you decided it, and its loot rule stays as it was.
-- A decision that is taken back gives TurboLoot its old rule again.
-- Things to decide in the AI dump: what is known about each thing came out empty for some toons.
+- Quests & keys > Radix: where your toon stands, what is missing, where it is, who of your toons has it, and TAKE US THERE.
+- Bank vaults: buying more than 20 crates works. Vaults that are ready already are handed out first.
+- The AI dump takes the scans of all toons first.
 
 Before that:
 
+- **4.57:** tribute
+- **4.56:** decisions, more careful
 - **4.55:** every bank in order, and each thing decided once
 - **4.54:** the prices of your trader, and what your own toons have
 - **4.53:** the icon says when a dump was sent already
-- **4.52:** a quieter log
-- **4.51:** real sales
 <!-- end of NEW -->
 
 ## Install
@@ -497,6 +497,20 @@ Do not start all over. Fix goes on where everybody stands.
 If not:
 - It stops at the same place twice: make a dump (see "Make one file for the AI") and send it.
 - Everybody shall go home instead: **Everyone to Marr** in the control panel.
+
+#### Get the Radix
+The best power source. A long tradeskill quest, one step at a time.
+
+1. Open **Quests & keys > Radix** and click the toon who does it.
+2. The golden line says what comes next. **TAKE US THERE** brings everybody who is logged in.
+3. Pick it up, and press **Look again** after a scan.
+4. The chamber: LazCraft, Craft, Radix.
+
+*It worked when:* Each part turns green when it is done.
+
+If not:
+- Three things have the same name. They are not the same: one from a boss, one foraged, one from the ground.
+- The next element only counts when the one before is given back.
 
 #### Put a big vault into every place of every bank
 For the team that is logged in, with one button. Made, handed out, put in, sorted.
@@ -1316,6 +1330,7 @@ For a while: a big vault into every place of every bank of the team that is logg
 
 - It stands on top of Home > Next session. Press START: COUNT THE PLACES.
 - It shows the sum first. Nothing is bought before you press YES, MAKE THEM.
+- Vaults that lie in his bags already are handed out first.
 - Log the mule in, too: he has the ore, and he gets the tradeskill things afterwards.
 
 #### BiS
@@ -1352,6 +1367,12 @@ What EQmanager gathered about the Lua tools you run.
 
 - Every running tool is captured once a session by itself.
 - Capture it again redoes one; the summaries go in the one dump.
+
+#### Clean up
+A clean-up that is done once: tribute, selling, old quest things.
+
+- It stands on top of Home > Next session. START: SHOW ME FIRST looks and shows all of it.
+- Nothing happens before YES, DO IT.
 
 #### Commands
 Your E3 commands as buttons, a box for any command, and what you ran lately.
@@ -1595,6 +1616,13 @@ Are the toons ready for a raid? AAs, health, armor class, and how far each one i
 
 - Compare the toons in the table.
 - Click a header to sort.
+
+#### Radix
+The Radix, step by step: where he stands, what is missing, and the way there.
+
+- The golden line says what comes next. TAKE US THERE brings everybody who is logged in.
+- Get it from: another toon of yours has it and hands it over.
+- The whole way: all steps, to read.
 
 #### Raid
 Choose who the raid assists (E3's RaidAssist).

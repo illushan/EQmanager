@@ -19,20 +19,20 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.26** (2027-01-01)
+Newest version: **4.27** (2027-01-01)
 
-**4.26, more room, and always the same start**
+**4.27, what the game answered**
 
-- "Hide the top", just above the Home tab: the logo, Send to and the scans fold away, and the page below gets the room. The thin line that stays has Show the top, Stop all and Mini. What blinks for you stays to be seen.
-- EQmanager always starts in full, with the top part, also when it was the small button the last time. Place, size and page are remembered.
+- Stats: the advice for AAs says when something else is needed first (the AAs for one stat need Planar Power at rank 10).
+- Type 12 augments: Malevolent Extension is a NO for classes without spells. It needs effects of 24 seconds or more, and discs are left out.
 
 Before that:
 
+- **4.26:** more room, and always the same start
 - **4.25:** a line that blinks when there is something to press
 - **4.24:** all coins count, and which AA to buy
 - **4.23:** nothing for you to do, unless it says so
 - **4.22:** two scans, clearly marked, at the top of every page
-- **4.21:** Type 12 augments, put in order
 <!-- end of NEW -->
 
 ## Install

@@ -66,6 +66,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: His toons were in a raid with other players when the jars dropped.
 - **Bank means both: his own and the shared one.**
   Because: The bank of a toon was searched, and the thing lay in the shared bank.
+- **Before something is recommended: can he get it, and what does it need first?**
+  Because: An AA was recommended for two healers. One of them cannot buy it: it needs ten ranks of another one first.
 - **Count all coins. And when a number does not change where it should, look for where the change is, before it is called a display error.**
   Because: The symbol maker borrowed 36,539 platinum from another toon. He had 797,000 in gold, and the merchant took the gold.
 - **Before something is recommended: is there a cheaper way to the same thing?**

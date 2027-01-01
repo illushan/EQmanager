@@ -19,21 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.64** (2027-01-01)
+Newest version: **4.65** (2027-01-01)
 
-**4.64, STOP ALL AUTOMATION**
+**4.65, a lighter EQmanager**
 
-- A red button at the very top of the window. Every job of EQmanager stops on every toon, on both computers, and nothing begins by itself again until you allow it. With the box beside it everybody uses /throne afterwards. Also as a command: /eqmanager halt and /eqmanager halt throne.
-- It says on how many toons it has stopped, and who did not answer.
-- The things in the scans of your toons go into the database by themselves, once a day, while you stand in a town.
+- How fast the game runs is measured at the pictures it draws, also where MacroQuest has no number. A slow page is not taken for a game that stands still any more.
+- Pages that are not open rest, and the database is only put together again when something in it is new. The order of the ini lines is saved after fights, not every minute.
+- The AI dump says what drawing each page costs, and which zones are heavy.
+- Fix crashes finds the EverQuest folder of the bots next to the other one, also when it was not set in Setup.
 
 Before that:
 
+- **4.64:** STOP ALL AUTOMATION
 - **4.63:** one toon, one job, and a lower picture for the bots
 - **4.62:** the rest of the optimization guide, and vaults that finish
 - **4.61:** EQmanager gets out of the way in fights
 - **4.60:** crushing, and a database that fills itself
-- **4.59:** faster, and fewer crashes
 <!-- end of NEW -->
 
 ## Install

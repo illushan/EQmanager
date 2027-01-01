@@ -66,6 +66,12 @@ Read this before you build, change or advise anything. Every line is something t
   Because: His toons were in a raid with other players when the jars dropped.
 - **Bank means both: his own and the shared one.**
   Because: The bank of a toon was searched, and the thing lay in the shared bank.
+- **Whether the GAME stands still is seen at its pictures, not at a script. Before something is blamed: did anybody else feel it at that moment?**
+  Because: A page worked for 14 seconds, and it was said that the game had stood still. The other script of the same toon had felt nothing: the game went on.
+- **A number from outside is checked before anything is learned from it. None is none, not zero and not the worst.**
+  Because: The number of MacroQuest was "infinite" on one computer, and every job was held back eight times longer because of it.
+- **What is checked for one computer is checked for the other one, too, before it is called done.**
+  Because: The picture of the bots was checked on the desktop and was fine. On the laptop all 28 newer race models were on.
 - **What costs speed is found by comparing the seconds with it and the seconds without it, not by how long it takes.**
   Because: A job that took long looked guilty and cost nothing. One that took 5 ms cost half the speed.
 - **Whoever looks for what is missing begins with the whole list, never with what is there.**
@@ -134,6 +140,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **A page that is not open rests (LAZY in init.lua). Work is done again when its files are new, not because time has passed.**
+  Because: Most pages did all their work again every 10 to 60 seconds, also when nothing was new and nobody had them open.
 - **ONE STOP FOR ALL (lib/halt.lua): each new job keeps its state in st.job, st.q, st.mv or st.flow of its _t.st, or has halt(). Each thing that begins by itself asks H.held(cfg) first.**
   Because: The old STOP knew the jobs of its time. Newer ones went on, and some began again by themselves.
 - **ONE TOON, ONE JOB (lib/onejob.lua). What he has started goes first, work for the database makes way and never begins while something goes on. What belongs to a run is never held up. The toon he drives is never sent away.**

@@ -19,24 +19,19 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.50** (2027-01-01)
+Newest version: **4.52** (2027-01-01)
 
-**4.50, a mule, a trader, and the rifts**
+**4.52, a quieter log**
 
-- Gear & loot > Mule & trader: everybody gives what you ticked to one toon, also out of the banks. What an ini uses, an epic needs or armor is made from stays. The prices of your trader are read from the file of the game, also while he is logged off, and compared with what others ask.
-- Soul augments: the parts and the ossuary go from toon to toon by themselves, also out of the banks. MAKE THEM ALL does one toon after the other.
-- HC portal: every try of every toon is remembered. The next one stands where it worked. All wait for each other in the rift and say it together.
-- A pack of an AI can now ask for a watch (it looks on for some fights and ends by itself) and change E3 inis (you see before and after, a copy is kept, Undo takes it back).
-- My additions: a folder for your own pages that no update touches. Files of EQmanager that you changed are kept there after an update.
-- Home > Epics: to try, on long ways each toon walks by himself. It is off.
+- What you do by hand for an epic is written down only when something happened. Walking about in a town does not count.
 
 Before that:
 
+- **4.51:** real sales
+- **4.50:** a mule, a trader, and the rifts
 - **4.49:** the epics learn from the runs, and the Bazaar is built in
 - **4.48:** the Bazaar search works
 - **4.47:** things a toon cannot use
-- **4.46:** What to farm, made anew
-- **4.45:** fewer pages
 <!-- end of NEW -->
 
 ## Install

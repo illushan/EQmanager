@@ -132,6 +132,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **Look at the time of a status before you believe it. And what is no work is not written down as work.**
+  Because: A log said that the monk worked on step 1 of an epic. It was a status from two days before, and he only walked about in the Plane of Knowledge.
 - **Whether a toon went through is told by the line "You have entered", not by the name of the zone.**
   Because: The button HC portal waited for the name of the zone to change. The Hardcore version is the same zone, so it thought that it had failed when he was in.
 - **Whoever brings things together uses lib/mover.lua: bank, Plane of Knowledge, trade.**
@@ -200,6 +202,8 @@ Read this before you build, change or advise anything. Every line is something t
 
 ## Gear, bags and hand-ins
 
+- **A real sale counts before an asked price. One single offer says little.**
+  Because: A Stuffed Christmas Stocking was called worth 25,000, because one seller asks that. He had sold 100 of them for 14,400 each.
 - **Before an item goes into an ini: does the scan say that he can use it? And what do the Discord inis of his class have there? EQmanager looks for it in every ini now (lib/cannotuse.lua).**
   Because: A click item was put into the burns of two toons whose class cannot use it, and what worked before was taken out for it. It was skipped in every burn for a week. The scan had known it all the time (canUse).
 - **For a tank read the whole effect of a click, also what it takes away.**
@@ -409,6 +413,8 @@ Read this before you build, change or advise anything. Every line is something t
 
 - **The installer carries the fingerprint of the ini the changes were made from. Is his another one: it stays, and he is told.**
   Because: An ini that comes with an update could overwrite what he has changed himself since the last dump.
+- **Inis are compared by the lines that do something. And an ini that is in is not sent along again.**
+  Because: The four inis were in, but other programs had moved the lines with a ; in front. Each later install took that for a change of his, and laid copies beside them.
 - **Before a page is deleted: who asks for its functions, what does its tick do, what does it write? That part stays, only the page goes.**
   Because: A page that looks unused can do work for others: the DPS page starts the DPS window, the ini editor makes the one-click fixes of Troubleshoot.
 - **A test that finds nothing to do has not tested anything. Empty input is counted and named.**

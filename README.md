@@ -19,19 +19,19 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.31** (2027-01-01)
+Newest version: **4.32** (2027-01-01)
 
-**4.31, back into the expedition by themselves**
+**4.32, PAUSE turns into RESUME at the click**
 
-- Runs: whoever is not in the expedition, or was brought out again, goes to Klonopin and says "return" by himself, the driver too. Three tries before you are asked.
+- Run control: the button is RESUME the moment you press PAUSE, green and blinking, with PAUSED in big yellow letters above it. Nothing goes on until you press it. The run lets go within about two seconds.
 
 Before that:
 
+- **4.31:** back into the expedition by themselves
 - **4.30:** pause a run, take over, go on
 - **4.29:** your AI can send something to EQmanager
 - **4.28:** one toon, in words
 - **4.27:** what the game answered
-- **4.26:** more room, and always the same start
 <!-- end of NEW -->
 
 ## Install

@@ -19,20 +19,23 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.44** (2027-01-01)
+Newest version: **4.45** (2027-01-01)
 
-**4.44, tidy folders**
+**4.45, fewer pages**
 
-- The AI dump has a part WHAT LIES IN THE FOLDERS OF EQMANAGER: the program in lua/EQmanager, against the list of files of this version, Config/EQmanager with sizes and dates, and old things beside it.
-- A pack can take old things away ([clean]). You see the list first and say yes. They can be put back with Undo for 14 days (Help > From your AI), then they are deleted. What must not go (dump archives, settings, scans, your runs, your own database) is refused, whatever a pack says.
+- Search has what Lookup had: who has an item and how many, mobs you have fought, where the reference team uses a thing. And the facts.
+- NPCs and factions: one box for where an NPC stands, what raises a faction, and how NPCs feel about each of your toons.
+- Setup > Folders has the page Locations, and Put my things back (a new computer, or a lost setup), which was on Start here.
+- Setup is only there until it is done. Later: Setup > Modules > Run setup again.
+- Gone: Flags & quests and Today, which lived off it, DPS & bots, Skills, Debuffs (as pages), the E3 ini editor, Start here. The DPS window still starts by itself, and the fixes in Troubleshoot work as before.
 
 Before that:
 
+- **4.44:** tidy folders
 - **4.43:** one folder for the ini backups
 - **4.42:** a clean-up
 - **4.41:** the time of a run is the time of its named
 - **4.40:** the dump into the chat
-- **4.39:** Fix it, and buying in the Bazaar
 <!-- end of NEW -->
 
 ## Install
@@ -128,16 +131,13 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 
 - **Control panel**: Drive every toon from the one you play, on this computer and the other one.
 - **Epics**: Who of the team has which epic, and the way to the next one.
-- **Factions**: How NPCs feel about each toon.
 - **Fill the database**: Programs that fill the database of this server: old logs, maps, other tools, and tours of one toon.
 - **Home**: Everything EQmanager found, at a glance: your folders, your toons and what each one has.
-- **NPCs and factions**: Where an NPC stands, whose side he is on, and what you have to kill for a faction.
+- **NPCs and factions**: Where an NPC stands, what raises a faction, and how NPCs feel about each of your toons.
 - **Next session**: The task list, the armor trip, and sorting the bags.
 - **Runs**: Runs that you do again and again: EQmanager does them while you look on.
-- **Search**: Search through everything EQmanager knows at once.
+- **Search**: One box for everything: who has an item, mobs you fought, spells, AAs, guides and facts.
 - **Setup Check**: Is the game set up the way the Optimization guide says?
-- **Start here**: A checklist for getting going - it ticks itself as you go.
-- **Today**: What is next for each toon: flags, lockouts, things that wait.
 - **Troubleshoot**: Every problem EQmanager can find, worst first, with a fix button where it can.
 - **Where is it**: Find any item on any toon, pick it up or give it away.
 
@@ -147,7 +147,6 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **ButtonMaster**: Your ButtonMaster bars and buttons, and what each runs.
 - **Commands**: Your E3 commands as buttons, a box for any command, and what you ran lately.
 - **Hotbars**: What is on each toon's EverQuest hotbars.
-- **Lookup**: Search your own data: items on your toons, and mobs you have fought.
 - **Raid**: Choose who the raid assists (E3's RaidAssist).
 - **Socials**: Make and edit EverQuest socials (hotkeys) for any toon.
 - **Toggles**: E3 on and off, and the E3 switches your inis check.
@@ -199,7 +198,6 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 **Setup**
 
 - **Folders**: Your folders and files, from inside the game.
-- **Locations**: The folders EQmanager works with, found by itself where it can.
 - **Look & feel**: How EQmanager looks: its style, colours, text size, icons and what starts closed.
 - **Setup**: The first-run steps: where your E3 inis are, which toons are your crew, your server.
 - **Updates**: Get the newest EQmanager in two clicks.
@@ -233,13 +231,13 @@ EQmanager has to know where your files are and who your toons are. You do this o
 
 1. Log in the toon you play yourself, and the others.
 2. In the chat line of that toon type  /lua run EQmanager  and press Enter.
-3. Open **Home > Start here**. It is a checklist, each step has its own button.
-4. Go down the list until everything is ticked.
+3. The first time only Setup shows. It asks for your E3 inis, your toons and your server, one after the other.
+4. Press **SCAN MY TOONS** at the top when it is done.
 
-*It worked when:* Every line of the list has a tick, and **Home > Home** shows your toons.
+*It worked when:* Setup is gone from the window, and **Home > Home** shows your toons.
 
 If not:
-- A folder is red: open **Setup > Locations** and press **Look for it**.
+- A folder is red: open **Setup > Folders** and press **Look for it**.
 
 #### Hide, show or find the window again
 The window can be hidden while you play. Hidden is not stopped: it goes on working.
@@ -638,7 +636,7 @@ If not:
 #### See how NPCs feel about each toon
 EQmanager remembers it while you play. A toon also looks by himself when he targets a new NPC.
 
-1. Open **Home > Factions**.
+1. Open **Home > NPCs and factions**.
 2. Type a part of the faction or of the NPC.
 3. Click the name to open it.
 
@@ -651,10 +649,11 @@ If not:
 From your toons' pages on the Lazarus website. About a minute for all of them, on ONE computer.
 
 1. Log both teams on.
-2. Open **Home > Factions** and click the line that begins with **Exact numbers from the website**.
-3. Press **ALL toons at once**. A tab opens in the browser for every toon.
-4. Click once into the page in the browser. Then on each tab:  Ctrl+A , then  Ctrl+C , and wait for the beep in the game.
-5. Ctrl+W  closes the tab and the next one comes. Do the same until no tab is left.
+2. Open **Home > NPCs and factions** and press **Show how NPCs feel about each of your toons**.
+3. Click the line that begins with **Exact numbers from the website**.
+4. Press **ALL toons at once**. A tab opens in the browser for every toon.
+5. Click once into the page in the browser. Then on each tab:  Ctrl+A , then  Ctrl+C , and wait for the beep in the game.
+6. Ctrl+W  closes the tab and the next one comes. Do the same until no tab is left.
 
 *It worked when:* EQmanager says who is done and who is missing.
 
@@ -670,7 +669,7 @@ Where he stands, whose side he is on, and what you have to kill.
 3. Type at least three letters of the NPC or of the faction.
 4. Open a faction: what raises it is green, what lowers it is red.
 
-*It worked when:* A list with the zone, the level and the faction. The other computer gets the data by itself.
+*It worked when:* How each toon stands there, and a list with the zone, the level and the faction. The other computer gets the data by itself.
 
 If not:
 - It did not work: the window says why. Press **Fetch it anew** later.
@@ -937,7 +936,7 @@ The four armor NPCs only deal with an Ally of the Dranik Loyalists. Vilria the K
 3. They port to Dranik's Scar and look at Tibor.
 4. Afterwards press **Everyone to Marr**.
 
-*It worked when:* **Home > Factions** shows for each toon whether he is an Ally.
+*It worked when:* **Home > NPCs and factions** shows for each toon whether he is an Ally.
 
 If not:
 - Not an Ally yet: kill nocs, ukuns and kyvs in Dranik's Scar, and have that toon hit every mob himself.
@@ -1248,8 +1247,7 @@ Best-in-slot checklists for every toon at once.
 - from <toon> gives a spare from another toon (tradable ones only).
 - Who needs it: type an item to see who needs it and who has it.
 - Spells: a column per toon like lazbis - a green check for each spell it has, a red cross for each missing, where to get it; Missing only hides the rest.
-- Epics and Lockouts have their own views.
-- Flags & quests: flag steps and quests (Planes of Power, Gates of Discord, the Imbued Rune, the food and drink recipes and more), a tick per toon - steps that end with an item tick themselves when the toon has it; "all" ticks a step for the whole crew; "Bazaar" searches the Bazaar for a step's item.
+- Lockouts have their own view. The epics are on Home > Epics.
 
 #### Bots
 Is every toon's bot watcher reporting?
@@ -1296,13 +1294,6 @@ Corruption resistance of each toon, and where it comes from.
 
 - Open a toon to see each piece that gives it.
 
-#### DPS & bots
-DPS and Bot watcher: start it, see its files, and its own windows.
-
-- Start it with EQmanager (on by default) - the bot watcher starts on every other toon too.
-- The Progressive file is the one to upload when you want help with fights.
-- Its own windows stay closed - Live DPS and Bots show the same here.
-
 #### Database
 Everything your crew can use - clickies, discs, spells, AAs - and who has each.
 
@@ -1310,26 +1301,11 @@ Everything your crew can use - clickies, discs, spells, AAs - and who has each.
 - Search for an effect (haste, a buff, a cure) to see who has it.
 - Use fires it on that toon; Use bars puts favourites on a bar.
 
-#### Debuffs
-What is on this toon right now - the harmful effects first.
-
-- Read the list: name, who cast it, its resist, how long is left.
-- Tick helpful ones to see buffs too. The icon turns red when something harmful lands.
-
 #### Discord
 Posts to your own Discord channel.
 
 - Paste the link of your own webhook and press Save the link.
 - Send a test message, then tick what shall be posted.
-
-#### E3 inis
-Edit every toon's E3 ini by picking, not typing - with each ability's numbers, and suggestions underneath.
-
-- Pick a toon's ini; sections on the left, lines on the right. Click a line's name for its helper.
-- The helper shows what it fires: cast time, cooldown, how long it lasts, cost, target, and what it does not stack with.
-- Add a tag: pick it, then its value from buttons and lists - Gem from the gems, Ifs from your [Ifs], CheckFor from the buffs, percents in one click.
-- Add from <toon> (under a spell section): pick the key, find the spell, AA, disc or clicky, press Add (a clicky gets /CastType|Item).
-- Save writes it (a backup first); Save and reload E3 makes that toon use it now. The suggestions under it explain what to change.
 
 #### EQ settings
 EverQuest's own settings (eqclient.ini), each explained.
@@ -1350,13 +1326,6 @@ Who of the team has which epic, and the way to the next one.
 - Open a toon, then an epic: what is needed first stands first.
 - DO IT: laznewb's steps, done by themselves. Begin with Do ONE step, and watch.
 - YOUR TURN says what you have to do. Then I did it, go on.
-
-#### Factions
-How NPCs feel about each toon.
-
-- Type a part of a faction or an NPC, click it open.
-- It fills itself while you play: every /consider, every kill that changes a faction.
-- The exact numbers come from the website: open that heading, the steps are inside.
 
 #### Favorites
 The Lua tools players use most, with their commands as buttons.
@@ -1432,7 +1401,7 @@ Every command, variable and E3 setting, searchable.
 Everything EQmanager found, at a glance: your folders, your toons and what each one has.
 
 - Look down the list of toons: each says whether it has an E3 ini, a scan and an EQ log.
-- A missing folder shows red: fix it in Setup > Locations.
+- A missing folder shows red: fix it in Setup > Folders.
 - Click a toon to open it in Toons.
 
 #### Hotbars
@@ -1469,22 +1438,11 @@ The fight now (or the last one): everyone's damage, live.
 - Watch it during a pull - bars are each toon's damage per second.
 - Click a header to sort; Live is the last few seconds, Avg the whole fight.
 
-#### Locations
-The folders EQmanager works with, found by itself where it can.
-
-- A red one is not found: paste the right folder and press Use.
-
 #### Look & feel
 How EQmanager looks: its style, colours, text size, icons and what starts closed.
 
 - Pick a look (Clean, Bold, Compact) and change any colour or size by hand.
 - Switches here: dropdown sections start closed, minimized windows become icons, these how-to boxes.
-
-#### Lookup
-Search your own data: items on your toons, and mobs you have fought.
-
-- Type a name.
-- For a mob: how often, how fast, who died.
 
 #### Loot
 What your toons have looted and sold.
@@ -1517,7 +1475,7 @@ EverQuest's maps and World Atlas, you and your group on them, and Nav to.
 - Nav to lists places (banks, merchants, quests) and named mobs; Spawn watch tells you when a named pops.
 
 #### NPCs and factions
-Where an NPC stands, whose side he is on, and what you have to kill for a faction.
+Where an NPC stands, what raises a faction, and how NPCs feel about each of your toons.
 
 - The first time: press Get the world data, and wait until its window says ALL DONE.
 - Type a part of the name of an NPC or of a faction.
@@ -1577,7 +1535,7 @@ Runs that you do again and again: EQmanager does them while you look on.
 - Something goes wrong: do that step by hand, and make a dump. What you did is written down for the AI.
 
 #### Search
-Search through everything EQmanager knows at once.
+One box for everything: who has an item, mobs you fought, spells, AAs, guides and facts.
 
 - Type a word: pages, items, spells, commands and settings that fit are listed.
 - Click a hit to go there.
@@ -1595,12 +1553,6 @@ Is the game set up the way the Optimization guide says?
 - Read what is marked: each line says what it does.
 - Set or On changes it, after you confirm.
 - Revert this change brings the old value back.
-
-#### Skills
-Which abilities did the damage, and which lines of the ini did none.
-
-- Choose a toon.
-- Lines without damage stand apart.
 
 #### Skins
 EverQuest's UI skins: which toons use which, load or check one.
@@ -1621,17 +1573,6 @@ The Sated Soul for tanks, The Tranquil Soul for everybody else: who has one, and
 - Open a toon: what he has of the parts, and who else has some.
 - Bring him the parts, then press Make it. It works with what is there, more can be fed later.
 - What is missing: Search the Bazaar, look at the total, then Buy.
-
-#### Start here
-A checklist for getting going - it ticks itself as you go.
-
-- Work down the list: each step has its own button.
-- New here: do every step once. Starting over: the second list resets just what you pick.
-
-#### Today
-What is next for each toon: flags, lockouts, things that wait.
-
-- Open a panel to see its list.
 
 #### Toggles
 E3 on and off, and the E3 switches your inis check.

@@ -282,6 +282,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
 - **First what he knows and likes: one icon, one double-click. And say plainly what stays for him to do.**
   Because: For sending the dump he was told about another program, a new chat and his phone. He wanted one icon on the desktop, like Update EQmanager.
+- **What is needed one time shows itself at that time and goes away when it is done.**
+  Because: Setup and Start here stood in the bar for good, though they are needed once.
 - **Each dump lists both folders against the list of files of this version (lib/cleanup.lua). The AI says what can go, and sends a pack with [clean]. It is moved, not deleted, and goes for good after 14 days.**
   Because: Files of old versions and old tries stayed in the folders of EQmanager, and nobody looked.
 - **Backups go into ONE folder, by date inside it, and a folder is only left when something is in it.**
@@ -387,6 +389,8 @@ Read this before you build, change or advise anything. Every line is something t
 
 - **The installer carries the fingerprint of the ini the changes were made from. Is his another one: it stays, and he is told.**
   Because: An ini that comes with an update could overwrite what he has changed himself since the last dump.
+- **Before a page is deleted: who asks for its functions, what does its tick do, what does it write? That part stays, only the page goes.**
+  Because: A page that looks unused can do work for others: the DPS page starts the DPS window, the ini editor makes the one-click fixes of Troubleshoot.
 - **A test that finds nothing to do has not tested anything. Empty input is counted and named.**
   Because: Two of the epic lists were nearly empty: the steps had no kind. The test ran over them and said that all is well, and he was told that they are there.
 - **Logs are written line by line.**

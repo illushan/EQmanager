@@ -210,6 +210,8 @@ Read this before you build, change or advise anything. Every line is something t
 
 ## Gear, bags and hand-ins
 
+- **Right before each single thing the toon looks at it once more himself: is it the one, does he wear it, is there an augment in it. And he stops at the first one that goes wrong.**
+  Because: Crushing, destroying, tribute: nothing of it comes back.
 - **A thing that nobody knows: look at the things with the numbers next to it, and at who has it. Two shamans only: a shaman quest.**
   Because: The Lunch List was unknown everywhere. The things with the numbers next to it were all from the Radix quest, and so was the list.
 - **Before a rule goes to another program: what does it mean THERE? No Drop things never get a loot rule from a decision about the bank.**
@@ -431,6 +433,8 @@ Read this before you build, change or advise anything. Every line is something t
 
 - **The installer carries the fingerprint of the ini the changes were made from. Is his another one: it stays, and he is told.**
   Because: An ini that comes with an update could overwrite what he has changed himself since the last dump.
+- **HIS RULE (1 Jan 2027): every update brings something new that fills the database: a new job in lib/dbneed.lua, a new thing to read, not only watching.**
+  Because: The database only grew by what was seen while playing.
 - **A program that hands something over remembers what it handed over last, and stops when it is the same.**
   Because: The same dump was sent three times. The icon took the newest one, but there was no newer one, and it did not say so.
 - **Inis are compared by the lines that do something. And an ini that is in is not sent along again.**

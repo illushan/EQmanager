@@ -19,20 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.59** (2027-01-01)
+Newest version: **4.60** (2027-01-01)
 
-**4.59, faster, and fewer crashes**
+**4.60, crushing, and a database that fills itself**
 
-- Home > Setup Check, on top: FIX IT ON ALL TOONS sets the frame limiter of MacroQuest (60 in front, 30 in the background), also for toons that log in later. Put it back undoes it.
-- A new icon on the desktop, Fix crashes, for while the game is closed: the 4GB patch for both EverQuest folders, a look for DirectX 9, damaged lines out of eqclient.ini. It keeps a copy of everything.
+- Gear & loot > Type 12 augments > Crush: CRUSH does it, after your yes. A piece that is better than what the toon wears, that can be clicked, or that has an augment in it is left alone.
+- Home > Fill the database: what is due stands on top, each with DO IT. Your toons can do these by themselves while you stand in a town. When the files of the computer should be read, it is said in red at the top.
+- New in the database: what lies on the ground in every zone you visit.
+- Radix: Pick it up here.
 
 Before that:
 
+- **4.59:** faster, and fewer crashes
 - **4.58:** the Radix, and the vaults go on
 - **4.57:** tribute
 - **4.56:** decisions, more careful
 - **4.55:** every bank in order, and each thing decided once
-- **4.54:** the prices of your trader, and what your own toons have
 <!-- end of NEW -->
 
 ## Install
@@ -915,6 +917,20 @@ If not:
 - Somebody does not answer: he has to be logged in, with E3 running, on this computer.
 - The trader has to put the goods into his trader satchels and set the price himself.
 
+#### Crush old Anguish gear
+Each piece becomes an Essence of the Void. It is gone for good.
+
+1. Log in the toons who have the pieces, and press **SCAN MY TOONS**.
+2. Open **Gear & loot > Type 12 augments**, the part Crush.
+3. Look at the ticks. LOOK FIRST means: better than what he wears, can be clicked, or you decided that it stays. Those have no tick.
+4. Press CRUSH, then **YES, CRUSH THEM**.
+
+*It worked when:* Each toon says how many he has crushed, and what he left alone.
+
+If not:
+- A piece was left alone: there is an augment in it. Take it out first.
+- Nobody is logged in who has one: log him in, the button comes by itself.
+
 #### Set up a bank mule
 A character who only holds things. Your own bags stay free.
 
@@ -1217,10 +1233,11 @@ If not:
 #### Fill the database
 Reads your old logs, the maps of the game and the data of TurboMobs, and sends one toon to look around.
 
-1. Open **Home > Fill the database** and press **Read all of it**. Do it once on each computer.
-2. Merchants: press the name of a toon who stands in the Plane of Knowledge, then **Read all merchants here**.
-3. Words of NPCs: bring him into a peaceful city, then **Talk to the NPCs here**.
-4. New zones: **Scout tour through all zones**. He is ported from zone to zone, looks, and goes on.
+1. Open **Home > Fill the database**. On top stands what is due: press **DO IT**. Once a week is enough; when it is time, it is said in red at the top of EQmanager.
+2. Or tick Let my toons do these by themselves.
+3. Merchants: press the name of a toon who stands in the Plane of Knowledge, then **Read all merchants here**.
+4. Words of NPCs: bring him into a peaceful city, then **Talk to the NPCs here**.
+5. New zones: **Scout tour through all zones**. He is ported from zone to zone, looks, and goes on.
 
 *It worked when:* It says READY and what was found. The green line in **Home > NPCs and factions** grows.
 
@@ -1463,6 +1480,7 @@ Every fight from every dump file (earlier sessions too), with trends - and each 
 #### Fill the database
 Programs that fill the database of this server: old logs, maps, other tools, and tours of one toon.
 
+- On top: what would fill the database now. DO IT does one of them. Or let your toons do them by themselves while you stand in a town.
 - Press Read all of it, once on each computer. It takes a while, go on playing.
 - Tours: press the name of a toon first. Merchants and talking: bring him into a peaceful city.
 - Scout tour: he visits every zone that has a port, alone. Stay at the computer.

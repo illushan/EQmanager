@@ -19,21 +19,23 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.41** (2027-01-01)
+Newest version: **4.42** (2027-01-01)
 
-**4.41, the time of a run is the time of its named**
+**4.42, a clean-up**
 
-- The time of a run counts when all its named have died in that try, and it counts however the run ends, also when you cancel it after the last one. The little window says ALL NAMED ARE DEAD with the time, and CANCEL RUN becomes FINISH.
-- A run that is started once more when nothing is left to do gives no time. Such entries are taken out of the history and the records by themselves.
-- History: Delete this try.
+- Gone: the part Epics in BiS with "Do this step" (the epics are on Home > Epics), the page Report and "Write the file for the AI" (all of it is in the one AI dump), and old code that nothing used.
+- Troubleshoot lists only problems. "Too far away" is one line.
+- Setup Check: AAs that are not bought yet are shown as a goal, not as FAIL.
+- "See this session in my browser" (Fights & DPS) was called "Make the session report", and stood in two places.
+- The AI dump has nothing twice. The facts about the Kaesora Library are up to date.
 
 Before that:
 
+- **4.41:** the time of a run is the time of its named
 - **4.40:** the dump into the chat
 - **4.39:** Fix it, and buying in the Bazaar
 - **4.38:** one dump button less
 - **4.37:** a plotted way, and a hex with one button
-- **4.36:** records end at the goal, and every run has a history
 <!-- end of NEW -->
 
 ## Install
@@ -213,7 +215,6 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Instructions**: How to use every part of EQmanager, step by step.
 - **Maps**: EverQuest's maps and World Atlas, you and your group on them, and Nav to.
 - **One dump for the AI**: One file with everything, to upload to the AI.
-- **Report**: A plain text description of your setup, for the AI.
 - **Report a problem**: Tell the author about a fault, or keep it for your own AI.
 - **What we know**: What was found out about Project Lazarus and its tools, and how sure each fact is.
 - **What we learned**: The mistakes that were made, and the rules from them.
@@ -1352,11 +1353,6 @@ Who of the team has which epic, and the way to the next one.
 - Open a toon, then an epic: what is needed first stands first.
 - DO IT: laznewb's steps, done by themselves. Begin with Do ONE step, and watch.
 - YOUR TURN says what you have to do. Then I did it, go on.
-
-#### Example
-An example tab, for making your own.
-
-- Copy its file to make a new tab.
 
 #### Factions
 How NPCs feel about each toon.

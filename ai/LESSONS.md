@@ -282,6 +282,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
 - **First what he knows and likes: one icon, one double-click. And say plainly what stays for him to do.**
   Because: For sending the dump he was told about another program, a new chat and his phone. He wanted one icon on the desktop, like Update EQmanager.
+- **When something better is built the older try goes in the same version. An audit asks of every page and button: does it need to be here, does it make sense, is it still true?**
+  Because: Three ways to do an epic stood side by side ("Do this step" in BiS, the program epicrun, and Home > Epics). The first was never used once, and nobody noticed for weeks.
+- **A list of problems has only problems. A goal that is not reached yet is a goal.**
+  Because: Setup Check counted AAs that are not bought yet as FAIL, and Troubleshoot listed "410 fights found" among the problems.
 - **A time counts when ALL named of the run have died in that try, and then it counts however the run ends. What has no dead named in it is no run.**
   Because: A finished library was started once more, had nothing left to do, and that minute was about to be the record. And the real run, cancelled six seconds after its last named, had no time at all.
 - **What went well is green and says so. A repair button is only there while something is broken.**

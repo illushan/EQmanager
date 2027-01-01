@@ -19,21 +19,20 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.58** (2027-01-01)
+Newest version: **4.59** (2027-01-01)
 
-**4.58, the Radix, and the vaults go on**
+**4.59, faster, and fewer crashes**
 
-- Quests & keys > Radix: where your toon stands, what is missing, where it is, who of your toons has it, and TAKE US THERE.
-- Bank vaults: buying more than 20 crates works. Vaults that are ready already are handed out first.
-- The AI dump takes the scans of all toons first.
+- Home > Setup Check, on top: FIX IT ON ALL TOONS sets the frame limiter of MacroQuest (60 in front, 30 in the background), also for toons that log in later. Put it back undoes it.
+- A new icon on the desktop, Fix crashes, for while the game is closed: the 4GB patch for both EverQuest folders, a look for DirectX 9, damaged lines out of eqclient.ini. It keeps a copy of everything.
 
 Before that:
 
+- **4.58:** the Radix, and the vaults go on
 - **4.57:** tribute
 - **4.56:** decisions, more careful
 - **4.55:** every bank in order, and each thing decided once
 - **4.54:** the prices of your trader, and what your own toons have
-- **4.53:** the icon says when a dump was sent already
 <!-- end of NEW -->
 
 ## Install
@@ -1159,6 +1158,20 @@ It sorts what it finds: what is yours, what the AI repairs, and what is harmless
 
 If not:
 - You cannot get along with a thing in the list: make the AI dump and upload it, the AI does it.
+
+#### Make the game faster and stop crashes
+What the optimization guide of the server says, mostly by itself.
+
+1. Open **Home > Setup Check**. On top: press **FIX IT ON ALL TOONS**.
+2. Close every EverQuest window.
+3. Double-click Fix crashes on your desktop and read what it says.
+4. Start the game again.
+
+*It worked when:* Each toon answers with 60 in front, 30 in the background. Those who log in later get it, too.
+
+If not:
+- You want it as it was: **Put it back**. The desktop icon keeps a copy of each file it changes, next to it, with .bak at the end.
+- The pictures of the other toons are too slow for you: a higher number behind In the background, and press the button again.
 
 #### Make one file for the AI
 Everything about your setup in ONE file. You never need to upload anything else.

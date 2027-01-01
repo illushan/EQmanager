@@ -132,6 +132,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **Before something is switched on: with which numbers does it start?**
+  Because: The advice was: switch the frame limiter on. All toons had 1 picture a second saved for the background, and would have gone down to that.
 - **In a shop the thing is chosen again before each press, and one empty press is not the end.**
   Because: The crates: 20 of 39 were bought, then the buying stopped. After a purchase nothing was chosen in the shop any more.
 - **Before something is made: what is there already, the finished ones too? They go out first.**

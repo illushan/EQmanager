@@ -146,6 +146,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 
 - `game` TurboLoot is started by the Tloot events of the inis. All of them ask the E3 switch Turbo: /e3varset Turbo false stops it on that toon. *(inis, 2026-12-30)*
 - `game` assist me reaches only toons who are near enough at that moment. Said once while the group was 180 behind: 7,000 damage a second for seven minutes. In all other fights of the same run 34,000 to 59,000 (Master Librarian: 100,000). *(library, 30 Dec 20:42, 2026-12-30)*
+- `game` Remove Torpor After Combat=On in the ini of the tank works for Transcendental Torpor: it was gone one second after the fight. It does not stop a healer from casting it again: his Torpor line needs a condition for a fight. *(log of a run, 2027-01-01)*
 - `game` E3 eats and drinks what stands under Food= and Drink= with AutoFood=On. The best food stays untouched that way. *(inis, 2026-12-30)*
 - `game` /e3bct <name> <command> reaches one toon on the same computer. A toon on another computer is not reached by it. *(logs of two computers, 2026-12-30)*
 - `game` An ini name on this server ends in _Lazarus.ini. A part of a program that left out ".ini" found no toon at all. *(an empty job, 2026-12-28)*

@@ -19,22 +19,19 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.30** (2027-01-01)
+Newest version: **4.31** (2027-01-01)
 
-**4.30, pause a run, take over, go on**
+**4.31, back into the expedition by themselves**
 
-- RUN CONTROL: a little window that comes by itself when a run or an epic is going on: the step, the next one, PAUSE, and CANCEL RUN.
-- PAUSE lets go within a few seconds, and the others follow you. It sees what you kill, what you get and where you go. RESUME goes on behind what you have done. On a hotkey: /eqmpause
-- CANCEL RUN asks whether you are sure. "Only stop, keep my place" is there, too.
-- The big window with the whole step is behind "More".
+- Runs: whoever is not in the expedition, or was brought out again, goes to Klonopin and says "return" by himself, the driver too. Three tries before you are asked.
 
 Before that:
 
+- **4.30:** pause a run, take over, go on
 - **4.29:** your AI can send something to EQmanager
 - **4.28:** one toon, in words
 - **4.27:** what the game answered
 - **4.26:** more room, and always the same start
-- **4.25:** a line that blinks when there is something to press
 <!-- end of NEW -->
 
 ## Install

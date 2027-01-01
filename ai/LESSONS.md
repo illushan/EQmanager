@@ -276,6 +276,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: A toon was called short of an augment that he had: it was inside of a combined one, whose name no list knew.
 - **Before something is called unknown: search the code of all his tools for it.**
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
+- **What the toons can do themselves they try again themselves, three times, before he is asked. And the driver is checked like everybody else.**
+  Because: In the library all six were in, then the driver was brought out again. EQmanager waited for him, gave up after two minutes, and he had to run to Klonopin and say it himself.
+- **A heal or a buff that hurts outside of a fight needs the condition for a fight (InFight). When one setting takes something off, look who puts it on.**
+  Because: E3 clicked Torpor off the tank after each fight, and the Shaman put it on again: his heal had no word about a fight in it.
 - **Everything that plays by itself has PAUSE and RESUME at hand, sees what he does meanwhile, and goes on behind it. What ends something asks first.**
   Because: In the middle of a run he wanted the wheel for a moment. There was only STOP, and afterwards the list had to be put right by hand.
 - **Is it a question, a fact, a list or a run? Then it is a PACK (lib/packs.lua), one small file. A new EQmanager only when EQmanager itself changes.**

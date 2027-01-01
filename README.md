@@ -19,22 +19,20 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.25** (2027-01-01)
+Newest version: **4.26** (2027-01-01)
 
-**4.25, a line that blinks when there is something to press**
+**4.26, more room, and always the same start**
 
-- At the very top of EQmanager: what has to be pressed now, blinking, with its button. The button for the AI moves up there as long as it is needed: scan, then the dump, then "upload it". With nothing to do there is no line.
-- With the small button (Mini) its border blinks, and the thing to press stands beside it. Things for the AI wait until you are in a safe zone.
-- TRIBUTE IS OFF: named toon by toon, only in zones with fighting, after a minute in the zone. One press turns it on; "None in this zone" is remembered.
-- Type 12 augments: Benevolent Extension makes the buffs of the epics longer, Malevolent Extension does not.
+- "Hide the top", just above the Home tab: the logo, Send to and the scans fold away, and the page below gets the room. The thin line that stays has Show the top, Stop all and Mini. What blinks for you stays to be seen.
+- EQmanager always starts in full, with the top part, also when it was the small button the last time. Place, size and page are remembered.
 
 Before that:
 
+- **4.25:** a line that blinks when there is something to press
 - **4.24:** all coins count, and which AA to buy
 - **4.23:** nothing for you to do, unless it says so
 - **4.22:** two scans, clearly marked, at the top of every page
 - **4.21:** Type 12 augments, put in order
-- **4.20:** stats without buffs, next to the ones now
 <!-- end of NEW -->
 
 ## Install
@@ -964,6 +962,18 @@ If not:
 - No answer from somebody: he was zoning, or has an older EQmanager. He was told to stop in the old way.
 - Turn it on again: "Start all", or /lua run EQmanager.
 - Other tools (TurboGear, AdventureTime, ButtonMaster and so on) stay on: they are not a part of EQmanager.
+
+#### More room: fold the top part away
+The logo, Send to and the two scans take a good part of the window. One click hides them.
+
+1. Press **Hide the top**, just above the Home tab.
+2. The thin line that stays has **Show the top**, **Stop all** and **Mini**.
+3. Something to press for you blinks above it all the same.
+
+*It worked when:* The pages begin at the very top of the window.
+
+If not:
+- At every start EQmanager opens in full again, with the top part.
 
 #### The line that blinks at the very top
 It comes when there is something to press, with the button for it, and goes away when it is done.

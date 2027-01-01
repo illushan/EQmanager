@@ -19,19 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.52** (2027-01-01)
+Newest version: **4.54** (2027-01-01)
 
-**4.52, a quieter log**
+**4.54, the prices of your trader, and what your own toons have**
 
-- What you do by hand for an epic is written down only when something happened. Walking about in a town does not count.
+- Mule & trader reads the price file of the game rightly: every thing with its name, his price, how many he has, and what others ask. What costs much more than elsewhere stands on top.
+- What to farm > FOR SALE: on top what one of your own toons has and another one needs, the trader and the mule too. One click hands it over.
+- The AI dump has the E3 inis of every toon that was ever scanned.
 
 Before that:
 
+- **4.53:** the icon says when a dump was sent already
+- **4.52:** a quieter log
 - **4.51:** real sales
 - **4.50:** a mule, a trader, and the rifts
 - **4.49:** the epics learn from the runs, and the Bazaar is built in
-- **4.48:** the Bazaar search works
-- **4.47:** things a toon cannot use
 <!-- end of NEW -->
 
 ## Install
@@ -832,7 +834,7 @@ What your toons really need, what sells well, and what lies right where you are.
 2. RIGHT HERE has what your zone drops for you. Below it the zones, the best one on top.
 3. Hold the mouse over a thing: its numbers, and what is better or worse than what your toon wears now.
 4. **MOST IMPORTANT** leaves out what somebody has outgrown. **Extras** and **Outgrown** still have all of it.
-5. **FOR SALE** has what your toons need and somebody sells. **LOOK UP** searches the Bazaar for more. **Buy for** shows the sum first, buys when you say **YES, buy it**, and hands it over.
+5. **FOR SALE** has on top what one of your own toons has and another one needs: **Hand it over**. Below it what somebody sells. **LOOK UP** searches the Bazaar for more. **Buy for** shows the sum first, buys when you say **YES, buy it**, and hands it over.
 6. **Sells well** has the prices. Type a thing you know and its price, and press **Add it**. The small x takes one out.
 7. **Show alerts**: what you want to see in big letters, and how big. **Show me how it looks** tries it.
 
@@ -1664,7 +1666,7 @@ What your toons really need and what sells well: where it drops, its numbers, an
 - Press LOOK. Hold the mouse over a thing: its numbers, and against what your toon wears now.
 - RIGHT HERE has what this zone drops for you, One zone away what is next door.
 - MOST IMPORTANT leaves out what somebody has outgrown. Extras and Outgrown still have it all.
-- FOR SALE: what somebody sells that your toons need. It shows the sum before it buys.
+- FOR SALE: first what one of your own toons has and another one needs, then what somebody sells. It shows the sum before it buys.
 - Sells well: what a vendor or the Bazaar pays. Add what you know yourself, x takes one out.
 - Show alerts: big letters when a piece lies on a corpse or a named mob is up.
 

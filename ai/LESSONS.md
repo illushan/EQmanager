@@ -132,6 +132,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **A file that nobody has seen from the inside is put into the dump as it is. So the next look settles it.**
+  Because: The price file of the trader was read by names of things. It has only their numbers, and the page stayed empty.
 - **Look at the time of a status before you believe it. And what is no work is not written down as work.**
   Because: A log said that the monk worked on step 1 of an epic. It was a status from two days before, and he only walked about in the Plane of Knowledge.
 - **Whether a toon went through is told by the line "You have entered", not by the name of the zone.**
@@ -202,6 +204,8 @@ Read this before you build, change or advise anything. Every line is something t
 
 ## Gear, bags and hand-ins
 
+- **Before the Bazaar and before farming: does one of his own toons have it, the trader and the mule too (lib/worth.lua W.own)?**
+  Because: His trader sold sleeves that three of his own casters need.
 - **A real sale counts before an asked price. One single offer says little.**
   Because: A Stuffed Christmas Stocking was called worth 25,000, because one seller asks that. He had sold 100 of them for 14,400 each.
 - **Before an item goes into an ini: does the scan say that he can use it? And what do the Discord inis of his class have there? EQmanager looks for it in every ini now (lib/cannotuse.lua).**
@@ -413,6 +417,8 @@ Read this before you build, change or advise anything. Every line is something t
 
 - **The installer carries the fingerprint of the ini the changes were made from. Is his another one: it stays, and he is told.**
   Because: An ini that comes with an update could overwrite what he has changed himself since the last dump.
+- **A program that hands something over remembers what it handed over last, and stops when it is the same.**
+  Because: The same dump was sent three times. The icon took the newest one, but there was no newer one, and it did not say so.
 - **Inis are compared by the lines that do something. And an ini that is in is not sent along again.**
   Because: The four inis were in, but other programs had moved the lines with a ; in front. Each later install took that for a change of his, and laid copies beside them.
 - **Before a page is deleted: who asks for its functions, what does its tick do, what does it write? That part stays, only the page goes.**

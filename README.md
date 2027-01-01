@@ -19,23 +19,19 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.42** (2027-01-01)
+Newest version: **4.43** (2027-01-01)
 
-**4.42, a clean-up**
+**4.43, one folder for the ini backups**
 
-- Gone: the part Epics in BiS with "Do this step" (the epics are on Home > Epics), the page Report and "Write the file for the AI" (all of it is in the one AI dump), and old code that nothing used.
-- Troubleshoot lists only problems. "Too far away" is one line.
-- Setup Check: AAs that are not bought yet are shown as a goal, not as FAIL.
-- "See this session in my browser" (Fights & DPS) was called "Make the session report", and stood in two places.
-- The AI dump has nothing twice. The facts about the Kaesora Library are up to date.
+- Config/EQmanager/Ini backups holds all ini backups, each in its folder with the date. The ones that lay about are moved in there. Nothing is deleted but folders with nothing in them.
 
 Before that:
 
+- **4.42:** a clean-up
 - **4.41:** the time of a run is the time of its named
 - **4.40:** the dump into the chat
 - **4.39:** Fix it, and buying in the Bazaar
 - **4.38:** one dump button less
-- **4.37:** a plotted way, and a hex with one button
 <!-- end of NEW -->
 
 ## Install

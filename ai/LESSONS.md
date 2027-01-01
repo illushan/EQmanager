@@ -282,6 +282,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
 - **First what he knows and likes: one icon, one double-click. And say plainly what stays for him to do.**
   Because: For sending the dump he was told about another program, a new chat and his phone. He wanted one icon on the desktop, like Update EQmanager.
+- **Backups go into ONE folder, by date inside it, and a folder is only left when something is in it.**
+  Because: The installer laid a folder "Ini backup <date>" beside everything else each time, also when no ini had changed.
 - **When something better is built the older try goes in the same version. An audit asks of every page and button: does it need to be here, does it make sense, is it still true?**
   Because: Three ways to do an epic stood side by side ("Do this step" in BiS, the program epicrun, and Home > Epics). The first was never used once, and nobody noticed for weeks.
 - **A list of problems has only problems. A goal that is not reached yet is a goal.**

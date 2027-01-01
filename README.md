@@ -19,22 +19,24 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.49** (2027-01-01)
+Newest version: **4.50** (2027-01-01)
 
-**4.49, the epics learn from the runs, and the Bazaar is built in**
+**4.50, a mule, a trader, and the rifts**
 
-- Gear & loot > What to farm > FOR SALE: what your toons need and somebody sells. LOOK UP searches twenty things, the epic pieces first. Buy for shows the sum, never pays more, and hands the thing over.
-- Before an epic piece is farmed, the question about the Bazaar says what it cost there last.
-- Epics, out of the lessons of the runs: nobody attacks a named while somebody is dead, sick from the resurrection, away or without mana. A short rest between two mobs when the healer is empty. The exact name of a mob. Full bags are noticed before something is looted, bought or combined.
-- Home > Epics, Show how it went: which steps needed you, where somebody died, and what takes the most time.
+- Gear & loot > Mule & trader: everybody gives what you ticked to one toon, also out of the banks. What an ini uses, an epic needs or armor is made from stays. The prices of your trader are read from the file of the game, also while he is logged off, and compared with what others ask.
+- Soul augments: the parts and the ossuary go from toon to toon by themselves, also out of the banks. MAKE THEM ALL does one toon after the other.
+- HC portal: every try of every toon is remembered. The next one stands where it worked. All wait for each other in the rift and say it together.
+- A pack of an AI can now ask for a watch (it looks on for some fights and ends by itself) and change E3 inis (you see before and after, a copy is kept, Undo takes it back).
+- My additions: a folder for your own pages that no update touches. Files of EQmanager that you changed are kept there after an update.
+- Home > Epics: to try, on long ways each toon walks by himself. It is off.
 
 Before that:
 
+- **4.49:** the epics learn from the runs, and the Bazaar is built in
 - **4.48:** the Bazaar search works
 - **4.47:** things a toon cannot use
 - **4.46:** What to farm, made anew
 - **4.45:** fewer pages
-- **4.44:** tidy folders
 <!-- end of NEW -->
 
 ## Install
@@ -170,6 +172,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Inventory**: Every toon's gear, bags and bank, laid out like EZInventory - and trading between toons (never No Drop items).
 - **Loot**: What your toons have looted and sold.
 - **Loot sync**: Copy TurboLoot's item rules into E3's loot file.
+- **Mule & trader**: One toon holds the things of all, and supplies the one who has the shop in the Bazaar.
 - **Soul augments**: The Sated Soul for tanks, The Tranquil Soul for everybody else: who has one, and how to make one.
 - **Turn-ins**: Hand items to an NPC from any toon.
 - **Type 12 augments**: The type 12 augments (hexes): who has which, who needs one, and which Anguish item makes it. Below: the Research Jars.
@@ -872,6 +875,21 @@ If not:
 - A toon wants a piece he does not need any more: do the epic with EQmanager, or open the step where he is and press **Everything before this is done: begin here**.
 - You want your own rules back: take the tick away.
 
+#### Use a mule, and supply your trader
+One toon holds the things of all. The trader gets his goods from him.
+
+1. Log the mule and the trader in, with E3. Open **Gear & loot > Mule & trader**, write in their names, and press **Scan** next to each.
+2. Open **Gear & loot > What to farm** and press **LOOK**, so that it is known what the epics need.
+3. Under **GIVE TO THE MULE** tick what everybody should give away. Press **ALL GIVE IT TO** and **YES, GO**.
+4. **THE TRADER** shows his prices and whether somebody asks less. **RESTOCK** brings him goods from the mule.
+5. Under **What the mule has** tick what else the trader should sell.
+
+*It worked when:* The line on top says who hands what to whom, and at the end how much was handed over.
+
+If not:
+- Somebody does not answer: he has to be logged in, with E3 running, on this computer.
+- The trader has to put the goods into his trader satchels and set the price himself.
+
 #### Make a Sated Soul or a Tranquil Soul
 Feeds The Ravenous Shadow in the Ossuary of Blighted Fates: 25 Radiant Morsels for a tank, 5 Placid Voids for everybody else.
 
@@ -1199,6 +1217,18 @@ If not:
 
 ### Keeping it up to date
 
+#### Keep your own pages: My additions
+A folder that no update ever touches.
+
+1. Put your own page (a .lua file) into Config, EQmanager, My additions.
+2. Start EQmanager again. The page stands in the group Home.
+3. Did you change a file of EQmanager itself? After an update your version lies in My additions, Files I changed.
+
+*It worked when:* Your page is in the menu.
+
+If not:
+- The page does not show: look at the list of modules in Setup, it says what is wrong with it.
+
 #### Get the newest version
 For everybody who has EQmanager from GitHub. A backup is made before anything is changed.
 
@@ -1475,6 +1505,14 @@ EverQuest's maps and World Atlas, you and your group on them, and Nav to.
 - Zone map: +/- (buttons or keys) and the slider to zoom, drag to move, click a spot then Nav me / Nav everyone.
 - The zone dropdown lists every zone by part of the world - pick one to look at it (type in its filter to narrow it); the search box and the Atlas open zones too.
 - Nav to lists places (banks, merchants, quests) and named mobs; Spawn watch tells you when a named pops.
+
+#### Mule & trader
+One toon holds the things of all, and supplies the one who has the shop in the Bazaar.
+
+- Write in who the mule and the trader are. Both have to be scanned once: log them in, press Scan.
+- GIVE TO THE MULE: tick what everybody gives away, then the big button. They meet in the Plane of Knowledge.
+- What an ini uses, an epic needs or armor is made from is not offered. Show what they keep tells why.
+- THE TRADER: his prices, and whether somebody asks less. RESTOCK brings him things from the mule.
 
 #### NPCs and factions
 Where an NPC stands, what raises a faction, and how NPCs feel about each of your toons.

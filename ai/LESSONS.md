@@ -132,6 +132,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **Whether a toon went through is told by the line "You have entered", not by the name of the zone.**
+  Because: The button HC portal waited for the name of the zone to change. The Hardcore version is the same zone, so it thought that it had failed when he was in.
+- **Whoever brings things together uses lib/mover.lua: bank, Plane of Knowledge, trade.**
+  Because: The page of the soul augments could only bring what lay in bags. Both ossuaries lay in a bank.
 - **A mistake that is fixed in the runs is looked for in the epics the same day, and the other way round (lib/epicready.lua).**
   Because: The runs learned to wait for the dead, the sick and the mana before a named, to ask for exact names and to look for room in the bags. The epic runner next to them never got it.
 - **Every automation writes down its steps, its time and each time that it needed him. What needed him most is built next (lib/epichow.lua).**

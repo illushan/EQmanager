@@ -19,21 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.54** (2027-01-01)
+Newest version: **4.56** (2027-01-01)
 
-**4.54, the prices of your trader, and what your own toons have**
+**4.56, decisions, more careful**
 
-- Mule & trader reads the price file of the game rightly: every thing with its name, his price, how many he has, and what others ask. What costs much more than elsewhere stands on top.
-- What to farm > FOR SALE: on top what one of your own toons has and another one needs, the trader and the mule too. One click hands it over.
-- The AI dump has the E3 inis of every toon that was ever scanned.
+- TurboLoot is told only about things that can be traded. A No Drop thing is sorted as you decided it, and its loot rule stays as it was.
+- A decision that is taken back gives TurboLoot its old rule again.
+- Things to decide in the AI dump: what is known about each thing came out empty for some toons.
 
 Before that:
 
+- **4.55:** every bank in order, and each thing decided once
+- **4.54:** the prices of your trader, and what your own toons have
 - **4.53:** the icon says when a dump was sent already
 - **4.52:** a quieter log
 - **4.51:** real sales
-- **4.50:** a mule, a trader, and the rifts
-- **4.49:** the epics learn from the runs, and the Bazaar is built in
 <!-- end of NEW -->
 
 ## Install
@@ -498,6 +498,21 @@ If not:
 - It stops at the same place twice: make a dump (see "Make one file for the AI") and send it.
 - Everybody shall go home instead: **Everyone to Marr** in the control panel.
 
+#### Put a big vault into every place of every bank
+For the team that is logged in, with one button. Made, handed out, put in, sorted.
+
+1. Log in the team, and the mule too: he has the ore.
+2. Open **Home > Next session**. BANK VAULTS stands on top. Look at who makes them.
+3. Press **START: COUNT THE PLACES**. Everybody looks into his bank.
+4. It shows how many are missing and what the crates cost. Press **YES, MAKE THEM**.
+5. Leave them alone until it says ALL DONE. **STOP** stops it at any time.
+
+*It worked when:* The line says which of the nine steps it is at. Show what was done has all of it.
+
+If not:
+- There is not enough ore: it says how much, and who has it but is not logged in.
+- Done with all toons: **Take this task away**.
+
 #### Do the steps of an epic
 The toon goes, talks, hands in and comes back by himself, his group comes along and fights. What cannot be done by itself is your turn.
 
@@ -887,6 +902,33 @@ If not:
 - Somebody does not answer: he has to be logged in, with E3 running, on this computer.
 - The trader has to put the goods into his trader satchels and set the price himself.
 
+#### Set up a bank mule
+A character who only holds things. Your own bags stay free.
+
+1. Open **Gear & loot > Mule & trader**. SET UP A BANK MULE HERE explains it.
+2. Bring the character to the Plane of Knowledge. His level does not matter. He needs E3.
+3. Write in his name, tick what he gets, and press **THIS IS MY MULE**.
+4. Log him in and press **Scan** next to his name.
+5. From now on, whenever he is logged in: **EVERYBODY GIVES**.
+
+*It worked when:* They meet in the Plane of Knowledge and hand it over. Then he joins the stacks and sorts everything into his bank.
+
+If not:
+- There is no big button: the mule is not logged in, or EQmanager does not run on him.
+- More things for him: **TO DECIDE**, the button **Mule**. Or **What he gets**.
+
+#### Decide what becomes of your things, once for each
+Stays, bank, mule or sell. After that it is sorted by itself.
+
+1. Open **Gear & loot > Mule & trader** and press **TO DECIDE**.
+2. Press **Stays**, **Bank**, **Mule** or **Sell** in front of a thing.
+3. Or make the AI dump and go through them with the AI: the dump says what each one is good for. The AI gives you a pack, and you say yes to it.
+
+*It worked when:* The number behind To decide gets smaller. TurboLoot gets the same rules and picks such things up.
+
+If not:
+- You changed your mind: press Show what is decided, and there the small x.
+
 #### Make a Sated Soul or a Tranquil Soul
 Feeds The Ravenous Shadow in the Ossuary of Blighted Fates: 25 Radiant Morsels for a tank, 5 Placid Voids for everybody else.
 
@@ -1269,6 +1311,13 @@ If not:
 
 ### Every page in short
 
+#### Bank vaults
+For a while: a big vault into every place of every bank of the team that is logged in.
+
+- It stands on top of Home > Next session. Press START: COUNT THE PLACES.
+- It shows the sum first. Nothing is bought before you press YES, MAKE THEM.
+- Log the mule in, too: he has the ore, and he gets the tradeskill things afterwards.
+
 #### BiS
 Best-in-slot checklists for every toon at once.
 
@@ -1507,7 +1556,9 @@ EverQuest's maps and World Atlas, you and your group on them, and Nav to.
 One toon holds the things of all, and supplies the one who has the shop in the Bazaar.
 
 - Write in who the mule and the trader are. Both have to be scanned once: log them in, press Scan.
-- GIVE TO THE MULE: tick what everybody gives away, then the big button. They meet in the Plane of Knowledge.
+- The big button on top: everybody who is on gives the mule his tradeskill things and what you decided for him. He puts it into his bank, sorted.
+- TO DECIDE: what nobody has decided yet. Once for each thing: stays, bank, mule or sell.
+- GIVE TO THE MULE: single things, ticked by hand.
 - What an ini uses, an epic needs or armor is made from is not offered. Show what they keep tells why.
 - THE TRADER: his prices, and whether somebody asks less. RESTOCK brings him things from the mule.
 

@@ -204,6 +204,10 @@ Read this before you build, change or advise anything. Every line is something t
 
 ## Gear, bags and hand-ins
 
+- **Before a rule goes to another program: what does it mean THERE? No Drop things never get a loot rule from a decision about the bank.**
+  Because: A decision "bank" was told to TurboLoot for No Drop things, too. The looter would have picked up armor that is meant for somebody else.
+- **Before something is called good for selling: look what else it is good for (lib/itemuses.lua, S.NVS in lib/sorter.lua).**
+  Because: Withered Rose, The Crimson Dice and the like were called worth 45,000 in the Bazaar. They are also what Wimbie Litto takes for Nightveil Scrip.
 - **Before the Bazaar and before farming: does one of his own toons have it, the trader and the mule too (lib/worth.lua W.own)?**
   Because: His trader sold sleeves that three of his own casters need.
 - **A real sale counts before an asked price. One single offer says little.**
@@ -308,6 +312,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
 - **First what he knows and likes: one icon, one double-click. And say plainly what stays for him to do.**
   Because: For sending the dump he was told about another program, a new chat and his phone. He wanted one icon on the desktop, like Update EQmanager.
+- **Each thing is decided once (lib/itemrules.lua), by him, with what is known about it in front of him. What is decided is never asked again.**
+  Because: Every sort asked the same questions about the same things again, or left them in the bags.
 - **Missing in a list and needed are two things. Look at the tier in that slot, at what he knows already, and at what a thing is used for (lib/needrank.lua). Show the important ones, keep the rest behind a button.**
   Because: What to farm called everything that was missing in a BiS list "needed": 311 things for a tank in Tier 3 gear. Ten of them were real upgrades.
 - **What is needed one time shows itself at that time and goes away when it is done.**

@@ -66,6 +66,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: His toons were in a raid with other players when the jars dropped.
 - **Bank means both: his own and the shared one.**
   Because: The bank of a toon was searched, and the thing lay in the shared bank.
+- **A share of the time is divided by real time. A number that is told to him is worked out a second way first.**
+  Because: It was said that drawing takes 17% of the time on the laptop. It was 5%, and 24% on the desktop: one look had lasted several seconds and was counted as one.
 - **Whether the GAME stands still is seen at its pictures, not at a script. Before something is blamed: did anybody else feel it at that moment?**
   Because: A page worked for 14 seconds, and it was said that the game had stood still. The other script of the same toon had felt nothing: the game went on.
 - **A number from outside is checked before anything is learned from it. None is none, not zero and not the worst.**
@@ -140,6 +142,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **What is drawn is only shown, not worked out: the answer is kept until its scan or its filter changes. Files: lib/drawcache.lua. Before a page is given out it goes through the measuring rig with real files.**
+  Because: Toons > Suggestions weighed every thing in the bags again for each picture, Turn-ins opened 17 files for each picture, sixty times a second.
 - **A page that is not open rests (LAZY in init.lua). Work is done again when its files are new, not because time has passed.**
   Because: Most pages did all their work again every 10 to 60 seconds, also when nothing was new and nobody had them open.
 - **ONE STOP FOR ALL (lib/halt.lua): each new job keeps its state in st.job, st.q, st.mv or st.flow of its _t.st, or has halt(). Each thing that begins by itself asks H.held(cfg) first.**

@@ -280,6 +280,12 @@ Read this before you build, change or advise anything. Every line is something t
   Because: A toon was called short of an augment that he had: it was inside of a combined one, whose name no list knew.
 - **Before something is called unknown: search the code of all his tools for it.**
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
+- **Each walks to the spot himself, and nobody gets in front of the tank (lib/keepup.lua K.spot). A mob that is on somebody else is fetched by the tank.**
+  Because: The others ran after the driver, 100 behind, and the train he had pulled went to the healers.
+- **A list says what exists for a class, not what helps. X where it does nothing (lib/hexworth.lua W.mark), on every page that shows it.**
+  Because: The grid said MAKE for a rogue and a berserker: LazBiS lists the augment for them, and they carried the item. It does nothing for them, and it costs 25,000.
+- **What is needed at the end is checked before the first step: room, money, items. And it says how much is missing.**
+  Because: A trip for a hex could fail at its end, in front of the researcher, for want of a bag place.
 - **What is not needed every time stands behind Show and Hide (lib/showhide.lua), and there it gets all the detail there is.**
   Because: Pages were full of things he needs once in a while, and for the same reason they had too little detail.
 - **A record ends when the goal is reached. What comes after is counted apart.**

@@ -19,23 +19,23 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.36** (2027-01-01)
+Newest version: **4.37** (2027-01-01)
 
-**4.36, records end at the goal, and every run has a history**
+**4.37, a plotted way, and a hex with one button**
 
-- The record time of a run ends when its last boss is dead. Clearing the rest, looting and leaving are counted apart. It counts also when you stop after the goal.
-- Home > Runs: under each run Show history, who goes and options, all steps, what it does. Everything that is not needed each time is hidden.
-- The history has every try, also the unfinished ones, and for each: where the time went, every boss with his own time against the best ever, who did how much, every step against the record run, every fight, for whom the group waited and why, a time line, and the loot.
-- The run window: Show numbers, for the run that is going on.
-- Gear & loot > Inventory > Stats: Show where each number comes from (born with, gear, AAs, buffs, heroic, too many).
+- Runs: the way through the Kaesora Library is plotted, 36 spots out of three nights. Each toon walks to the next spot himself, and nobody gets in front of the tank. A mob that attacks somebody else is fetched by the tank.
+- Home > Runs: Show the spots, with how each fight went there. One button puts them into the map of the game.
+- Type 12 augments: Who has what comes first and has an X where an augment does nothing for a class. To do is one page: one line for each hex that helps, one button, MAKE IT. What is missing, what is wasted and every check are behind Show. Crush shows only what can be crushed.
+- MAKE IT does the whole trip. Before anybody sets out the bags are counted; without enough room nobody goes, and it says how many places are missing.
+- Packs can bring better spots for a run ([spots]): players whose AI has looked at their dump.
 
 Before that:
 
+- **4.36:** records end at the goal, and every run has a history
 - **4.35:** the GM buff counts
 - **4.34:** together from spot to spot
 - **4.33:** nobody is left lying dead in a run
 - **4.32:** PAUSE turns into RESUME at the click
-- **4.31:** back into the expedition by themselves
 <!-- end of NEW -->
 
 ## Install
@@ -419,6 +419,18 @@ The record is the time until the last boss is dead. Clearing the rest and leavin
 If not:
 - It is empty: runs are written down from version 4.36 on.
 
+#### The spots of a run, and your map
+Where the group stands and fights, from spot to spot.
+
+1. Open **Home > Runs** and press **Show the spots** under a run.
+2. Go into that zone, open your map, and press **Put them into my map**. Green: a spot. Orange: a hard one. Red: there the group died.
+3. Every run makes them better. Your AI can send better ones as a pack.
+
+*It worked when:* The X marks are on the map, each with its number.
+
+If not:
+- No spots yet: do the run one time, every fight is written down.
+
 ### Two computers
 
 #### Connect two computers
@@ -712,6 +724,20 @@ If not:
 - It says "did not work": press "I did it" when you have done that step by hand, it goes on from there.
 - He has not enough platinum: Gear & loot > Inventory > Coin & currency hands it over.
 - The researcher sells him nothing: his 25 Research Jars are not done yet.
+
+#### Make a Hideous Hex with one button
+The whole trip: Cazic Thule, the rift, the researcher, the vessel, the combine, and home.
+
+1. Open **Gear & loot > Type 12 augments**, and there To do.
+2. Each line is a hex that would help that toon. Press **MAKE IT**.
+3. It says what it costs and what will happen. Press **YES, GO**.
+4. Is there no button? Then it says how many bag places he has to free first.
+5. The rift is the one part that it has not seen. If it stops there: go through it once, and it remembers how.
+
+*It worked when:* In big letters: THE HEXES ARE MADE.
+
+If not:
+- It says NOT STARTED: too few free bag places. Sell something or bring it to the bank, and press again.
 
 #### The two scans at the top
 SCAN MY TOONS is for you: it brings the pages of EQmanager up to date. SCAN FOR THE AI is for what the AI wants to know one time.

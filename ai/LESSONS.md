@@ -276,6 +276,12 @@ Read this before you build, change or advise anything. Every line is something t
   Because: A toon was called short of an augment that he had: it was inside of a combined one, whose name no list knew.
 - **Before something is called unknown: search the code of all his tools for it.**
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
+- **Everything that plays by itself has PAUSE and RESUME at hand, sees what he does meanwhile, and goes on behind it. What ends something asks first.**
+  Because: In the middle of a run he wanted the wheel for a moment. There was only STOP, and afterwards the list had to be put right by hand.
+- **Is it a question, a fact, a list or a run? Then it is a PACK (lib/packs.lua), one small file. A new EQmanager only when EQmanager itself changes.**
+  Because: For every small thing (a question to the game, a corrected list) there was a whole new EQmanager to download and install.
+- **No tick for something that is not his choice. A word says what is, a sentence says what it does for him, and the groups are what he can do about it.**
+  Because: A list had ticks. They said whether a list names the thing for the class. He read them as: helps, does not help.
 - **Before something is called off or missing: does it have to be on HERE? A warning comes only where it counts.**
   Because: He was told that tribute is off on all six toons. They stood in the Plane of Knowledge, where it has to be off: he switches it on by zone.
 - **What he has to press blinks at the very top, with its button, until it is pressed (lib/notice.lua). One thing after the other, and nothing when there is nothing.**

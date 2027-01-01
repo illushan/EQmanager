@@ -19,20 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.27** (2027-01-01)
+Newest version: **4.30** (2027-01-01)
 
-**4.27, what the game answered**
+**4.30, pause a run, take over, go on**
 
-- Stats: the advice for AAs says when something else is needed first (the AAs for one stat need Planar Power at rank 10).
-- Type 12 augments: Malevolent Extension is a NO for classes without spells. It needs effects of 24 seconds or more, and discs are left out.
+- RUN CONTROL: a little window that comes by itself when a run or an epic is going on: the step, the next one, PAUSE, and CANCEL RUN.
+- PAUSE lets go within a few seconds, and the others follow you. It sees what you kill, what you get and where you go. RESUME goes on behind what you have done. On a hotkey: /eqmpause
+- CANCEL RUN asks whether you are sure. "Only stop, keep my place" is there, too.
+- The big window with the whole step is behind "More".
 
 Before that:
 
+- **4.29:** your AI can send something to EQmanager
+- **4.28:** one toon, in words
+- **4.27:** what the game answered
 - **4.26:** more room, and always the same start
 - **4.25:** a line that blinks when there is something to press
-- **4.24:** all coins count, and which AA to buy
-- **4.23:** nothing for you to do, unless it says so
-- **4.22:** two scans, clearly marked, at the top of every page
 <!-- end of NEW -->
 
 ## Install
@@ -87,6 +89,8 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Who gets it:** what is left in the corpses, which toon needs it, and one click to send him. Works in raids too.
 - **Gear for symbols:** hands the gear of Tacvi, Txevu and the Plane of Time to Zenma and Klorg, for every toon. Attuned things and click items in use stay. A run through Tacvi does it at the end by itself.
 - **Symbols from insignias:** the other toons bring what is missing, the rest is bought, with a subtotal first, and one toon makes the symbols.
+- **Run control:** pause a run, play by hand, and resume: it goes on behind what you have done.
+- **Packs:** your AI gives you a small file, EQmanager finds it in Downloads, and you say yes or no. No new EQmanager needed.
 - **A line that blinks:** when there is something to press it stands at the very top, with its button. Also when your tribute is off where you fight.
 - **Two scans at the top:** one for you, one for your AI. It says when your AI wants to know something from the game.
 - **Hideous Hexes:** the group goes to Hardcore Cazic Thule and makes them, each toon his own, and EQmanager gets better at it with each trip.
@@ -203,6 +207,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 
 **Help**
 
+- **From your AI**: What your AI sends to EQmanager: a small file, found in Downloads by itself. You say yes or no, and there is Undo.
 - **Guides**: Guides and links for Project Lazarus.
 - **Help**: Every command, variable and E3 setting, searchable.
 - **Instructions**: How to use every part of EQmanager, step by step.
@@ -383,6 +388,20 @@ Any command as a button of the control panel.
 
 If not:
 - Take it away again with **Remove**.
+
+#### Run control: pause, take over, go on, cancel
+A little window comes by itself when a run or an epic is going on.
+
+1. Press **PAUSE**. Within a few seconds you have your toon, and the others follow you. On a hotkey: /eqmpause
+2. Do by hand what you want: kill, loot, walk. The window says which steps you have done.
+3. Press **RESUME**. It goes on by itself behind what you have done.
+4. **CANCEL RUN** asks whether you are sure. Cancel forgets your place in the run, **Only stop, keep my place** does not.
+
+*It worked when:* The window says RUNNING, PAUSED or YOUR TURN.
+
+If not:
+- You closed it: open EQmanager, the line at the top has **Show run control**.
+- It wants to do a step again that you have done: press **PAUSE**, and then **STOP**; on **Home > Runs** you can go on from any step.
 
 ### Two computers
 
@@ -729,7 +748,7 @@ The page has five parts. It says what to do now, and it never lets a toon buy a 
 1. Open **Gear & loot > Type 12 augments**. "What to do" is the first part: free upgrades, hexes that can be made, free places, and what to get next.
 2. Under "Is it worth it?" stands WORTH IT, YOU DECIDE or NO, and beside it everything that was checked. A tick is there by itself only for WORTH IT.
 3. "Who has what": all toons side by side. Hold the mouse over a word to see where the thing is.
-4. "One toon": what he misses, what he has and where. A tick more or less changes what counts as wanted.
+4. "One toon": DO THIS, STILL MISSING, what helps him, what he wears for nothing, and what is not for him. Each with one sentence, what it does for him.
 5. "Crush": every Anguish piece, who has it, in which bag or bank place, and whether it is free.
 
 *It worked when:* Each line has a word in green, orange or red.
@@ -974,6 +993,21 @@ The logo, Send to and the two scans take a good part of the window. One click hi
 
 If not:
 - At every start EQmanager opens in full again, with the top part.
+
+#### Your AI sends something to EQmanager
+A small file from the chat, and no new EQmanager.
+
+1. Download the file that your AI gives you. Leave it in Downloads.
+2. The line at the very top blinks: "YOUR AI HAS SENT SOMETHING". Press **Look at it**.
+3. Read what it will do, and press **YES, take it in** or **NO**.
+4. Your AI does not know how? Open **Help > From your AI**, press **Tell my AI how to do it (copies a text)**, and paste it into the chat.
+
+*It worked when:* It says TAKEN IN, and what was done. **Help > From your AI** has the list, each with **Undo**.
+
+If not:
+- Nothing blinks: the name of the file has to begin with "EQmanager pack". Press **Look for a file now**.
+- It cannot be read: press **Copy this for my AI** and paste it into the chat.
+- Your AI can give you no file: copy its text and press **No file? Paste the text**.
 
 #### The line that blinks at the very top
 It comes when there is something to press, with the button for it, and goes away when it is done.
@@ -1315,6 +1349,13 @@ Food and water of the team: what everyone has, and where it goes.
 - Fill up everyone now: the same at once.
 - The best food of the class: Search the Bazaar, look at the total, then Buy.
 - Too much of it: Sell everything over 1,000.
+
+#### From your AI
+What your AI sends to EQmanager: a small file, found in Downloads by itself. You say yes or no, and there is Undo.
+
+- Download the file your AI gives you. The top line blinks: press Look at it, then YES or NO.
+- Tell my AI how to do it: copies a text for the chat with your AI.
+- Undo takes a pack back.
 
 #### Game files
 Every EverQuest file that holds your UI and settings, in plain words.

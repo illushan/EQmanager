@@ -19,19 +19,20 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.43** (2027-01-01)
+Newest version: **4.44** (2027-01-01)
 
-**4.43, one folder for the ini backups**
+**4.44, tidy folders**
 
-- Config/EQmanager/Ini backups holds all ini backups, each in its folder with the date. The ones that lay about are moved in there. Nothing is deleted but folders with nothing in them.
+- The AI dump has a part WHAT LIES IN THE FOLDERS OF EQMANAGER: the program in lua/EQmanager, against the list of files of this version, Config/EQmanager with sizes and dates, and old things beside it.
+- A pack can take old things away ([clean]). You see the list first and say yes. They can be put back with Undo for 14 days (Help > From your AI), then they are deleted. What must not go (dump archives, settings, scans, your runs, your own database) is refused, whatever a pack says.
 
 Before that:
 
+- **4.43:** one folder for the ini backups
 - **4.42:** a clean-up
 - **4.41:** the time of a run is the time of its named
 - **4.40:** the dump into the chat
 - **4.39:** Fix it, and buying in the Bazaar
-- **4.38:** one dump button less
 <!-- end of NEW -->
 
 ## Install

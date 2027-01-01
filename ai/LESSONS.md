@@ -282,6 +282,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
 - **First what he knows and likes: one icon, one double-click. And say plainly what stays for him to do.**
   Because: For sending the dump he was told about another program, a new chat and his phone. He wanted one icon on the desktop, like Update EQmanager.
+- **Each dump lists both folders against the list of files of this version (lib/cleanup.lua). The AI says what can go, and sends a pack with [clean]. It is moved, not deleted, and goes for good after 14 days.**
+  Because: Files of old versions and old tries stayed in the folders of EQmanager, and nobody looked.
 - **Backups go into ONE folder, by date inside it, and a folder is only left when something is in it.**
   Because: The installer laid a folder "Ini backup <date>" beside everything else each time, also when no ini had changed.
 - **When something better is built the older try goes in the same version. An audit asks of every page and button: does it need to be here, does it make sense, is it still true?**

@@ -274,6 +274,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: A toon was called short of an augment that he had: it was inside of a combined one, whose name no list knew.
 - **Before something is called unknown: search the code of all his tools for it.**
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
+- **Before something is called off or missing: does it have to be on HERE? A warning comes only where it counts.**
+  Because: He was told that tribute is off on all six toons. They stood in the Plane of Knowledge, where it has to be off: he switches it on by zone.
+- **What he has to press blinks at the very top, with its button, until it is pressed (lib/notice.lua). One thing after the other, and nothing when there is nothing.**
+  Because: A request of the AI stood in small letters beside a button, and he had to look for it.
 - **A finding names whose job it is. What the AI can repair or find out is never put before him. What is his has one button. An old list is thrown out when it is no longer needed.**
   Because: Troubleshoot showed 24 things, and the AI still "needed" 10. He did not know what to do. Not one of the 24 was his to do, and the 10 were tests of our own pages from weeks ago.
 - **One thing to do has one button, with a name that says what it does. Beside it stands whether it is needed now.**

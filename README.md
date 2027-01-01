@@ -19,22 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.24** (2027-01-01)
+Newest version: **4.25** (2027-01-01)
 
-**4.24, all coins count, and which AA to buy**
+**4.25, a line that blinks when there is something to press**
 
-- Buying counts all coins of a toon. Before, only platinum counted, and toons borrowed although they had plenty of gold.
-- Stats: when the stat that matters to a toon is over its cap, it says by how much, and which AAs raise the cap and what the next rank costs.
-- Type 12 augments: what each hex gives is read from the game now. None of them makes a disc longer or stronger.
-- Fixed: 999 charisma from a buff that has none.
+- At the very top of EQmanager: what has to be pressed now, blinking, with its button. The button for the AI moves up there as long as it is needed: scan, then the dump, then "upload it". With nothing to do there is no line.
+- With the small button (Mini) its border blinks, and the thing to press stands beside it. Things for the AI wait until you are in a safe zone.
+- TRIBUTE IS OFF: named toon by toon, only in zones with fighting, after a minute in the zone. One press turns it on; "None in this zone" is remembered.
+- Type 12 augments: Benevolent Extension makes the buffs of the epics longer, Malevolent Extension does not.
 
 Before that:
 
+- **4.24:** all coins count, and which AA to buy
 - **4.23:** nothing for you to do, unless it says so
 - **4.22:** two scans, clearly marked, at the top of every page
 - **4.21:** Type 12 augments, put in order
 - **4.20:** stats without buffs, next to the ones now
-- **4.19:** the caps of the attributes and resists
 <!-- end of NEW -->
 
 ## Install
@@ -89,6 +89,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Who gets it:** what is left in the corpses, which toon needs it, and one click to send him. Works in raids too.
 - **Gear for symbols:** hands the gear of Tacvi, Txevu and the Plane of Time to Zenma and Klorg, for every toon. Attuned things and click items in use stay. A run through Tacvi does it at the end by itself.
 - **Symbols from insignias:** the other toons bring what is missing, the rest is bought, with a subtotal first, and one toon makes the symbols.
+- **A line that blinks:** when there is something to press it stands at the very top, with its button. Also when your tribute is off where you fight.
 - **Two scans at the top:** one for you, one for your AI. It says when your AI wants to know something from the game.
 - **Hideous Hexes:** the group goes to Hardcore Cazic Thule and makes them, each toon his own, and EQmanager gets better at it with each trip.
 - **Items and stats in full:** every item with its augments, click and focus, and the stats of each toon with the caps.
@@ -963,6 +964,19 @@ If not:
 - No answer from somebody: he was zoning, or has an older EQmanager. He was told to stop in the old way.
 - Turn it on again: "Start all", or /lua run EQmanager.
 - Other tools (TurboGear, AdventureTime, ButtonMaster and so on) stay on: they are not a part of EQmanager.
+
+#### The line that blinks at the very top
+It comes when there is something to press, with the button for it, and goes away when it is done.
+
+1. Orange: the AI needs something. Press the button, then the next one that takes its place.
+2. Red, "TRIBUTE IS OFF": some toons have none in a zone with fighting. Press "Turn it on", or "None in this zone" when you do not want any here.
+3. "Later" sends a line away for half an hour.
+4. With the small button (Mini) the line stands beside it. What is for the AI waits there until you are in a safe zone.
+
+*It worked when:* No line at the top: there is nothing to press.
+
+If not:
+- It says that tribute is off, but it is on: that toon needs the bot watcher running, it looks every few seconds.
 
 #### Troubleshoot: is there anything for me to do?
 It sorts what it finds: what is yours, what the AI repairs, and what is harmless.

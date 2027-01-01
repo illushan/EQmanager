@@ -19,20 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.40** (2027-01-01)
+Newest version: **4.41** (2027-01-01)
 
-**4.40, the dump into the chat**
+**4.41, the time of a run is the time of its named**
 
-- A second icon on the desktop: Send dump to AI. It finds the newest dump, copies it, and opens your chat. Click into the message box and press Ctrl+V. The first time it asks for the address of the chat. For another chat later: copy its address first, then double-click.
-- The same inside the game: Copy it and open my chat, in the line at the top when a dump is ready, and on Help > One dump for the AI.
+- The time of a run counts when all its named have died in that try, and it counts however the run ends, also when you cancel it after the last one. The little window says ALL NAMED ARE DEAD with the time, and CANCEL RUN becomes FINISH.
+- A run that is started once more when nothing is left to do gives no time. Such entries are taken out of the history and the records by themselves.
+- History: Delete this try.
 
 Before that:
 
+- **4.40:** the dump into the chat
 - **4.39:** Fix it, and buying in the Bazaar
 - **4.38:** one dump button less
 - **4.37:** a plotted way, and a hex with one button
 - **4.36:** records end at the goal, and every run has a history
-- **4.35:** the GM buff counts
 <!-- end of NEW -->
 
 ## Install
@@ -410,7 +411,8 @@ The record is the time until the last boss is dead. Clearing the rest and leavin
 1. Open **Home > Runs** and press **Show history** under a run.
 2. Each try stands there, also those that were not finished. Press **Look at it**.
 3. Open what you want to see: overview, bosses, toons, steps, every fight, waiting, time line, loot. Each has its own Show and Hide.
-4. In the little run window **Show numbers** has the run that is going on.
+4. **Delete this try** takes one out for good, also out of the records.
+5. In the little run window **Show numbers** has the run that is going on.
 
 *It worked when:* The line in yellow has the record, the average, the wipes and the deaths of all tries.
 

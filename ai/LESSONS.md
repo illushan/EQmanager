@@ -282,6 +282,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
 - **First what he knows and likes: one icon, one double-click. And say plainly what stays for him to do.**
   Because: For sending the dump he was told about another program, a new chat and his phone. He wanted one icon on the desktop, like Update EQmanager.
+- **A time counts when ALL named of the run have died in that try, and then it counts however the run ends. What has no dead named in it is no run.**
+  Because: A finished library was started once more, had nothing left to do, and that minute was about to be the record. And the real run, cancelled six seconds after its last named, had no time at all.
 - **What went well is green and says so. A repair button is only there while something is broken.**
   Because: He pressed Fix it, it did its work, and the page said STOPPED: Fixed, with the button still there. He thought that it had done nothing.
 - **Before something is fetched, bought or made: bags AND bank, and what the scans know. What is there already is done, whoever did it.**

@@ -66,6 +66,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: His toons were in a raid with other players when the jars dropped.
 - **Bank means both: his own and the shared one.**
   Because: The bank of a toon was searched, and the thing lay in the shared bank.
+- **Whoever looks for what is missing begins with the whole list, never with what is there.**
+  Because: In the library the Shaman lay dead, and the group went to the boss without him and wiped. The list of the group had only those who stand in the zone, and a dead one does not stand.
+- **What is running keeps its old version until it ends. A button asks whether the other side can do it, and says so when it cannot.**
+  Because: PAUSE did nothing: EQmanager had been updated while a run was going on, and the run was still the old script.
 - **Before something is recommended: can he get it, and what does it need first?**
   Because: An AA was recommended for two healers. One of them cannot buy it: it needs ten ranks of another one first.
 - **Count all coins. And when a number does not change where it should, look for where the change is, before it is called a display error.**

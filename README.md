@@ -19,19 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.32** (2027-01-01)
+Newest version: **4.33** (2027-01-01)
 
-**4.32, PAUSE turns into RESUME at the click**
+**4.33, nobody is left lying dead in a run**
 
-- Run control: the button is RESUME the moment you press PAUSE, green and blinking, with PAUSED in big yellow letters above it. Nothing goes on until you press it. The run lets go within about two seconds.
+- Runs: a dead toon was not noticed, because only those who stand in the zone were looked at. Now the whole group is: the dead are raised after every fight, by a Cleric first, then a Paladin.
+- No named while somebody has Resurrection Sickness: the group waits, three minutes at most.
+- Run control says when a run was started before an update and cannot pause yet, with a button that keeps your place.
 
 Before that:
 
+- **4.32:** PAUSE turns into RESUME at the click
 - **4.31:** back into the expedition by themselves
 - **4.30:** pause a run, take over, go on
 - **4.29:** your AI can send something to EQmanager
 - **4.28:** one toon, in words
-- **4.27:** what the game answered
 <!-- end of NEW -->
 
 ## Install

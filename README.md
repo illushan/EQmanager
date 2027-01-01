@@ -19,23 +19,19 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.46** (2027-01-01)
+Newest version: **4.47** (2027-01-01)
 
-**4.46, What to farm, made anew**
+**4.47, things a toon cannot use**
 
-- What is needed is told apart: EPIC, UPGRADE (BEST UP = the highest tier there is), TO MAKE (things an upgrade is made from), extras, and outgrown: a higher tier is in that slot already, or he knows the spell. Every scanned toon counts, also those who are not on.
-- Hold the mouse over a thing: its numbers, effects, No Drop or not, what it is worth, and what is better or worse than what your toon wears there now. The numbers come from your scans and, from now on, from every corpse and merchant that is opened.
-- RIGHT HERE: what the zone you are in has for you, and what is one zone away.
-- Sells well: a list that grows by itself. What a vendor pays is known when a thing drops, Bazaar prices come from every search there, one button looks up twenty more, and you can add your own.
-- Alerts in big letters when an epic piece, an upgrade or something that sells well lies on a corpse that is opened.
+- Troubleshoot finds lines in an E3 ini with an item that this toon cannot use at all: E3 skips them every time and says nothing.
 
 Before that:
 
+- **4.46:** What to farm, made anew
 - **4.45:** fewer pages
 - **4.44:** tidy folders
 - **4.43:** one folder for the ini backups
 - **4.42:** a clean-up
-- **4.41:** the time of a run is the time of its named
 <!-- end of NEW -->
 
 ## Install

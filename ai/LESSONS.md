@@ -188,6 +188,10 @@ Read this before you build, change or advise anything. Every line is something t
 
 ## Gear, bags and hand-ins
 
+- **Before an item goes into an ini: does the scan say that he can use it? And what do the Discord inis of his class have there? EQmanager looks for it in every ini now (lib/cannotuse.lua).**
+  Because: A click item was put into the burns of two toons whose class cannot use it, and what worked before was taken out for it. It was skipped in every burn for a week. The scan had known it all the time (canUse).
+- **For a tank read the whole effect of a click, also what it takes away.**
+  Because: The tank had a burn click that takes 3,000 armor away for a minute. It was on him when he died in the next pull.
 - **Judge the whole piece: health, mana, AC, focus, the augments in the old one, and what the class needs.**
   Because: A hat was refused for 2 AC although it had 130 health, 210 mana and a focus more.
 - **Before a task is proposed: does he have the result already, worn, in the bags or in the bank?**

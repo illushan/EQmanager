@@ -134,6 +134,12 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **ONE STOP FOR ALL (lib/halt.lua): each new job keeps its state in st.job, st.q, st.mv or st.flow of its _t.st, or has halt(). Each thing that begins by itself asks H.held(cfg) first.**
+  Because: The old STOP knew the jobs of its time. Newer ones went on, and some began again by themselves.
+- **ONE TOON, ONE JOB (lib/onejob.lua). What he has started goes first, work for the database makes way and never begins while something goes on. What belongs to a run is never held up. The toon he drives is never sent away.**
+  Because: While the toons gave tribute, the database sent the same toons to read prices and to talk to NPCs. Four of six did not get their tribute done.
+- **A task keeps who is through with what. Pressed again, it does only the rest.**
+  Because: A task was pressed again because half of it had failed, and the one who was through gave 200 coins a second time.
 - **What is short makes the job smaller. The rest is brought to its end, and it says what is missing.**
   Because: One thing was short, and the whole job stopped: nothing was handed out or sorted of what was ready.
 - **HIS RULE (1 Jan 2027): EQmanager never makes a fight harder. Each new background job goes through lib/perf.lua with its kind: encounter (about the fight), live, light, upkeep (not in a fight), heavy (only in a town). No dump, scan or Bazaar by itself outside of a town. Only what is about the fight itself goes on. He is not asked: what needs an answer goes into ASK HIM THIS of the dump (core.askHim).**
@@ -439,6 +445,8 @@ Read this before you build, change or advise anything. Every line is something t
 
 - **The installer carries the fingerprint of the ini the changes were made from. Is his another one: it stays, and he is told.**
   Because: An ini that comes with an update could overwrite what he has changed himself since the last dump.
+- **DONE is said only when each part says so. Else: NOT ALL OF IT, who, and what to press. Who failed tries once more by himself.**
+  Because: The task said "done", and four of six had failed.
 - **HIS RULE (1 Jan 2027): before a setting of a guide is done: does EQmanager need it? Then it is not done, it goes into lib/conflicts.lua with the reason and a way around, and it is thought of when a problem fits.**
   Because: The advice was to switch the logging of MacroQuest off. The crash report of EQmanager reads it.
 - **HIS RULE (1 Jan 2027): every update brings something new that fills the database: a new job in lib/dbneed.lua, a new thing to read, not only watching.**

@@ -19,22 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.62** (2027-01-01)
+Newest version: **4.64** (2027-01-01)
 
-**4.62, the rest of the optimization guide, and vaults that finish**
+**4.64, STOP ALL AUTOMATION**
 
-- Fix crashes locks eqclient.ini at the end, so that the game cannot reset your settings, and opens it again when you ask. EQmanager can still change it. It also writes down which GlobalLoad.txt each EverQuest folder has.
-- What the guide says and EQmanager does not do, because it would get in its own way, stands in Home > Setup Check behind Show, with the reasons.
-- Bank vaults: the page says how far each toon is. When something is short, what is there is handed out and sorted all the same.
-- The database: the recipes of this server, out of LazCraft.
+- A red button at the very top of the window. Every job of EQmanager stops on every toon, on both computers, and nothing begins by itself again until you allow it. With the box beside it everybody uses /throne afterwards. Also as a command: /eqmanager halt and /eqmanager halt throne.
+- It says on how many toons it has stopped, and who did not answer.
+- The things in the scans of your toons go into the database by themselves, once a day, while you stand in a town.
 
 Before that:
 
+- **4.63:** one toon, one job, and a lower picture for the bots
+- **4.62:** the rest of the optimization guide, and vaults that finish
 - **4.61:** EQmanager gets out of the way in fights
 - **4.60:** crushing, and a database that fills itself
 - **4.59:** faster, and fewer crashes
-- **4.58:** the Radix, and the vaults go on
-- **4.57:** tribute
 <!-- end of NEW -->
 
 ## Install
@@ -1094,6 +1093,20 @@ If not:
 
 ### When something is wrong
 
+#### Stop all automation
+The red button at the very top of the window. Everything EQmanager does on any toon stops, on both computers.
+
+1. Press **STOP ALL AUTOMATION** at the very top.
+2. Tick the box beside it before, if everybody should go to the Temple of Marr with /throne.
+3. Wait for the green words: you are in control.
+
+*It worked when:* Nothing begins by itself again until you press **Allow it again**. What you start with a button works in any case.
+
+If not:
+- Your toons still fight, heal and follow: that is E3.
+- NOT SURE ABOUT a toon: he did not answer. Is he zoning? Press it again.
+- For a hotkey: /eqmanager halt, or /eqmanager halt throne.
+
 #### Turn everything of EQmanager off
 On every toon, on both computers: the window, the watchers, the helpers, runs, orbs, all of it.
 
@@ -1180,7 +1193,7 @@ What the optimization guide of the server says, mostly by itself.
 
 1. Open **Home > Setup Check**. On top: press **FIX IT ON ALL TOONS**.
 2. Close every EverQuest window.
-3. Double-click Fix crashes on your desktop and read what it says. At the end it locks your settings: press Enter for yes.
+3. Double-click Fix crashes on your desktop and read what it says. It gives the bots the lowest picture. For your own folder it asks: n is the nicer one. At the end it locks your settings: press Enter for yes.
 4. Start the game again.
 
 *It worked when:* Each toon answers with 60 in front, 30 in the background. Those who log in later get it, too.

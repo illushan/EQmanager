@@ -19,21 +19,23 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.33** (2027-01-01)
+Newest version: **4.36** (2027-01-01)
 
-**4.33, nobody is left lying dead in a run**
+**4.36, records end at the goal, and every run has a history**
 
-- Runs: a dead toon was not noticed, because only those who stand in the zone were looked at. Now the whole group is: the dead are raised after every fight, by a Cleric first, then a Paladin.
-- No named while somebody has Resurrection Sickness: the group waits, three minutes at most.
-- Run control says when a run was started before an update and cannot pause yet, with a button that keeps your place.
+- The record time of a run ends when its last boss is dead. Clearing the rest, looting and leaving are counted apart. It counts also when you stop after the goal.
+- Home > Runs: under each run Show history, who goes and options, all steps, what it does. Everything that is not needed each time is hidden.
+- The history has every try, also the unfinished ones, and for each: where the time went, every boss with his own time against the best ever, who did how much, every step against the record run, every fight, for whom the group waited and why, a time line, and the loot.
+- The run window: Show numbers, for the run that is going on.
+- Gear & loot > Inventory > Stats: Show where each number comes from (born with, gear, AAs, buffs, heroic, too many).
 
 Before that:
 
+- **4.35:** the GM buff counts
+- **4.34:** together from spot to spot
+- **4.33:** nobody is left lying dead in a run
 - **4.32:** PAUSE turns into RESUME at the click
 - **4.31:** back into the expedition by themselves
-- **4.30:** pause a run, take over, go on
-- **4.29:** your AI can send something to EQmanager
-- **4.28:** one toon, in words
 <!-- end of NEW -->
 
 ## Install
@@ -391,16 +393,31 @@ If not:
 #### Run control: pause, take over, go on, cancel
 A little window comes by itself when a run or an epic is going on.
 
-1. Press **PAUSE**. Within a few seconds you have your toon, and the others follow you. On a hotkey: /eqmpause
-2. Do by hand what you want: kill, loot, walk. The window says which steps you have done.
-3. Press **RESUME**. It goes on by itself behind what you have done.
-4. **CANCEL RUN** asks whether you are sure. Cancel forgets your place in the run, **Only stop, keep my place** does not.
+1. The light: green, all are ready, and it goes on. Red, the group waits, and below it stands who is busy with what. **GO NOW** goes all the same.
+2. The line "GM buff" says how many toons have it, for how long, and how many mobs at once are safe now. When it comes or goes the run changes by itself.
+3. Press **PAUSE**. Within a few seconds you have your toon, and the others follow you. On a hotkey: /eqmpause
+4. Do by hand what you want: kill, loot, walk. The window says which steps you have done.
+5. Press **RESUME**. It goes on by itself behind what you have done.
+6. **CANCEL RUN** asks whether you are sure. Cancel forgets your place in the run, **Only stop, keep my place** does not.
 
 *It worked when:* The window says RUNNING, PAUSED or YOUR TURN.
 
 If not:
 - You closed it: open EQmanager, the line at the top has **Show run control**.
 - It wants to do a step again that you have done: press **PAUSE**, and then **STOP**; on **Home > Runs** you can go on from any step.
+
+#### Records and the history of your runs
+The record is the time until the last boss is dead. Clearing the rest and leaving do not count.
+
+1. Open **Home > Runs** and press **Show history** under a run.
+2. Each try stands there, also those that were not finished. Press **Look at it**.
+3. Open what you want to see: overview, bosses, toons, steps, every fight, waiting, time line, loot. Each has its own Show and Hide.
+4. In the little run window **Show numbers** has the run that is going on.
+
+*It worked when:* The line in yellow has the record, the average, the wipes and the deaths of all tries.
+
+If not:
+- It is empty: runs are written down from version 4.36 on.
 
 ### Two computers
 

@@ -280,6 +280,18 @@ Read this before you build, change or advise anything. Every line is something t
   Because: A toon was called short of an augment that he had: it was inside of a combined one, whose name no list knew.
 - **Before something is called unknown: search the code of all his tools for it.**
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
+- **What is not needed every time stands behind Show and Hide (lib/showhide.lua), and there it gets all the detail there is.**
+  Because: Pages were full of things he needs once in a while, and for the same reason they had too little detail.
+- **A record ends when the goal is reached. What comes after is counted apart.**
+  Because: The record of a run went on while the rest was cleared and everybody left.
+- **How strong is the group NOW? The buff is looked at before each stretch, what is safe is learned apart for both (lib/spots.lua S.safe), and a wipe counts only when the group was whole.**
+  Because: With the GM buff the group takes many more mobs at once, without it fewer. The run did the same in both cases.
+- **First look what is in the zone he stands in. A port NPC here comes before any AA (lib/porter.lua, used by every trip).**
+  Because: After a wipe all stood in the Plane of Tranquility, beside Klonopin, and EQmanager sent them to the Temple of Marr with an AA that was not ready for 18 minutes, again and again.
+- **Before each stretch: is everybody ready? Red: wait, and say who and why. Green: go (lib/runhands.lua, H.light).**
+  Because: The group walked on while somebody traded, buffed or lay dead. The tank went to a named with two buffs.
+- **Run to a spot, fight here, on to the next. What comes is fought at once. Each fight is written down with its place, and the way gets better with every run (lib/spots.lua).**
+  Because: The driver ran until six or nine were after him, and fought where he happened to stand.
 - **A button answers at the click. It shows what was wanted, and then what is; it never waits for the other side before it changes.**
   Because: He pressed PAUSE, and the button went on saying PAUSE while the run was still letting go. He could not see whether it was paused.
 - **What the toons can do themselves they try again themselves, three times, before he is asked. And the driver is checked like everybody else.**

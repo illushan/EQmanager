@@ -280,6 +280,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: A toon was called short of an augment that he had: it was inside of a combined one, whose name no list knew.
 - **Before something is called unknown: search the code of all his tools for it.**
   Because: EQmanager told him to make currency into things by hand, because the names of the buttons were not known. A tool he runs every day had them, and had used them.
+- **What went well is green and says so. A repair button is only there while something is broken.**
+  Because: He pressed Fix it, it did its work, and the page said STOPPED: Fixed, with the button still there. He thought that it had done nothing.
+- **Before something is fetched, bought or made: bags AND bank, and what the scans know. What is there already is done, whoever did it.**
+  Because: He bought the hides himself, they lay in his bank, a scan had seen them, and the list still wanted to buy them. Only the bags were counted.
 - **One dump, one button. When a tool becomes part of EQmanager its own dump buttons go.**
   Because: The DPS window had a button "Dump session" from the time when it was a program of its own. What it wrote is in the one AI dump. He had to ask whether he needs it.
 - **Each walks to the spot himself, and nobody gets in front of the tank (lib/keepup.lua K.spot). A mob that is on somebody else is fetched by the tank.**

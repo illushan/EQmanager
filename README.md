@@ -19,19 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.38** (2027-01-01)
+Newest version: **4.39** (2027-01-01)
 
-**4.38, one dump button less**
+**4.39, Fix it, and buying in the Bazaar**
 
-- The DPS window has no "Dump session" any more. What it wrote is in the one AI dump, and is written anew right before each dump, also when "Gather from every toon first" is not ticked. By hand: /dbw dump
+- Home > Next session: after Fix it the page says FIXED in green. The button is only there while something is stopped or has failed.
+- Something to buy that a toon has already, in his bags or in his bank, comes off the list by itself as soon as a scan has seen it.
+- The search in the Bazaar tries four ways, keeps the one that works, and writes each of them into its log. When you search by hand it looks on, and writes down how the window stood.
 
 Before that:
 
+- **4.38:** one dump button less
 - **4.37:** a plotted way, and a hex with one button
 - **4.36:** records end at the goal, and every run has a history
 - **4.35:** the GM buff counts
 - **4.34:** together from spot to spot
-- **4.33:** nobody is left lying dead in a run
 <!-- end of NEW -->
 
 ## Install

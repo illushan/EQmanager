@@ -66,6 +66,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: His toons were in a raid with other players when the jars dropped.
 - **Bank means both: his own and the shared one.**
   Because: The bank of a toon was searched, and the thing lay in the shared bank.
+- **What costs speed is found by comparing the seconds with it and the seconds without it, not by how long it takes.**
+  Because: A job that took long looked guilty and cost nothing. One that took 5 ms cost half the speed.
 - **Whoever looks for what is missing begins with the whole list, never with what is there.**
   Because: In the library the Shaman lay dead, and the group went to the boss without him and wiped. The list of the group had only those who stand in the zone, and a dead one does not stand.
 - **What is running keeps its old version until it ends. A button asks whether the other side can do it, and says so when it cannot.**
@@ -132,6 +134,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **What is short makes the job smaller. The rest is brought to its end, and it says what is missing.**
+  Because: One thing was short, and the whole job stopped: nothing was handed out or sorted of what was ready.
+- **HIS RULE (1 Jan 2027): EQmanager never makes a fight harder. Each new background job goes through lib/perf.lua with its kind: encounter (about the fight), live, light, upkeep (not in a fight), heavy (only in a town). No dump, scan or Bazaar by itself outside of a town. Only what is about the fight itself goes on. He is not asked: what needs an answer goes into ASK HIM THIS of the dump (core.askHim).**
+  Because: Every toon looked through all his bags every five minutes and wrote it down, also in the middle of a boss. Nobody had measured what EQmanager costs.
 - **Before something is switched on: with which numbers does it start?**
   Because: The advice was: switch the frame limiter on. All toons had 1 picture a second saved for the background, and would have gone down to that.
 - **In a shop the thing is chosen again before each press, and one empty press is not the end.**
@@ -433,6 +439,8 @@ Read this before you build, change or advise anything. Every line is something t
 
 - **The installer carries the fingerprint of the ini the changes were made from. Is his another one: it stays, and he is told.**
   Because: An ini that comes with an update could overwrite what he has changed himself since the last dump.
+- **HIS RULE (1 Jan 2027): before a setting of a guide is done: does EQmanager need it? Then it is not done, it goes into lib/conflicts.lua with the reason and a way around, and it is thought of when a problem fits.**
+  Because: The advice was to switch the logging of MacroQuest off. The crash report of EQmanager reads it.
 - **HIS RULE (1 Jan 2027): every update brings something new that fills the database: a new job in lib/dbneed.lua, a new thing to read, not only watching.**
   Because: The database only grew by what was seen while playing.
 - **A program that hands something over remembers what it handed over last, and stops when it is the same.**

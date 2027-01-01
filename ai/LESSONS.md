@@ -132,6 +132,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **A long look sets a sign when it begins and takes it away at its end, and the page waits for that (st.busy in modules/farm.lua).**
+  Because: MacroQuest draws the window also while a script is in the middle of a long job. A page showed what was half done: 62 errors in two seconds.
+- **A test asks for what it wants to know: are there rows at all? And what works is tried alone the next time.**
+  Because: The search in the Bazaar was called broken, because nothing had exactly the name of the test word. There were 82 rows.
 - **When something is in front of a toon, read everything that is free to read: later nobody can look.**
   Because: Of each thing on a corpse only the name was kept, though the game tells its numbers, its slot and its value at that moment.
 - **What the leader does with his body (jump, door, lift), the group does after him. Look for it in every new step.**

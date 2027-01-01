@@ -19,19 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.47** (2027-01-01)
+Newest version: **4.48** (2027-01-01)
 
-**4.47, things a toon cannot use**
+**4.48, the Bazaar search works**
 
-- Troubleshoot finds lines in an E3 ini with an item that this toon cannot use at all: E3 skips them every time and says nothing.
+- The search in the Bazaar works with Reset first. A thing that nobody sells takes one search now, not four, and it says that nobody sells it.
+- What to farm no longer shows an error while it is still looking.
+- The dump shows the dump folder in more detail. The installer keeps three old versions, not five.
 
 Before that:
 
+- **4.47:** things a toon cannot use
 - **4.46:** What to farm, made anew
 - **4.45:** fewer pages
 - **4.44:** tidy folders
 - **4.43:** one folder for the ini backups
-- **4.42:** a clean-up
 <!-- end of NEW -->
 
 ## Install

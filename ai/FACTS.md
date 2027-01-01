@@ -140,6 +140,7 @@ Each fact says how sure it is. `guide` and `guess` are NOT confirmed for this se
 
 ## MacroQuest
 
+- `game` The Bazaar search works from a script, also from the Plane of Tranquility: press Reset (BZR_Default), write the name into BZR_ItemNameInput, press BZR_QueryButton. Without Reset the list stays empty. The columns: empty, name, how many, platinum, gold, silver, copper, seller. It finds all names that have the word in them. *(his log, 1 Jan 03:56: 82 rows for Diamond, 2027-01-01)*
 - `guide` MQ2Map: /maploc size 12 width 3 color 0 230 80 <y> <x> <z> label <text> draws an X into the map of the game; /maploc remove takes all away. *(MacroQuest documentation, maploc, 2027-01-01)*
 - `game` Me.Heading.Degrees counts with the clock (90 = east), /face heading against it (270 = east). In EverQuest X gets smaller to the east. *(crossing from commons into ecommons, 30 Dec, 2026-12-30)*
 - `game` When a toon comes into a zone the game tells him of EVERY NPC in it, however far away: NearestSpawn without a radius finds them all. *(run log: all three named of the Kaesora Library from the entrance, 2026-12-30)*

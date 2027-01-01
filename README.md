@@ -19,22 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.23** (2026-12-31)
+Newest version: **4.24** (2027-01-01)
 
-**4.23, nothing for you to do, unless it says so**
+**4.24, all coins count, and which AA to buy**
 
-- Troubleshoot sorts what it finds: what is yours (with one button, DO IT FOR ME), what the AI repairs with the next dump, and what is harmless, each with the reason. The red button at the top counts only what is yours.
-- "The AI still needs 10 things" is gone. EQmanager finds out by itself what it can; for anything else there is the one button SCAN FOR THE AI.
-- A scan that broke off days ago is no problem any more. The backup of eqclient.ini is made by itself when there is none. A spell that is only cast on command does not count as one that is cast in every fight.
-- The older history of the dumps is kept, without a warning.
+- Buying counts all coins of a toon. Before, only platinum counted, and toons borrowed although they had plenty of gold.
+- Stats: when the stat that matters to a toon is over its cap, it says by how much, and which AAs raise the cap and what the next rank costs.
+- Type 12 augments: what each hex gives is read from the game now. None of them makes a disc longer or stronger.
+- Fixed: 999 charisma from a buff that has none.
 
 Before that:
 
+- **4.23:** nothing for you to do, unless it says so
 - **4.22:** two scans, clearly marked, at the top of every page
 - **4.21:** Type 12 augments, put in order
 - **4.20:** stats without buffs, next to the ones now
 - **4.19:** the caps of the attributes and resists
-- **4.18:** the hexes, made by themselves
 <!-- end of NEW -->
 
 ## Install

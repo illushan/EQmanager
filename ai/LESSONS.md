@@ -66,6 +66,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: His toons were in a raid with other players when the jars dropped.
 - **Bank means both: his own and the shared one.**
   Because: The bank of a toon was searched, and the thing lay in the shared bank.
+- **Count all coins. And when a number does not change where it should, look for where the change is, before it is called a display error.**
+  Because: The symbol maker borrowed 36,539 platinum from another toon. He had 797,000 in gold, and the merchant took the gold.
+- **Before something is recommended: is there a cheaper way to the same thing?**
+  Because: Planar Power was recommended for more wisdom. An AA for wisdom alone does the same for a fraction of the points.
 - **Everybody has it: look into the AAs before it is called a buff. A number that is left over has a name somewhere.**
   Because: The +25 to the caps was called a buff, because every main toon had it. It is an AA (Gift of the Keepers), and its words stood in the scan.
 - **Do not build a program that reads those pages by itself. What is free to download: the database of EQEmulator (github.com/peqarchive/peqdatabase), which the server is built on; it does not have the server’s own changes. For the characters: he opens and copies the page. Fully automatic only when the staff allows it.**

@@ -479,6 +479,8 @@ Read this before you build, change or advise anything. Every line is something t
 
 - **The installer carries the fingerprint of the ini the changes were made from. Is his another one: it stays, and he is told.**
   Because: An ini that comes with an update could overwrite what he has changed himself since the last dump.
+- **HIS WORDS: list all the things, a button for each, and when I press it, it does that one. No order, no skips, no second START. A press is the yes, up to the price that stands there (lib/todolist.lua). A new job gets a row there. When he says that something does not work, look first WHAT HE PRESSED (Session/todo log.txt).**
+  Because: For two days he pressed the START of the task list and not the START of the vaults: both stood on one page. He was told four times what to press, and not asked why it did not happen.
 - **Nothing to do is an end, not a question. Each screen that waits for him has a button.**
   Because: A job waited for a yes and showed no button, because nothing was left to do. It blocked every other job for hours.
 - **What goes over the link is tested with two EQmanagers and the real lib/link.lua between them (tests/test_twopc_471.lua). Each new order or answer between the computers goes in there, and its file into L.FILES or L.ORDERS.**

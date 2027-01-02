@@ -19,22 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.73** (2027-01-02)
+Newest version: **4.74** (2027-01-02)
 
-**4.73, the other computer cannot get stuck any more**
+**4.74, Next session is a list now**
 
-- A job that only waits for your yes does not hold up an update, and it ends by itself after twenty minutes.
-- When the other computer has an older version, it says so at the top, drops a dead job over there, and the update goes through.
-- Bank vaults: one press for only the other team, only this one, or both. Making room first is left out when there is room. A bank that could not be read is named.
-- An update ends the scripts softly: nothing is drawn any more, their hooks into the picture are taken out first.
+- Home > Next session: each thing that can be done has a row and one button. Press it, and it does that one. No order, no other START. The price stands in the row, and the press is the yes up to that price.
+- Bank vaults for the other computer, bank vaults for this one, clearing out bags to the mule, sorting, tribute, each single turn-in, and what the database wants.
+- The old page is behind a button.
 
 Before that:
 
+- **4.73:** the other computer cannot get stuck any more
 - **4.72:** bank vaults for both computers
 - **4.71:** one card for each computer, and STOP reaches both
 - **4.70:** a status bar
 - **4.69:** nobody gives twice
-- **4.68:** all town jobs with one yes
 <!-- end of NEW -->
 
 ## Install
@@ -717,19 +716,19 @@ Who drops it, who sells it, which quest gives it, and what it is made from.
 If not:
 - It is not there: the server has made this item itself. The data is the public one.
 
-#### All town jobs in a row
-Tribute, bank vaults and sorting, one after the other. One look, one yes.
+#### The list of things to do
+One row, one button for each thing.
 
-1. Log in the team. The mule, too, if there is one.
-2. Open **Home > Next session**. On top: press **DO ALL THAT WAITS: LOOK FIRST**.
-3. Everybody goes to the bank and looks. Then you see one sum of everything.
-4. Press **YES, DO ALL OF IT**.
+1. Open **Home > Next session**.
+2. Press **DO IT** in the row of what you want. It does that one, nothing else.
+3. Hold the mouse over a row: it says more.
 
-*It worked when:* It says ALL TOWN JOBS ARE DONE, and what came of each.
+*It worked when:* NOW stands at the top as long as it works, and what came of it afterwards.
 
 If not:
-- It stops and waits: a job would cost more than what you had seen. Look at it and press its own yes.
-- You lost the connection: at the next start press **GO ON** at the top.
+- Not yet: something is going on already. Wait, or press **STOP ALL AUTOMATION**.
+- It costs more than what stood there: it asks, with a YES of its own.
+- The old page is still there: Show the old page.
 
 #### Gear of Tacvi, Txevu and the Plane of Time for symbols
 Zenma takes the gear of Tacvi and Txevu for Taelosian Symbols, Klorg the gear of the Plane of Time for Planar Symbols. One symbol for each piece.

@@ -19,21 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.70** (2027-01-02)
+Newest version: **4.71** (2027-01-02)
 
-**4.70, a status bar**
+**4.71, one card for each computer, and STOP reaches both**
 
-- Right of STOP ALL AUTOMATION: what is going on, what it is for, which step, and what is done right now. Or that it is paused, that it waits for you, or that nothing is going on. Jobs on the other computer are named, too.
-- Runs and epics can be paused and resumed there.
-- It learns how long each job takes, and says how long it was the last time.
+- The status stands in a card for each computer: what goes on there, its toons with a light (works, does not, paused), and who is grouped.
+- STOP ALL AUTOMATION stops the toons and the jobs of the other computer, too. It did not before. Their answers are counted.
+- The database: the spells and discs of your toons with their numbers.
 
 Before that:
 
+- **4.70:** a status bar
 - **4.69:** nobody gives twice
 - **4.68:** all town jobs with one yes
 - **4.67:** Fix crashes without a hand
 - **4.66:** the window costs far less
-- **4.65:** a lighter EQmanager
 <!-- end of NEW -->
 
 ## Install
@@ -1107,18 +1107,18 @@ If not:
 
 ### When something is wrong
 
-#### See what EQmanager is doing
-Right of the red button at the very top.
+#### See what EQmanager is doing, and on which computer
+Right of the red button at the very top: one card for each computer.
 
-1. IN PROGRESS: what it is for, which step, and what is done right now.
-2. WAITS FOR YOU: it needs your yes or an answer. Where stands behind Now.
-3. PAUSED: you have the wheel. Resume goes on.
-4. NO ACTIVE AUTOMATION: nothing is going on.
+1. Behind the name of the computer: in progress, paused, waits for you, or no active automation.
+2. Under it, only when something goes on: what it is, which step, and what is done right now.
+3. Then its toons. A full green light works for EQmanager right now, an empty grey one does not. Yellow is paused.
+4. Group stands over those who are grouped, Alone over the others.
 
-*It worked when:* It changes by itself, about once a second.
+*It worked when:* Hold the mouse over the job or over a toon: it says more.
 
 If not:
-- It names the other computer: the job is going on there.
+- LAPTOP, not connected: EQmanager does not run there, or the two computers do not see each other.
 
 #### Stop all automation
 The red button at the very top of the window. Everything EQmanager does on any toon stops, on both computers.

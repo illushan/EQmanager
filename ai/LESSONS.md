@@ -471,6 +471,10 @@ Read this before you build, change or advise anything. Every line is something t
 
 - **The installer carries the fingerprint of the ini the changes were made from. Is his another one: it stays, and he is told.**
   Because: An ini that comes with an update could overwrite what he has changed himself since the last dump.
+- **What goes over the link is tested with two EQmanagers and the real lib/link.lua between them (tests/test_twopc_471.lua). Each new order or answer between the computers goes in there, and its file into L.FILES or L.ORDERS.**
+  Because: STOP was said to reach both computers. It never did: the list of who is online leaves the other computer out, and the test had a made-up list with everybody in it.
+- **HIS TASTE: one card for each computer, its toons with a light, who is grouped. What goes on only where something goes on. Everything else behind the mouse.**
+  Because: The status bar said everything in one heap.
 - **DONE is said only when each part says so. Else: NOT ALL OF IT, who, and what to press. Who failed tries once more by himself.**
   Because: The task said "done", and four of six had failed.
 - **HIS RULE (1 Jan 2027): before a setting of a guide is done: does EQmanager need it? Then it is not done, it goes into lib/conflicts.lua with the reason and a way around, and it is thought of when a problem fits.**

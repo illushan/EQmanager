@@ -146,6 +146,12 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **A job does what its name says and nothing after it. Each test runs a job TWICE, with the things where they lie in his game. What a job needs is never given away by another one (lib/itemrules.lua, for the bank vaults).**
+  Because: The vault job gave the hammer, the file and the ore to the mule at its end, and the next one had no hammer. For two days. The tests never ran it twice in a row, and never with the tools where his tools lie.
+- **HIS WORDS: a button above the DO IT buttons, and then resume. Each job keeps what is done, says why it stands still, and RESUME goes on with what is left (lib/todolist.lua, L.stopped, L.resume). A new job needs: a state in cfg, a reason, a resume.**
+  Because: Whatever stopped could only be begun again from the start.
+- **His press comes first. What only collects is stopped for it. Busy is what works, not what has worked. And a press is never refused: it waits in the line.**
+  Because: Not yet, something is going on: it was over for minutes, or it was only a price check.
 - **What waits for him never holds up an update, and ends by itself after twenty minutes. Nothing may wait for something that waits. lib/peerup.lua frees the other computer.**
   Because: An update waited for a job, the job waited for him, and he could not see it: the laptop stood still for hours.
 - **Not seen is not the same as full. Nothing done is never "done": it says what it could not see.**

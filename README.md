@@ -19,20 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.76** (2027-01-02)
+Newest version: **4.77** (2027-01-02)
 
-**4.76, better gear goes on with one button**
+**4.77, RESUME, and vaults the simple way**
 
-- Home > Next session: Put on, for better gear that a toon has already in his bags or bank. He takes it out of the bank himself, and the augments are moved over.
-- Old gear: a two-hander is compared with what is in both hands.
+- Home > Next session: RESUME, PAUSE and TRY THIS STEP AGAIN stand above the list. What stops says why, keeps what is done, and goes on with what is left. It survives a reload.
+- A second press waits in a line. Price checks and the like make way for a button.
+- Bank vaults: get what is missing (hammer, file, ore, from whoever has it), make, hand over, bank. Nothing is sorted and nothing goes to the mule any more: that had taken the hammer away from the next job.
+- Measure the Avarice charms: what each one really gives with the platinum its toon has.
 
 Before that:
 
+- **4.76:** better gear goes on with one button
 - **4.75:** old gear
 - **4.74:** Next session is a list now
 - **4.73:** the other computer cannot get stuck any more
 - **4.72:** bank vaults for both computers
-- **4.71:** one card for each computer, and STOP reaches both
 <!-- end of NEW -->
 
 ## Install
@@ -717,18 +719,19 @@ If not:
 - It is not there: the server has made this item itself. The data is the public one.
 
 #### The list of things to do
-One row, one button for each thing.
+One row, one button for each thing. RESUME stands above them.
 
 1. Open **Home > Next session**.
-2. Press **DO IT** in the row of what you want. It does that one, nothing else.
-3. Hold the mouse over a row: it says more.
+2. Press **DO IT** in the row of what you want. It does that one. Press a second one: it waits in the line.
+3. It stopped and needs something: do what it says, then press **RESUME**. It goes on with what is left.
+4. Nothing moves: **TRY THIS STEP AGAIN** comes by itself after a minute and a half.
 
-*It worked when:* NOW stands at the top as long as it works, and what came of it afterwards.
+*It worked when:* NOW stands at the top as long as it works, and DONE when it is over.
 
 If not:
-- Not yet: something is going on already. Wait, or press **STOP ALL AUTOMATION**.
-- It costs more than what stood there: it asks, with a YES of its own.
-- The old page is still there: Show the old page.
+- STOPPED: the reason stands under it.
+- You want to do something yourself: press **PAUSE**, later **RESUME**.
+- Hold the mouse over a row: it says more.
 
 #### Gear of Tacvi, Txevu and the Plane of Time for symbols
 Zenma takes the gear of Tacvi and Txevu for Taelosian Symbols, Klorg the gear of the Plane of Time for Planar Symbols. One symbol for each piece.

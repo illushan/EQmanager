@@ -19,21 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.71** (2027-01-02)
+Newest version: **4.72** (2027-01-02)
 
-**4.71, one card for each computer, and STOP reaches both**
+**4.72, bank vaults for both computers**
 
-- The status stands in a card for each computer: what goes on there, its toons with a light (works, does not, paused), and who is grouped.
-- STOP ALL AUTOMATION stops the toons and the jobs of the other computer, too. It did not before. Their answers are counted.
-- The database: the spells and discs of your toons with their numbers.
+- The one who makes the vaults can be on one computer, and those who need them on both. Press START where he plays; on the other computer it says so.
+- The scans of all toons come over to the other computer by themselves. Before, each one showed the toons of the other as they had been weeks ago.
+- Tribute: when nothing is left to give, it ends by itself. It waited for a yes without a button, and held up everything else.
 
 Before that:
 
+- **4.71:** one card for each computer, and STOP reaches both
 - **4.70:** a status bar
 - **4.69:** nobody gives twice
 - **4.68:** all town jobs with one yes
 - **4.67:** Fix crashes without a hand
-- **4.66:** the window costs far less
 <!-- end of NEW -->
 
 ## Install

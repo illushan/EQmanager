@@ -146,6 +146,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **A job for his toons means the toons of BOTH computers (lib/scanshare.lua, X.all). Where it can only begin on one of them, it says on the other one where to press.**
+  Because: He wanted one toon to make vaults for the toons of the other computer. The job saw only its own computer, and said nothing about it.
 - **Each job says at the top what it is for and what it does right now (lib/statusline.lua). A new job gives its page doing = function(), or a tag in L.TAGS. Waiting for him is never called in progress.**
   Because: He could stop everything, and did not see whether anything was going on.
 - **An update waits until no job is going on. And whether something is done is read from the game (his points, his bags), not from what was remembered.**
@@ -471,6 +473,8 @@ Read this before you build, change or advise anything. Every line is something t
 
 - **The installer carries the fingerprint of the ini the changes were made from. Is his another one: it stays, and he is told.**
   Because: An ini that comes with an update could overwrite what he has changed himself since the last dump.
+- **Nothing to do is an end, not a question. Each screen that waits for him has a button.**
+  Because: A job waited for a yes and showed no button, because nothing was left to do. It blocked every other job for hours.
 - **What goes over the link is tested with two EQmanagers and the real lib/link.lua between them (tests/test_twopc_471.lua). Each new order or answer between the computers goes in there, and its file into L.FILES or L.ORDERS.**
   Because: STOP was said to reach both computers. It never did: the list of who is online leaves the other computer out, and the test had a made-up list with everybody in it.
 - **HIS TASTE: one card for each computer, its toons with a light, who is grouped. What goes on only where something goes on. Everything else behind the mouse.**

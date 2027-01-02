@@ -19,22 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.66** (2027-01-01)
+Newest version: **4.69** (2027-01-02)
 
-**4.66, the window costs far less**
+**4.69, nobody gives twice**
 
-- Toons: suggestions and upgrades are worked out once for each scan, not for each picture. Inventory: the list of all toons is sorted when something changes, and shows a hundred rows first.
-- While the window is drawn, a file is read once a second at most. Turn-ins and Runs read many of them sixty times a second before.
-- The report says how many milliseconds of each second each part takes.
-- The database: what each thing of your toons is worth as tribute.
+- Tribute: who has given is seen at his points, not at what EQmanager remembers.
+- An update never starts EQmanager again in the middle of a job.
+- A window that is minimized or covered is not called slow any more.
+- The database: how fast the game runs in each zone.
 
 Before that:
 
+- **4.68:** all town jobs with one yes
+- **4.67:** Fix crashes without a hand
+- **4.66:** the window costs far less
 - **4.65:** a lighter EQmanager
 - **4.64:** STOP ALL AUTOMATION
-- **4.63:** one toon, one job, and a lower picture for the bots
-- **4.62:** the rest of the optimization guide, and vaults that finish
-- **4.61:** EQmanager gets out of the way in fights
 <!-- end of NEW -->
 
 ## Install
@@ -716,6 +716,20 @@ Who drops it, who sells it, which quest gives it, and what it is made from.
 
 If not:
 - It is not there: the server has made this item itself. The data is the public one.
+
+#### All town jobs in a row
+Tribute, bank vaults and sorting, one after the other. One look, one yes.
+
+1. Log in the team. The mule, too, if there is one.
+2. Open **Home > Next session**. On top: press **DO ALL THAT WAITS: LOOK FIRST**.
+3. Everybody goes to the bank and looks. Then you see one sum of everything.
+4. Press **YES, DO ALL OF IT**.
+
+*It worked when:* It says ALL TOWN JOBS ARE DONE, and what came of each.
+
+If not:
+- It stops and waits: a job would cost more than what you had seen. Look at it and press its own yes.
+- You lost the connection: at the next start press **GO ON** at the top.
 
 #### Gear of Tacvi, Txevu and the Plane of Time for symbols
 Zenma takes the gear of Tacvi and Txevu for Taelosian Symbols, Klorg the gear of the Plane of Time for Planar Symbols. One symbol for each piece.

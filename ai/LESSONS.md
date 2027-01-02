@@ -66,6 +66,10 @@ Read this before you build, change or advise anything. Every line is something t
   Because: His toons were in a raid with other players when the jars dropped.
 - **Bank means both: his own and the shared one.**
   Because: The bank of a toon was searched, and the thing lay in the shared bank.
+- **A window that is minimized or covered is not drawn. Then the number of the game itself counts.**
+  Because: One toon had 1 picture a second for hours and nobody was slow.
+- **First: is there a crash file of that time? All in the same moment without one is the connection (lib/wentoff.lua). What he says about it counts more.**
+  Because: Toons that go off look like a crash.
 - **A share of the time is divided by real time. A number that is told to him is worked out a second way first.**
   Because: It was said that drawing takes 17% of the time on the laptop. It was 5%, and 24% on the desktop: one look had lasted several seconds and was counted as one.
 - **Whether the GAME stands still is seen at its pictures, not at a script. Before something is blamed: did anybody else feel it at that moment?**
@@ -142,6 +146,14 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **An update waits until no job is going on. And whether something is done is read from the game (his points, his bags), not from what was remembered.**
+  Because: EQmanager started itself again for a new version in the middle of a job, forgot who was through, and one toon gave 200 coins a second time.
+- **Jobs of a town go in a row (lib/townline.lua): all look first, one sum, one yes. The yes covers what he has seen, never more. A new job of this kind gives its page a town = { ... }.**
+  Because: Tribute and vaults each wanted a START, a wait and a YES. They were asked for in four updates and never done.
+- **A job that is going on is written down. The next start offers GO ON, it looks again and does only the rest. Nothing begins without his press.**
+  Because: The internet was gone while jobs were running.
+- **What needs the game closed waits for it by itself (lib/autofix.lua, crash.ps1 -Auto) and is done when he closes it anyway. He is told once, afterwards.**
+  Because: He was asked four times to close the game and press an icon on the other computer, and it was never done.
 - **What is drawn is only shown, not worked out: the answer is kept until its scan or its filter changes. Files: lib/drawcache.lua. Before a page is given out it goes through the measuring rig with real files.**
   Because: Toons > Suggestions weighed every thing in the bags again for each picture, Turn-ins opened 17 files for each picture, sixty times a second.
 - **A page that is not open rests (LAZY in init.lua). Work is done again when its files are new, not because time has passed.**

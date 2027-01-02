@@ -146,6 +146,12 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **What waits for him never holds up an update, and ends by itself after twenty minutes. Nothing may wait for something that waits. lib/peerup.lua frees the other computer.**
+  Because: An update waited for a job, the job waited for him, and he could not see it: the laptop stood still for hours.
+- **Not seen is not the same as full. Nothing done is never "done": it says what it could not see.**
+  Because: No bank could be read, and it said: all done, 0 vaults made.
+- **A script that draws or counts pictures takes its hook out before it ends. Nobody is killed who can be asked to go.**
+  Because: An update killed the scripts with their hook into the picture of the game still in. One game went down two and a half minutes after an update (not proven that it was this).
 - **A job for his toons means the toons of BOTH computers (lib/scanshare.lua, X.all). Where it can only begin on one of them, it says on the other one where to press.**
   Because: He wanted one toon to make vaults for the toons of the other computer. The job saw only its own computer, and said nothing about it.
 - **Each job says at the top what it is for and what it does right now (lib/statusline.lua). A new job gives its page doing = function(), or a tag in L.TAGS. Waiting for him is never called in progress.**

@@ -19,21 +19,22 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.72** (2027-01-02)
+Newest version: **4.73** (2027-01-02)
 
-**4.72, bank vaults for both computers**
+**4.73, the other computer cannot get stuck any more**
 
-- The one who makes the vaults can be on one computer, and those who need them on both. Press START where he plays; on the other computer it says so.
-- The scans of all toons come over to the other computer by themselves. Before, each one showed the toons of the other as they had been weeks ago.
-- Tribute: when nothing is left to give, it ends by itself. It waited for a yes without a button, and held up everything else.
+- A job that only waits for your yes does not hold up an update, and it ends by itself after twenty minutes.
+- When the other computer has an older version, it says so at the top, drops a dead job over there, and the update goes through.
+- Bank vaults: one press for only the other team, only this one, or both. Making room first is left out when there is room. A bank that could not be read is named.
+- An update ends the scripts softly: nothing is drawn any more, their hooks into the picture are taken out first.
 
 Before that:
 
+- **4.72:** bank vaults for both computers
 - **4.71:** one card for each computer, and STOP reaches both
 - **4.70:** a status bar
 - **4.69:** nobody gives twice
 - **4.68:** all town jobs with one yes
-- **4.67:** Fix crashes without a hand
 <!-- end of NEW -->
 
 ## Install

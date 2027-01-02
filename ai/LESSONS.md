@@ -66,6 +66,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: His toons were in a raid with other players when the jars dropped.
 - **Bank means both: his own and the shared one.**
   Because: The bank of a toon was searched, and the thing lay in the shared bank.
+- **Each ini is checked for double sections with the mark taken off, also each ini that is given out (lib/inifix.lua). Who does not answer: look first whether E3 runs on him at all.**
+  Because: E3 quit on the mule at every login: [Misc] stood twice in his ini. 29 inis had it, seven of them were made by the AI out of such a file. Nobody saw it: the check did not know the mark (BOM) at the beginning of the file, so the first [Misc] did not count.
 - **A window that is minimized or covered is not drawn. Then the number of the game itself counts.**
   Because: One toon had 1 picture a second for hours and nobody was slow.
 - **First: is there a crash file of that time? All in the same moment without one is the connection (lib/wentoff.lua). What he says about it counts more.**
@@ -262,6 +264,10 @@ Read this before you build, change or advise anything. Every line is something t
 
 ## Gear, bags and hand-ins
 
+- **What is over the cap is worth nothing and is not named as a gain. lib/upgrade.lua knows the caps: ask it.**
+  Because: A staff was praised for 15 INT more, and the wizard is 131 over the cap.
+- **Is there something better? also means: is there an empty place? (lib/augshare.lua)**
+  Because: Upgrades were looked for among armor, and more than a hundred places for augments stood empty while 115 that can be traded lay in bags.
 - **A two-hander counts against both hands. And an effect counts for what the class casts: Vengeance of Eternity makes only damage over time stronger, and a wizard wore it.**
   Because: Two-handers were called better because they have more health than the one thing in the right hand.
 - **A list of things to destroy is read by NAME with his real bags before it is given out. What is not known is kept and said to be not known. Anguish armor is the base of the Ascendant one: it goes only when that one is worn.**

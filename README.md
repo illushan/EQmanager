@@ -19,22 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.77** (2027-01-02)
+Newest version: **4.78** (2027-01-02)
 
-**4.77, RESUME, and vaults the simple way**
+**4.78, broken inis mended, spare augments used**
 
-- Home > Next session: RESUME, PAUSE and TRY THIS STEP AGAIN stand above the list. What stops says why, keeps what is done, and goes on with what is left. It survives a reload.
-- A second press waits in a line. Price checks and the like make way for a button.
-- Bank vaults: get what is missing (hammer, file, ore, from whoever has it), make, hand over, bank. Nothing is sorted and nothing goes to the mule any more: that had taken the hammer away from the next job.
-- Measure the Avarice charms: what each one really gives with the platinum its toon has.
+- An E3 ini in which a section stands twice makes E3 quit on that toon. Known left-overs are switched off by themselves, the old file is kept, anything else is reported.
+- Home > Next session: Put spare augments into empty places. Loose augments of everybody who is logged in go into empty sockets, nothing is ever taken out.
+- More better gear that only has to be put on.
 
 Before that:
 
+- **4.77:** RESUME, and vaults the simple way
 - **4.76:** better gear goes on with one button
 - **4.75:** old gear
 - **4.74:** Next session is a list now
 - **4.73:** the other computer cannot get stuck any more
-- **4.72:** bank vaults for both computers
 <!-- end of NEW -->
 
 ## Install

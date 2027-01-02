@@ -19,22 +19,21 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.69** (2027-01-02)
+Newest version: **4.70** (2027-01-02)
 
-**4.69, nobody gives twice**
+**4.70, a status bar**
 
-- Tribute: who has given is seen at his points, not at what EQmanager remembers.
-- An update never starts EQmanager again in the middle of a job.
-- A window that is minimized or covered is not called slow any more.
-- The database: how fast the game runs in each zone.
+- Right of STOP ALL AUTOMATION: what is going on, what it is for, which step, and what is done right now. Or that it is paused, that it waits for you, or that nothing is going on. Jobs on the other computer are named, too.
+- Runs and epics can be paused and resumed there.
+- It learns how long each job takes, and says how long it was the last time.
 
 Before that:
 
+- **4.69:** nobody gives twice
 - **4.68:** all town jobs with one yes
 - **4.67:** Fix crashes without a hand
 - **4.66:** the window costs far less
 - **4.65:** a lighter EQmanager
-- **4.64:** STOP ALL AUTOMATION
 <!-- end of NEW -->
 
 ## Install
@@ -1107,6 +1106,19 @@ If not:
 - Nothing comes: **Trigger actions ON (untick to stop every actio** may be off, or the text of the line is not exactly the same.
 
 ### When something is wrong
+
+#### See what EQmanager is doing
+Right of the red button at the very top.
+
+1. IN PROGRESS: what it is for, which step, and what is done right now.
+2. WAITS FOR YOU: it needs your yes or an answer. Where stands behind Now.
+3. PAUSED: you have the wheel. Resume goes on.
+4. NO ACTIVE AUTOMATION: nothing is going on.
+
+*It worked when:* It changes by itself, about once a second.
+
+If not:
+- It names the other computer: the job is going on there.
 
 #### Stop all automation
 The red button at the very top of the window. Everything EQmanager does on any toon stops, on both computers.

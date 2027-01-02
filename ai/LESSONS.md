@@ -146,6 +146,8 @@ Read this before you build, change or advise anything. Every line is something t
   Because: After a death he had to press buttons, although it is always the same: Temple of Marr, buff, return, go on.
 - **Save where it REALLY goes on.**
   Because: The place in the list was saved as step + 1, also where the list jumps. After a crash he began at a wrong step.
+- **Each job says at the top what it is for and what it does right now (lib/statusline.lua). A new job gives its page doing = function(), or a tag in L.TAGS. Waiting for him is never called in progress.**
+  Because: He could stop everything, and did not see whether anything was going on.
 - **An update waits until no job is going on. And whether something is done is read from the game (his points, his bags), not from what was remembered.**
   Because: EQmanager started itself again for a new version in the middle of a job, forgot who was through, and one toon gave 200 coins a second time.
 - **Jobs of a town go in a row (lib/townline.lua): all look first, one sum, one yes. The yes covers what he has seen, never more. A new job of this kind gives its page a town = { ... }.**

@@ -19,21 +19,20 @@ Instead of juggling a dozen Lua tools, you get one place for your crew: a contro
 ## What's new
 
 <!-- NEW: made by tests/make_readme.lua, do not write here -->
-Newest version: **4.74** (2027-01-02)
+Newest version: **4.76** (2027-01-02)
 
-**4.74, Next session is a list now**
+**4.76, better gear goes on with one button**
 
-- Home > Next session: each thing that can be done has a row and one button. Press it, and it does that one. No order, no other START. The price stands in the row, and the press is the yes up to that price.
-- Bank vaults for the other computer, bank vaults for this one, clearing out bags to the mule, sorting, tribute, each single turn-in, and what the database wants.
-- The old page is behind a button.
+- Home > Next session: Put on, for better gear that a toon has already in his bags or bank. He takes it out of the bank himself, and the augments are moved over.
+- Old gear: a two-hander is compared with what is in both hands.
 
 Before that:
 
+- **4.75:** old gear
+- **4.74:** Next session is a list now
 - **4.73:** the other computer cannot get stuck any more
 - **4.72:** bank vaults for both computers
 - **4.71:** one card for each computer, and STOP reaches both
-- **4.70:** a status bar
-- **4.69:** nobody gives twice
 <!-- end of NEW -->
 
 ## Install
@@ -170,6 +169,7 @@ The setup helps you find your E3 ini folder, your group and your server. Your se
 - **Loot**: What your toons have looted and sold.
 - **Loot sync**: Copy TurboLoot's item rules into E3's loot file.
 - **Mule & trader**: One toon holds the things of all, and supplies the one who has the shop in the Bazaar.
+- **Old gear**: Everything in the bags and banks that is not worn: what is it good for, and what shall become of it? You choose, piece by piece or a whole group.
 - **Soul augments**: The Sated Soul for tanks, The Tranquil Soul for everybody else: who has one, and how to make one.
 - **Turn-ins**: Hand items to an NPC from any toon.
 - **Type 12 augments**: The type 12 augments (hexes): who has which, who needs one, and which Anguish item makes it. Below: the Research Jars.
@@ -930,6 +930,20 @@ If not:
 - Somebody does not answer: he has to be logged in, with E3 running, on this computer.
 - The trader has to put the goods into his trader satchels and set the price himself.
 
+#### Get rid of old gear
+A check list of everything in the bags and banks that nobody wears.
+
+1. Open **Gear & loot > Old gear**.
+2. Press + at a group, and choose for each thing. Or press **Take your suggestion for all**.
+3. Press DO WHAT I CHOSE, then **YES, DO IT**.
+
+*It worked when:* It says for each toon what was sold, turned in or destroyed.
+
+If not:
+- LEFT ALONE: there is an augment in it. Take it out first.
+- Bank not seen yet: press Look into their banks.
+- A thing with more health than what is worn: look at it first, maybe he should wear it.
+
 #### Crush old Anguish gear
 Each piece becomes an Essence of the Void. It is gone for good.
 
@@ -1670,6 +1684,13 @@ The task list, the armor trip, and sorting the bags.
 - START does the ready ones, Go hand in the armor makes the trip.
 - Something stopped: read why at the top, then Fix it.
 - Further down: Organize inventory by itself.
+
+#### Old gear
+Everything in the bags and banks that is not worn: what is it good for, and what shall become of it? You choose, piece by piece or a whole group.
+
+- + opens a group.
+- Press what shall become of a thing: Keep, To the mule, Sell, Turn in, Destroy.
+- DO WHAT I CHOSE does it, after one more yes. What you did not choose stays.
 
 #### One dump for the AI
 One file with everything, to upload to the AI.

@@ -256,6 +256,12 @@ Read this before you build, change or advise anything. Every line is something t
 
 ## Gear, bags and hand-ins
 
+- **A two-hander counts against both hands. And an effect counts for what the class casts: Vengeance of Eternity makes only damage over time stronger, and a wizard wore it.**
+  Because: Two-handers were called better because they have more health than the one thing in the right hand.
+- **A list of things to destroy is read by NAME with his real bags before it is given out. What is not known is kept and said to be not known. Anguish armor is the base of the Ascendant one: it goes only when that one is worn.**
+  Because: An audit of old gear had 350 things to destroy: epics, pieces of quests, augments, and things the task list protects were among them. Read by name, 114 were left.
+- **Before a piece is called spare: what does its owner wear in that place, and what do his other toons wear?**
+  Because: The Drape of the Merciless Slaver and the Cudgel of the Watchful Dragorn were called spare gear to sell. Their owners wear worse.
 - **Right before each single thing the toon looks at it once more himself: is it the one, does he wear it, is there an augment in it. And he stops at the first one that goes wrong.**
   Because: Crushing, destroying, tribute: nothing of it comes back.
 - **A thing that nobody knows: look at the things with the numbers next to it, and at who has it. Two shamans only: a shaman quest.**
